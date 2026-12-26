@@ -838,9 +838,9 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 8 · Kerangka Inti</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Strategi Komunikasi Adaptif: PRACTICE</h2>
 
-                <div class="grid grid-cols-8 gap-2 mb-6">
+                <div class="grid grid-cols-8 gap-4 mb-6">
                   ${keys.map(item => `
-                    <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-sage-700 border-line hover:border-sage-400'}">
+                    <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-sage-700 border-line border-sage-600 hover:border-sage-800'}">
                       <span class="text-3xl font-extrabold leading-none">${item.label}</span>
                       <span class="text-sm font-medium mt-1 ${activePracticeLetter === item.k ? 'text-sage-100' : 'text-muted'}">${practice[item.k].word}</span>
                     </button>
@@ -869,42 +869,72 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
         }
 
                 case 9: {
-          const culturePoints = [
+                    const culturePoints = [
             {
               title: "High-context vs Low-context",
               desc: "Sebagian pasien tidak menolak langsung — menghindar atau diam.",
               detail: "Dalam budaya high-context, orang cenderung tidak menolak secara langsung. Pasien mungkin diam, mengangguk, atau menghindar. Jangan puas dengan anggukan; tanyakan dengan cara berbeda.",
-              example: "“Apakah ada yang ingin Anda tanyakan?” — bukan “Sudah jelas?”"
+              example: "“Apakah ada yang ingin Anda tanyakan?” — bukan “Sudah jelas?”",
+              context: {
+                badge: "High vs Low Context",
+                title: "Dua Pola Komunikasi Budaya",
+                body: "High-context: pesan disampaikan secara tidak langsung, mengandalkan konteks dan isyarat non-verbal. Low-context: pesan disampaikan eksplisit dan langsung. Kenali pola mana yang pasien gunakan, lalu sesuaikan cara Anda bertanya."
+              }
             },
             {
               title: "Non-verbal & Jarak",
               desc: "Kontak mata, jarak, sentuhan, ekspresi — berbeda antar budaya.",
               detail: "Di beberapa budaya, kontak mata langsung dengan orang lebih tua dianggap tidak sopan. Jarak fisik juga berbeda: sebagian pasien merasa tidak nyaman jika dokter terlalu dekat, tetapi di kedokteran gigi kita memang harus dekat.",
-              example: "“Saya perlu memeriksa gigi Anda dari dekat — boleh saya mulai?”"
+              example: "“Saya perlu memeriksa gigi Anda dari dekat — boleh saya mulai?”",
+              context: {
+                badge: "Isyarat Non-Verbal",
+                title: "Sesuaikan dengan Budaya Pasien",
+                body: "Pasien lansia mungkin menunduk sepanjang konsultasi — itu bentuk penghormatan, bukan tanda tidak fokus. Jelaskan mengapa Anda perlu dekat dan minta izin sebelum mendekat."
+              }
             },
             {
               title: "Hindari Stereotip",
               desc: "Jangan berasumsi 'orang dari daerah X pasti begini'.",
               detail: "Setiap pasien adalah individu. Stereotip berdasarkan asal daerah, usia, atau penampilan akan menutup pintu komunikasi yang efektif.",
-              example: "Tanyakan kebutuhan pasien, bukan menduga dari penampilan."
+              example: "Tanyakan kebutuhan pasien, bukan menduga dari penampilan.",
+              context: {
+                badge: "Pengingat Bias",
+                title: "Setiap Pasien Unik",
+                body: "Jangan berasumsi 'pasien dari daerah X pasti takut jarum' atau 'pasien lansia pasti tidak paham'. Stereotip membuat Anda berbicara berdasarkan dugaan, bukan kebutuhan nyata pasien."
+              }
             },
             {
               title: "Penerjemah Profesional",
               desc: "Bukan anak/keluarga, untuk keputusan klinis penting.",
               detail: "Untuk informed consent tindakan bedah, jangan gunakan anak atau keluarga sebagai penerjemah — ada isu privasi, akurasi, dan beban emosional. Anak yang menerjemahkan tentang risiko tindakan bedah orang tuanya adalah beban yang tidak adil.",
-              example: "“Kami akan menyiapkan penerjemah profesional untuk penjelasan informed consent, ya.”"
+              example: "“Kami akan menyiapkan penerjemah profesional untuk penjelasan informed consent, ya.”",
+              context: {
+                badge: "Privasi & Akurasi",
+                title: "Mengapa Bukan Keluarga?",
+                body: "Keluarga/anak sebagai penerjemah berisiko: (1) melanggar privasi pasien, (2) tidak akurat untuk istilah medis, (3) membebani emosional anak."
+              }
             },
             {
               title: "Hormati Tabu & Ritual",
               desc: "Pantangan makanan, doa sebelum tindakan, jadwal puasa.",
               detail: "Tanyakan apakah ada pantangan makanan setelah cabut gigi menurut kepercayaan pasien, atau apakah mereka perlu berdoa sebelum tindakan. Jadwalkan tindakan yang tidak mengganggu ibadah.",
-              example: "“Apakah ada pantangan makanan setelah cabut gigi menurut kepercayaan Anda?”"
+              example: "“Apakah ada pantangan makanan setelah cabut gigi menurut kepercayaan Anda?”",
+              context: {
+                badge: "Jadwal & Pantangan",
+                title: "Sesuaikan dengan Ibadah",
+                body: "Pasien berpuasa mungkin meminta tindakan setelah berbuka, atau menolak bahan tertentu karena keyakinan. Tanyakan sebelum menjadwalkan tindakan."
+              }
             },
             {
               title: "Cultural Humility",
               desc: "Sikap belajar seumur hidup dari setiap pasien.",
               detail: "Bukan berarti Anda harus tahu segalanya tentang semua budaya, tetapi Anda sadar bahwa pengetahuan Anda terbatas dan bersedia belajar dari pasien.",
-              example: "“Saya tidak tahu segalanya tentang budaya Anda — tolong bantu saya memahami.”"
+              example: "“Saya tidak tahu segalanya tentang budaya Anda — tolong bantu saya memahami.”",
+              context: {
+                badge: "Sikap Belajar",
+                title: "Bukan Sertifikat, Tetapi Proses",
+                body: "Cultural humility adalah kesadaran bahwa pengetahuan Anda terbatas dan bersedia belajar dari setiap pasien — sikap yang dilatih sepanjang karier, bukan dicapai sekali lalu selesai."
+              }
             }
           ];
 
@@ -941,7 +971,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                     }).join('')}
                   </div>
 
-                  <!-- Kanan: panel detail + comparison High/Low -->
+                                    <!-- Kanan: panel detail + konteks budaya terkait -->
                   <div class="col-span-2 flex flex-col gap-3">
                     <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 flex-1 flex flex-col justify-between">
                       <div>
@@ -950,13 +980,21 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                         <p class="text-sm text-muted leading-relaxed mb-3">${activePoint.detail}</p>
                         <div class="bg-white border border-sage-200 rounded-2xl p-3">
                           <p class="text-[10px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat</p>
-                          <p class="text-sm italic text-ink leading-relaxed">${activePoint.example}</p>
+                          <p class="text-base italic text-ink leading-[1.5] font-hand">${activePoint.example}</p>
                         </div>
                       </div>
                     </div>
 
-                    <!-- Comparison High/Low context -->
+                    <!-- Panel konteks budaya terkait (berubah sesuai poin) -->
                     <div class="bg-white border border-line rounded-2xl p-4">
+                      <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-100 text-sage-800 mb-2">${activePoint.context.badge}</span>
+                      <h4 class="text-sm font-bold text-ink font-display mb-1">${activePoint.context.title}</h4>
+                      <p class="text-xs text-muted leading-relaxed">${activePoint.context.body}</p>
+                    </div>
+                  </div>
+
+                    <!-- Comparison High/Low context -->
+                    <div class="hidden bg-white border border-line rounded-2xl p-4">
                       <div class="flex gap-1.5 mb-3">
                         <button onclick="activeCultureTab='high'; renderCurrentSlide();" class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'high' ? 'bg-sage-600 text-white' : 'bg-paper text-muted border border-line hover:text-ink'}">High-Context</button>
                         <button onclick="activeCultureTab='low'; renderCurrentSlide();" class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'low' ? 'bg-sage-600 text-white' : 'bg-paper text-muted border border-line hover:text-ink'}">Low-Context</button>
@@ -1597,7 +1635,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
             <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-sage-700 border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
             <-- <span class="hidden sm:inline">Sebelumnya</span>
             </button>
-            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-ink text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
               <span class="hidden sm:inline">Selanjutnya</span> →
             </button>
             <div class="flex items-center gap-2.5">
@@ -1610,7 +1648,6 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           </div>
           </div>
           
-
           <!-- KANAN: pilihan slide + nomor slide -->
           <div class="hidden flex items-center gap-2.5">
             <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
