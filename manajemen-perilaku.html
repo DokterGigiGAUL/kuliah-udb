@@ -722,15 +722,15 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Pemecahan Masalah</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Solusi Hambatan Komunikasi di Kursi Gigi</h2>
 
-                <div class="grid grid-cols-3 gap-3 mb-5">
+                <div class="grid grid-cols-2 gap-2 mb-5">
                   ${barriers.map((b, idx) => `
                     <button onclick="activeBarrierIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${activeBarrierIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <div class="flex items-center justify-between mb-0">
                         <span class="hidden text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
                         <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
-                      <p class="text-xl font-bold font-display">${b.title}</p>
-                      <p class="text-base mt-1.5 leading-[1.5] ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-sage-100'}">${b.desc}</p>
+                      <p class="text-2xl font-extrabold font-display">${b.title}</p>
+                      <p class="text-lg mt-1.5 leading-[1.5] ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-sage-100'}">${b.desc}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -840,8 +840,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
                 <div class="grid grid-cols-8 gap-2 mb-6">
                   ${keys.map(item => `
-                    <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-ink border-line hover:border-sage-400'}">
-                      <span class="text-3xl font-extrabold leading-none text-sage-800">${item.label}</span>
+                    <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-sage-700 border-line hover:border-sage-400'}">
+                      <span class="text-3xl font-extrabold leading-none">${item.label}</span>
                       <span class="text-sm font-medium mt-1 ${activePracticeLetter === item.k ? 'text-sage-100' : 'text-muted'}">${practice[item.k].word}</span>
                     </button>
                   `).join('')}
@@ -1583,7 +1583,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
       `;
     }
 
-    function buildSlideFooterNav(s) {
+        function buildSlideFooterNav(s) {
       const optionsHtml = slides.map((item, idx) => `
         <option value="${idx}" ${idx === currentSlideIndex ? 'selected' : ''}>
           ${item.id}. ${item.title} (${item.duration})
@@ -1591,23 +1591,26 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
       `).join('');
 
       return `
-        <div class="mt-6 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
-          <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-            ← <span class="hidden sm:inline">Sebelumnya</span>
-          </button>
+        <div class="mt-6 pt-4 border-t border-line flex items-center justify-between gap-3">
+          <!-- KIRI: tombol langkah berdampingan -->
+          <div class="flex items-center gap-2">
+            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="font-Arial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              ←<-- <span class="font-display hidden sm:inline">Sebelumnya</span>
+            </button>
+            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="font-Arial inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              <span class="font-display hidden sm:inline">Selanjutnya</span> -->
+            </button>
+          </div>
 
-          <div class="flex items-center gap-2.5 flex-wrap justify-center">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[280px] truncate">
+          <!-- KANAN: pilihan slide + nomor slide -->
+          <div class="flex items-center gap-2.5">
+            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
               ${optionsHtml}
             </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2 py-1 rounded-lg bg-sage-50 border border-sage-200">
+            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-200">
               ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
             </span>
           </div>
-
-          <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-            <span class="hidden sm:inline">Selanjutnya</span> →
-          </button>
         </div>
       `;
     }
