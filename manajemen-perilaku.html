@@ -390,6 +390,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     let activePrincipleIdx = 0; // indeks kartu yang terakhir diklik (ter-highlight)
     let activePracticeLetter = "P";
     let activeCultureTab = "high";
+    let activeCulturePoint = 0; // indeks poin budaya 0–5 yang ter-highlight
     let activeDisabilityTab = "fisik";
     let case1Revealed = false;
     let case1Choice = null;
@@ -840,7 +841,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 <div class="grid grid-cols-8 gap-2 mb-6">
                   ${keys.map(item => `
                     <button onclick="activePracticeLetter='${item.k}'; renderCurrentSlide();" class="flex flex-col items-center justify-center py-3 rounded-2xl border font-display transition cursor-pointer ${activePracticeLetter === item.k ? 'bg-sage-600 text-white border-sage-600 shadow-sm scale-[1.03]' : 'bg-paper text-ink border-line hover:border-sage-400'}">
-                      <span class="text-3xl font-extrabold leading-none">${item.label}</span>
+                      <span class="text-3xl font-extrabold leading-none text-sage-800">${item.label}</span>
                       <span class="text-sm font-medium mt-1 ${activePracticeLetter === item.k ? 'text-sage-100' : 'text-muted'}">${practice[item.k].word}</span>
                     </button>
                   `).join('')}
@@ -867,55 +868,121 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           `;
         }
 
-        case 9:
+                case 9: {
+          const culturePoints = [
+            {
+              title: "High-context vs Low-context",
+              desc: "Sebagian pasien tidak menolak langsung — menghindar atau diam.",
+              detail: "Dalam budaya high-context, orang cenderung tidak menolak secara langsung. Pasien mungkin diam, mengangguk, atau menghindar. Jangan puas dengan anggukan; tanyakan dengan cara berbeda.",
+              example: "“Apakah ada yang ingin Anda tanyakan?” — bukan “Sudah jelas?”"
+            },
+            {
+              title: "Non-verbal & Jarak",
+              desc: "Kontak mata, jarak, sentuhan, ekspresi — berbeda antar budaya.",
+              detail: "Di beberapa budaya, kontak mata langsung dengan orang lebih tua dianggap tidak sopan. Jarak fisik juga berbeda: sebagian pasien merasa tidak nyaman jika dokter terlalu dekat, tetapi di kedokteran gigi kita memang harus dekat.",
+              example: "“Saya perlu memeriksa gigi Anda dari dekat — boleh saya mulai?”"
+            },
+            {
+              title: "Hindari Stereotip",
+              desc: "Jangan berasumsi 'orang dari daerah X pasti begini'.",
+              detail: "Setiap pasien adalah individu. Stereotip berdasarkan asal daerah, usia, atau penampilan akan menutup pintu komunikasi yang efektif.",
+              example: "Tanyakan kebutuhan pasien, bukan menduga dari penampilan."
+            },
+            {
+              title: "Penerjemah Profesional",
+              desc: "Bukan anak/keluarga, untuk keputusan klinis penting.",
+              detail: "Untuk informed consent tindakan bedah, jangan gunakan anak atau keluarga sebagai penerjemah — ada isu privasi, akurasi, dan beban emosional. Anak yang menerjemahkan tentang risiko tindakan bedah orang tuanya adalah beban yang tidak adil.",
+              example: "“Kami akan menyiapkan penerjemah profesional untuk penjelasan informed consent, ya.”"
+            },
+            {
+              title: "Hormati Tabu & Ritual",
+              desc: "Pantangan makanan, doa sebelum tindakan, jadwal puasa.",
+              detail: "Tanyakan apakah ada pantangan makanan setelah cabut gigi menurut kepercayaan pasien, atau apakah mereka perlu berdoa sebelum tindakan. Jadwalkan tindakan yang tidak mengganggu ibadah.",
+              example: "“Apakah ada pantangan makanan setelah cabut gigi menurut kepercayaan Anda?”"
+            },
+            {
+              title: "Cultural Humility",
+              desc: "Sikap belajar seumur hidup dari setiap pasien.",
+              detail: "Bukan berarti Anda harus tahu segalanya tentang semua budaya, tetapi Anda sadar bahwa pengetahuan Anda terbatas dan bersedia belajar dari pasien.",
+              example: "“Saya tidak tahu segalanya tentang budaya Anda — tolong bantu saya memahami.”"
+            }
+          ];
+
+          const activePoint = culturePoints[activeCulturePoint] || culturePoints[0];
+
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 9 · Penutup Sesi 1</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
+                <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+                  <div>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 9 · Penutup Sesi 1</p>
+                    <h2 class="text-5xl font-extrabold text-ink font-display">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-sage-100 border border-sage-200 text-sm font-bold text-sage-800">${activeCulturePoint + 1} <span class="text-muted font-normal">/ 6</span></span>
+                  </div>
+                </div>
 
                 <div class="grid grid-cols-5 gap-5">
-                  <div class="col-span-3 space-y-2.5">
-                    ${[
-                      "High-context vs low-context: sebagian pasien tidak menolak langsung — menghindar atau diam. Jangan puas dengan anggukan.",
-                      "Non-verbal: kontak mata, jarak, sentuhan, ekspresi. Di beberapa budaya, kontak mata dengan orang lebih tua dianggap tidak sopan.",
-                      "Hindari etnosentrisme & stereotip — jangan berasumsi 'orang dari daerah X pasti begini'.",
-                      "Gunakan penerjemah profesional (bukan anak/keluarga) untuk keputusan klinis penting — mis. informed consent bedah.",
-                      "Hormati tabu & ritual — pantangan makanan pasca-tindakan, doa sebelum tindakan, jadwal puasa.",
-                      "Cultural humility: 'Saya tidak tahu segalanya tentang budaya Anda — tolong bantu saya memahami.'"
-                    ].map(pt => `
-                      <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-paper border border-line text-sm text-ink leading-relaxed">
-                        <span class="w-2 h-2 rounded-full bg-sage-600 mt-2 shrink-0"></span>
-                        <span>${pt}</span>
-                      </div>
-                    `).join('')}
+                  <!-- Kiri: daftar poin budaya yang dapat diklik -->
+                  <div class="col-span-3 space-y-2">
+                    ${culturePoints.map((pt, idx) => {
+                      const isActive = activeCulturePoint === idx;
+                      return `
+                        <button onclick="activeCulturePoint=${idx}; renderCurrentSlide();"
+                          class="w-full text-left flex items-start gap-3 px-4 py-3 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 border-sage-600 text-white shadow-sm' : 'bg-paper border-line text-ink hover:border-sage-400'}">
+                          <span class="w-7 h-7 rounded-full text-sm font-bold flex items-center justify-center shrink-0 mt-0.5 ${isActive ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${idx + 1}</span>
+                          <div class="flex-1 min-w-0">
+                            <p class="text-lg font-bold font-display leading-snug ${isActive ? 'text-white' : 'text-ink'}">${pt.title}</p>
+                            <p class="text-sm leading-relaxed mt-0.5 ${isActive ? 'text-sage-100' : 'text-muted'}">${pt.desc}</p>
+                          </div>
+                        </button>
+                      `;
+                    }).join('')}
                   </div>
 
+                  <!-- Kanan: panel detail + comparison High/Low -->
                   <div class="col-span-2 flex flex-col gap-3">
-                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 flex-1 flex flex-col justify-between">
+                    <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 flex-1 flex flex-col justify-between">
                       <div>
-                        <div class="flex gap-1.5 mb-3">
-                          <button onclick="activeCultureTab='high'; renderCurrentSlide();" class="px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'high' ? 'bg-sage-600 text-white' : 'bg-white text-muted border border-sage-200'}">High-Context</button>
-                          <button onclick="activeCultureTab='low'; renderCurrentSlide();" class="px-3 py-1 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'low' ? 'bg-sage-600 text-white' : 'bg-white text-muted border border-sage-200'}">Low-Context</button>
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold bg-sage-600 text-white mb-3">Poin ${activeCulturePoint + 1}</span>
+                        <h3 class="text-lg font-bold text-ink font-display mb-2">${activePoint.title}</h3>
+                        <p class="text-sm text-muted leading-relaxed mb-3">${activePoint.detail}</p>
+                        <div class="bg-white border border-sage-200 rounded-2xl p-3">
+                          <p class="text-[10px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat</p>
+                          <p class="text-sm italic text-ink leading-relaxed">${activePoint.example}</p>
                         </div>
-                        ${activeCultureTab === 'high' ? `
-                          <h3 class="text-base font-bold text-ink font-display mb-2">Komunikasi Tidak Langsung</h3>
-                          <p class="text-xs text-muted leading-relaxed">Pasien cenderung mengangguk demi kesopanan meski belum paham atau belum setuju. Gali dengan pertanyaan terbuka: <em class="text-ink font-medium">"Apakah ada hal yang mengkhawatirkan atau ingin Anda tanyakan?"</em></p>
-                        ` : `
-                          <h3 class="text-base font-bold text-ink font-display mb-2">Komunikasi Eksplisit</h3>
-                          <p class="text-xs text-muted leading-relaxed">Pasien menyampaikan penolakan atau pertanyaan secara langsung dan jelas. Tetap pastikan ruang aman agar keputusan benar-benar berdasarkan pemahaman medis yang akurat.</p>
-                        `}
-                      </div>
-                      <div class="mt-4 pt-3 border-t border-sage-200">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700">Kunci Utama</p>
-                        <p class="text-xs text-ink font-medium mt-1">Cultural humility adalah sikap belajar seumur hidup dari setiap pasien.</p>
                       </div>
                     </div>
+
+                    <!-- Comparison High/Low context -->
+                    <div class="bg-white border border-line rounded-2xl p-4">
+                      <div class="flex gap-1.5 mb-3">
+                        <button onclick="activeCultureTab='high'; renderCurrentSlide();" class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'high' ? 'bg-sage-600 text-white' : 'bg-paper text-muted border border-line hover:text-ink'}">High-Context</button>
+                        <button onclick="activeCultureTab='low'; renderCurrentSlide();" class="flex-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${activeCultureTab === 'low' ? 'bg-sage-600 text-white' : 'bg-paper text-muted border border-line hover:text-ink'}">Low-Context</button>
+                      </div>
+                      ${activeCultureTab === 'high' ? `
+                        <h4 class="text-sm font-bold text-ink font-display mb-1">Komunikasi Tidak Langsung</h4>
+                        <p class="text-xs text-muted leading-relaxed">Pasien cenderung mengangguk demi kesopanan meski belum paham atau belum setuju. Gali dengan pertanyaan terbuka: <em class="text-ink font-medium">“Apakah ada hal yang mengkhawatirkan?”</em></p>
+                      ` : `
+                        <h4 class="text-sm font-bold text-ink font-display mb-1">Komunikasi Eksplisit</h4>
+                        <p class="text-xs text-muted leading-relaxed">Pasien menyampaikan penolakan atau pertanyaan secara langsung dan jelas. Tetap pastikan ruang aman agar keputusan berdasarkan pemahaman medis yang akurat.</p>
+                      `}
+                    </div>
                   </div>
+                </div>
+
+                <!-- Footer bar: Cultural Humility -->
+                <div class="mt-4 bg-ink text-white rounded-2xl px-5 py-3 flex items-center gap-3">
+                  <span class="text-2xl">🤝</span>
+                  <p class="text-sm leading-relaxed">
+                    <strong class="text-sage-300">Cultural humility</strong> adalah sikap belajar seumur hidup dari setiap pasien — bukan sertifikat yang bisa diraih dalam satu kuliah.
+                  </p>
                 </div>
               </div>
             </div>
           `;
+        }
 
                 case 10: {
           const tabs = [
