@@ -522,8 +522,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
         case 3: {
           const tabs = [
             { id: "1dari3", label: "30% Px Dewasa", title: "Kecemasan Dental Berat", body: "Sekitar 1 dari 3 pasien dewasa mengalami kecemasan dental berat. Komunikasi empatik adalah prasyarat klinis, bukan sekadar tambahan." },
-            { id: "kontak", label: "Kontak Dekat", title: "Pemicu Rasa Tidak Aman", body: "Suara bor, jarum, dan posisi berbaring telentang memicu kerentanan tinggi serta rasa kehilangan kendali pada pasien di kursi gigi." },
-            { id: "ragam", label: "Keberagaman", title: "Latar Belakang Beririsan", body: "Pasien hadir dari ragam budaya, bahasa, agama, usia, disabilitas, dan tingkat literasi kesehatan yang berbeda-beda." },
+            { id: "kontak", label: "Posisi Rentan", title: "Pemicu Rasa Tidak Aman", body: "Suara bor, jarum memicu kerentanan tinggi, dan posisi berbaring telentang di kursi gigi menyebabkan rasa kehilangan kendali pada pasien." },
+            { id: "ragam", label: "Keberagaman", title: "Latar Belakang Beririsan", body: "Pasien hadir dari ragam budaya, bahasa, agama, usia, disabilitas, dan tingkat literasi kesehatan yang berbeda-beda, saling beririsan." },
             { id: "risiko", label: "Risiko", title: "Dampak Klinis Langsung", body: "Jika komunikasi gagal: pasien menolak perawatan, tidak patuh instruksi pasca-tindakan, komplikasi medis, hingga trauma pengalaman dental." }
           ];
           const cur = tabs.find(t => t.id === activeRealityTab) || tabs[0];
@@ -729,7 +729,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                         <span class="hidden text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
                         <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
-                      <p class="text-2xl font-extrabold font-display">${b.title}</p>
+                      <p class="text-xl font-bold font-display">${b.title}</p>
                       <p class="text-lg mt-1.5 leading-[1.5] ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-sage-100'}">${b.desc}</p>
                     </button>
                   `).join('')}
