@@ -6,11 +6,11 @@
   <title>Manajemen Perilaku dan Komunikasi Adaptif pada Keberagaman Pasien</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
+  <script defer>
     tailwind.config = {
       theme: {
         extend: {
@@ -39,102 +39,130 @@
       }
     };
   </script>
+  
   <style>
-    :root {
-      --stage-w: 1280px;
-      --stage-h: 720px;
-    }
+:root {
+  --stage-w: 1280px;
+  --stage-h: 720px;
+}
 
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
 
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #000000;
-      color: #111111;
-      -webkit-font-smoothing: antialiased;
-      overflow: hidden;
-    }
+body {
+  font-family: "Inter", sans-serif;
+  background-color: #000000;
+  color: #111111;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
 
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
-    }
-    h1, h2 {font-weight:800;}
-      font-family: 'Nothing You Could Do';
-    .quote {
-      
-    }
-    /* Kontainer luar yang memusatkan kanvas */
-    #stageWrap {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+h1, h2, h3, h4,
+.font-display {
+  font-family: "Inter", "Plus Jakarta Sans", sans-serif;
+}
 
-    /* Kanvas tetap 16:9 (1280x720) */
-    #slideViewport {
-      width: var(--stage-w);
-      height: var(--stage-h);
-      background: #ffffff;
-      border: 1px solid #E2E6E1;
-      border-radius: 24px;
-      box-shadow: 0 1px 2px rgba(0,0,0,.04);
-      padding: 32px 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-      transform-origin: center center;
-      flex: none;
-    }
+h1, h2 {
+  font-weight: 800;
+}
 
-    #slideViewport::-webkit-scrollbar { width: 0; height: 0; }
+#stageWrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-    .slide-enter {
-      animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+#slideViewport {
+  position: relative;
+  flex: none;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e2e6e1;
+  border-radius: 24px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transform-origin: center center;
+}
 
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #CFD6CF; border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #9FB0A2; }
+#slideViewport::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
 
-        /* ===== Flip Card 3D (Slide 7) ===== */
-    .flip-scene {
-      perspective: 1200px;
-    }
-    .flip-card {
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.55s cubic-bezier(0.4, 0.0, 0.2, 1);
-      min-height: 125px;
-    }
-    .flip-card.is-open {
-      transform: rotateY(180deg);
-    }
-    .flip-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      border-radius: 1rem;
-      display: flex;
-      flex-direction: column;
-      padding: 0.9rem 1rem;
-    }
-    .flip-back {
-      transform: rotateY(180deg);
-    }
-  </style>
+.slide-enter {
+  animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cfd6cf;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9fb0a2;
+}
+
+/* ===== Flip Card 3D (Slide 7) ===== */
+.flip-scene {
+  perspective: 1200px;
+}
+
+.flip-card {
+  position: relative;
+  min-height: 125px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flip-card.is-open {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+}
+</style>
 </head>
 <body>
 
