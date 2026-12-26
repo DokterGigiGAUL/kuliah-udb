@@ -1009,7 +1009,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <div>
                     <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · De-Eskalasi & Simulasi</p>
-                    <h2 class="text-5xl font-extrabold text-ink font-display">Manajemen Perilaku dalam Situasi Sulit</h2>
+                    <h2 class="text-5xl font-extrabold text-ink font-display mb-6">Manajemen Perilaku dalam Situasi Sulit</h2>
                   </div>
                   <div class="inline-flex bg-paper border border-line rounded-xl p-1">
                     <button onclick="slide11Mode='langkah'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${slide11Mode === 'langkah' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">7 Langkah</button>
@@ -1018,17 +1018,17 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 </div>
 
                 ${slide11Mode === 'langkah' ? `
-                  <div class="grid grid-cols-5 gap-5">
-                    <div class="col-span-3 space-y-2">
+                  <div class="grid grid-cols-7 gap-5">
+                    <div class="col-span-5 space-y-2">
                       ${steps.map((s, i) => {
                         const isActive = activeDeescalationStep === i;
                         return `
                           <button onclick="activeDeescalationStep=${i}; renderCurrentSlide();"
                             class="text-left w-full flex items-start gap-3 px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'bg-sage-600 border-sage-600 text-white shadow-sm' : 'bg-paper border-line text-ink hover:border-sage-400'}">
                             <span class="w-7 h-7 rounded-full text-base font-bold flex items-center justify-center shrink-0 mt-0.5 ${isActive ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${i + 1}</span>
-                            <span class="text-base leading-snug">
+                            <span class="text-lg leading-snug">
                               <strong class="${isActive ? 'text-white' : 'text-ink'}">${s.title}</strong>
-                              <span class="${isActive ? 'text-sage-100' : 'text-muted'}"> — ${s.desc}</span>
+                              <span class="${isActive ? 'text-sage-100' : 'text-paper'}"> — ${s.desc}</span>
                             </span>
                           </button>
                         `;
@@ -1036,12 +1036,12 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                     </div>
 
                     <div class="col-span-2 bg-sage-50 border border-sage-300 rounded-3xl p-6 flex flex-col">
-                      <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-200 text-sage-800 mb-3 w-fit">Langkah ${activeDeescalationStep + 1}</span>
-                      <h3 class="text-xl font-bold text-ink font-display mb-2">${activeStep.title}</h3>
-                      <p class="text-sm text-muted leading-relaxed mb-4">${activeStep.detail}</p>
+                      <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-sage-200 text-sage-800 mb-3 w-fit">Langkah ${activeDeescalationStep + 1}</span>
+                      <h3 class="text-2xl font-extrabold text-ink font-display mb-2">${activeStep.title}</h3>
+                      <p class="text-sm text-muted leading-[1.5] mb-4">${activeStep.detail}</p>
                       <div class="bg-white border border-sage-200 rounded-2xl p-4 mt-auto">
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat Konkret</p>
-                        <p class="text-base text-ink font-medium leading-relaxed">${activeStep.example}</p>
+                      <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Contoh Kalimat Konkret</p>
+                      <p class="text-base font-hand text-ink font-medium leading-[1.25]">${activeStep.example}</p>
                       </div>
                     </div>
                   </div>
