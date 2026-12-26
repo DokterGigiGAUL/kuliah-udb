@@ -1016,14 +1016,13 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                     <div>
                       <div class="flex items-center gap-2 mb-3">
                         <span class="text-3xl">${cur.icon}</span>
-                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sage-200 text-sage-800 uppercase tracking-wider">Kategori</span>
+                      <h3 class="text-4xl font-extrabold text-ink font-display mb-3">${cur.title}</h3>
                       </div>
-                      <h3 class="text-3xl font-extrabold text-ink font-display mb-3">${cur.title}</h3>
-                      <p class="text-lg text-ink leading-relaxed">${cur.body}</p>
+                      <p class="text-xl text-ink leading-relaxed">${cur.body}</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-sage-200">
-                      <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700">Prinsip Kunci</p>
-                      <p class="text-sm text-muted font-medium mt-1">Ask first, don't assume — penyandang disabilitas adalah ahli kebutuhan mereka sendiri.</p>
+                      <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Prinsip Kunci</p>
+                      <p class="text-lg text-muted font-medium mt-1"><i>Ask first, don't assume</i> — penyandang disabilitas adalah ahli kebutuhan mereka sendiri.</p>
                     </div>
                   </div>
 
@@ -1033,11 +1032,11 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                     <div class="bg-white border border-sage-200 rounded-2xl p-5">
                       <div class="flex items-center gap-2 mb-3">
                         <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center">✓</span>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700">Tips Praktis</p>
+                        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Tips Praktis</p>
                       </div>
-                      <ul class="space-y-2">
+                      <ul class="space-y-1.5">
                         ${cur.tips.map(tip => `
-                          <li class="flex items-start gap-2 text-sm text-ink leading-relaxed">
+                          <li class="flex items-start gap-2 text-base text-ink leading-relaxed">
                             <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
                             <span>${tip}</span>
                           </li>
@@ -1049,9 +1048,9 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                     <div class="rounded-2xl p-5 border-2 border-red-300 bg-gradient-to-br from-red-50 via-rose-50 to-orange-50">
                       <div class="flex items-center gap-2 mb-3">
                         <span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">!</span>
-                        <p class="text-[11px] font-bold uppercase tracking-wider text-red-700">Kesalahan Umum</p>
+                        <p class="text-sm font-bold uppercase tracking-wider text-red-700">Kesalahan Umum</p>
                       </div>
-                      <p class="text-sm text-red-900 leading-relaxed">
+                      <p class="text-base text-red-900 leading-relaxed">
                         <strong class="text-red-700">Berbicara kepada pendamping, bukan kepada pasien</strong> — atau bicara terlalu cepat pada pasien disabilitas intelektual, dan langsung menyentuh tanpa izin.
                       </p>
                     </div>
@@ -1144,10 +1143,10 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
                     <div class="col-span-2 bg-sage-50 border border-sage-300 rounded-3xl p-6 flex flex-col">
                       <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-bold bg-sage-200 text-sage-800 mb-3 w-fit">Langkah ${activeDeescalationStep + 1}</span>
-                      <h3 class="text-2xl font-extrabold text-ink font-display mb-2">${activeStep.title}</h3>
-                      <p class="text-sm text-muted leading-[1.5] mb-4">${activeStep.detail}</p>
+                      <h3 class="text-3xl font-extrabold text-ink font-display mb-2 leading-[1.25]">${activeStep.title}</h3>
+                      <p class="text-base text-muted leading-[1.5] mb-4">${activeStep.detail}</p>
                       <div class="bg-white border border-sage-200 rounded-2xl p-4 mt-auto">
-                      <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Contoh Kalimat Konkret</p>
+                      <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Contoh Aplikasi Konkret</p>
                       <p class="text-base font-hand text-ink font-medium leading-[1.25]">${activeStep.example}</p>
                       </div>
                     </div>
