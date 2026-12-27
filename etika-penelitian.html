@@ -647,13 +647,13 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
                   </ul>
                 </div>
 
-                <p class="text-2xl font-extrabold capitalize text-sage-700 mb-3"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">--British Dental Journal, 2025</p></p>
+                <p class="text-2xl font-extrabold capitalize text-sage-700 mb-2"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-3">--British Dental Journal, 2025</p></p>
                 <div class="grid grid-cols-3 gap-3">
                   ${skills.map((s, idx) => `
                     <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
-                      <p class="text-xl font-bold font-display mt-43 leading-15">${s.t}</p>
-                      <p class="text-base mt-32 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
+                      <p class="text-xl font-bold font-display mt-3 leading-15">${s.t}</p>
+                      <p class="text-base mt-2 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -716,8 +716,8 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
       </div>
 
       <!-- PANEL DETAIL AKTIF -->
-      <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-        <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.t}</h3>
+      <div class="bg-sage-50 border border-sage-300 rounded-3xl px-6 py-4 mb-5">
+        <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
         <p class="text-lg text-ink leading-relaxed">${cur.d}</p>
       </div>
 
