@@ -306,55 +306,64 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
         }
 
         case 3: {
-          const principles = [
-            { title: "Respect for Person", sub: "Menghormati harkat dan martabat manusia", body: "Wajib Informed Consent/ Penjelasan Sebelum Persetujuan (PSP), sukarela, rahasia terlindungi" },
-            { title: "Beneficence", sub: "Berbuat baik, do no harm", body: "Manfaat potensial harus melebihi risiko; risiko diminimalkan" },
-            { title: "Justice", sub: "Keadilan, tidak diskriminatif", body: "Beban dan manfaat terdistribusi adil; lindungi subjek rentan" }
-          ];
-          const cur = principles[activePrincipleIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 3 · Etika Penelitian</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Etika Penelitian — Tiga Prinsip Dasar</h2>
-                <p class="text-base text-muted mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
+  const principles = [
+    { title: "Respect for Person", sub: "Menghormati harkat dan martabat manusia", body: "Wajib Informed Consent (PSP), kesediaan sukarela, hormati keputusan menolak, menjunjung privasi/ rahasia terlindungi" },
+    { title: "Beneficence", sub: "Berbuat baik, do no harm", body: "Manfaat potensial harus melebihi risiko; risiko diminimalkan. Jika terjadi komplikasi, peneliti wajib menanganinya." },
+    { title: "Justice", sub: "Keadilan, tidak diskriminatif", body: "Beban dan manfaat terdistribusi adil; lindungi subjek rentan. Manfaat penelitian harus kembali ke komunitas." }
+  ];
+  const cur = principles[activePrincipleIdx];
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 3 · Etika Penelitian</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Etika Penelitian — Tiga Prinsip Dasar</h2>
+        <p class="text-base text-muted mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
 
-                <div class="grid grid-cols-3 gap-3 mb-5">
-                  ${principles.map((p, idx) => `
-                    <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-xl font-bold font-display">${p.title}</p>
-                      <p class="text-sm mt-1 leading-125 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
-                    </button>
-                  `).join('')}
-                </div>
+        <!-- Dua kolom: kiri kartu prinsip vertikal, kanan kartu penjelasan -->
+        <div class="grid grid-cols-2 gap-4 mb-5">
+          <!-- KIRI: 3 kartu vertikal -->
+          <div class="flex flex-col gap-3">
+            ${principles.map((p, idx) => `
+              <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      
+                <p class="text-xl font-bold font-display">${p.title}</p>
+                <p class="text-base mt-1 leading-125 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
+              </button>
+            `).join('')}
+          </div>
 
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-                  <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.title}</h3>
-                  <p class="text-lg text-ink leading-15 mb-3">${cur.sub}</p>
-                  <div class="bg-white border border-sage-300 rounded-2xl p-4">
-                    <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
-                    <p class="text-sm text-ink font-medium">${cur.body}</p>
-                  </div>
-                </div>
-
-                <div class="bg-paper border border-line rounded-2xl p-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Regulasi kunci di Indonesia</p>
-                  <ul class="text-xs text-muted space-y-1">
-                    <li>• <strong class="text-ink">UU No. 36/2009</strong> tentang Kesehatan (Pasal 44 ayat 2): uji coba pada manusia wajib berdasarkan tiga prinsip etik umum</li>
-                    <li>• <strong class="text-ink">PP No. 39/1995</strong>: persetujuan tertulis wajib untuk penelitian pada manusia</li>
-                    <li>• <strong class="text-ink">SK Menkes No. 1333/2002</strong> tentang Persetujuan Penelitian Kesehatan</li>
-                  </ul>
-                </div>
-              </div>
+          <!-- KANAN: kartu penjelasan -->
+          <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+            <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.title}</h3>
+            <p class="text-lg text-ink leading-15 mb-3">${cur.body}</p>
             </div>
-          `;
-        }
+            <div class="bg-white border border-sage-200 rounded-2xl p-4">
+              <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
+              <p class="text-base text-ink font-medium">${cur.body}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Regulasi kunci: horizontal penuh -->
+        <div class="bg-amber-100 border border-amber-200 border-line rounded-2xl p-4">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-2">Regulasi kunci di Indonesia</p>
+          <ul class="text-xs text-muted space-y-1">
+            <li>• <strong class="text-amber-800">UU No. 36/2009</strong> tentang Kesehatan (Pasal 44 ayat 2): uji coba pada manusia wajib berdasarkan tiga prinsip etik umum</li>
+            <li>• <strong class="text-amber-800">PP No. 39/1995</strong>: persetujuan tertulis wajib untuk penelitian pada manusia</li>
+            <li>• <strong class="text-amber-800">SK Menkes No. 1333/2002</strong> tentang Persetujuan Penelitian Kesehatan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
                 case 4: {
           const topics = [
             { t: "Tujuan penelitian & Penggunaan hasil", d: "Jelaskan tujuan studi secara awam dan bagaimana hasil akan digunakan (publikasi, kebijakan, produk). Subjek berhak tahu ke mana datanya akan pergi." },
             { t: "Jaminan kerahasiaan identitas & data pribadi", d: "Sampaikan bagaimana identitas dilindungi: anonimisasi, kode subjek, akses terbatas, penyimpanan terenkripsi, dan siapa yang boleh melihat data." },
-            { t: "Metode yang digunakan", d: "Jelaskan prosedur yang akan dijalani subjek: berapa lama, berapa kali kunjungan, alat apa, apakah ada rasa sakit atau ketidaknyamanan." },
+            { t: "Metode yang digunakan", d: "Jelaskan prosedur yang akan dijalani subjek: berapa lama, berapa kali kunjungan, alat dan bahan apa yang dipergunakan, apakah ada rasa sakit atau ketidaknyamanan." },
             { t: "Risiko yang mungkin timbul", d: "Sebutkan risiko medis, psikologis, sosial, dan ekonomi secara jujur. Jelaskan juga upaya minimisasi risiko dan kompensasi bila terjadi cedera." },
             { t: "Hak menghentikan keterlibatan", d: "Subjek berhak keluar kapan saja tanpa konsekuensi, tanpa perlu alasan, dan tanpa kehilangan hak atas pelayanan kesehatan yang sedang berjalan." }
           ];
@@ -364,7 +373,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 4 · Informed Consent (Bagian 1)</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Informed Consent — Yang Harus Disampaikan</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${topics.map((tp, idx) => `
                     <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
@@ -387,7 +396,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           const apps = [
             { t: "Spesimen gigi/darah", d: "Perlu term of donation tersendiri: jenis spesimen, jumlah, tujuan penggunaan, durasi penyimpanan, siapa yang mengakses, dan hak subjek untuk menarik spesimen." },
             { t: "Subjek anak-anak", d: "Perlu TALE (usia 7–17) sebagai persetujuan anak + persetujuan orang tua/wali. Jelaskan dengan bahasa sesuai usia; hormati penolakan anak." },
-            { t: "Penelitian observasional/survei", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
+            { t: "Survei/  observasional", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
             { t: "Data rekam medik", d: "Perlu izin akses dari institusi + anonimisasi sebelum analisis. Jelaskan dasar hukum, siapa yang memegang kunci, dan jaminan kerahasiaan." }
           ];
           const cur = apps[activeConsentAppIdx];
@@ -396,7 +405,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Informed Consent (Bagian 2)</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Informed Consent — Aplikasi Spesifik Kedokteran Gigi</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="grid grid-cols-4 gap-2.5 mb-5">
                   ${apps.map((ap, idx) => `
                     <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
