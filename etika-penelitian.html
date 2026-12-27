@@ -140,11 +140,14 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
       { id: 5, title: "Informed Consent — Kedokteran Gigi", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 20–25",
         notes: "Fokus pada pengaplikasian di bidang kedokteran gigi: spesimen gigi/darah, subjek anak (TALE), penelitian observasional, dan data rekam medik.",
         pacing: "Klik tiap kartu judul; gunakan pertanyaan refleksi di akhir slide sebagai pemantik diskusi 2–3 menit.",
-        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
+        narasi: `Informed consent itu bukan formulir yang disodorkan lalu ditandatangani. Ada lima hal yang wajib disampaikan: tujuan penelitian dan penggunaan hasil, jaminan kerahasiaan, metode yang dipakai, risiko yang mungkin timbul, dan hak subjek untuk berhenti kapan saja.
+Sekarang, di kedokteran gigi ada kekhususan. Pertama, kalau penelitian memakai spesimen gigi atau darah, perlu term of donation tersendiri — bukan sekadar consent biasa. Kedua, kalau subjeknya anak-anak — dan ini sering terjadi di riset karies atau preventif — perlu TALE (Term of Assent) untuk usia 7 sampai 17 tahun, ditambah persetujuan orang tua. Ketiga, penelitian observasional atau survei tetap perlu klirens etik, meskipun formulirnya berbeda. Keempat, kalau memakai data rekam medik, perlu izin akses dan anonimisasi.
+Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan? Jawabannya minimal: klirens etik, PSP untuk orang tua, TALE untuk anak, dan pernyataan kerahasiaan data.` },
       { id: 6, title: "GCP — Prinsip Inti", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 25–33",
         notes: "GCP adalah standar internasional, bukan sekadar formalitas. Tekankan lima prinsip inti dan pembaruan ICH E6(R3) 2025 dengan pendekatan berbasis risiko.",
         pacing: "Klik tiap kartu prinsip; beri contoh konkret pelanggaran GCP di lapangan.",
-        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
+        narasi: `Apa saja kewajiban praktis peneliti menurut GCP? Pertama, kualifikasi — peneliti harus memahami protokol dan punya kompetensi klinis. Kedua, informed consent — menjamin staf terlatih menyampaikan PSP, dan PSP disetujui Komite Etik sebelum penelitian dimulai. Ketiga, kepatuhan protokol — tidak boleh mengubah protokol tanpa amandemen yang disetujui. Keempat, supervisi tim — menjamin prosedur PSP, transfer data rekam medik ke CRF, dan pelaporan kejadian tidak diinginkan berjalan benar. Kelima, pelayanan medik — menjamin tersedianya layanan medis memadai jika terjadi kejadian tidak diinginkan.
+Sekarang, relevansinya untuk teman-teman semester 3: meskipun belum melakukan uji klinik, prinsip GCP tetap berlaku untuk penelitian observasional dan studi klinis skripsi. Misalnya, penelitian potong lintang tentang prevalensi lesi oral tetap menuntut informed consent, kerahasiaan data, dan persetujuan etik. Jadi jangan bilang 'ah, saya kan cuma skripsi, tidak perlu GCP' — prinsipnya tetap sama.` },
       { id: 7, title: "GCP — Tanggung Jawab Peneliti", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 33–39",
         notes: "Mahasiswa semester 3 belum melakukan uji klinik, tetapi prinsip GCP tetap berlaku untuk penelitian observasional dan skripsi.",
         pacing: "Hubungkan tiap kewajiban dengan tugas akhir mahasiswa: informed consent, kerahasiaan, persetujuan etik.",
@@ -441,41 +444,90 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
         }
         
         case 6: {
-          const gcp = [
-            { title: "Hak & keselamatan subjek", desc: "Selalu mengalahkan kepentingan ilmu" },
-            { title: "Kepatuhan protokol", desc: "Tidak menyimpang tanpa persetujuan etik & sponsor" },
-            { title: "Informed consent sukarela", desc: "Diperoleh sebelum partisipasi, dari subjek/wakil sah" },
-            { title: "Kerahasiaan rekaman", desc: "Identitas subjek dilindungi; akses terbatas" },
-            { title: "Sistem mutu", desc: "Prosedur menjamin mutu di setiap aspek uji klinik" }
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Good Clinical Practice</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
+  const gcp = [
+    {
+      title: "Hak & keselamatan subjek",
+      desc: "Selalu mengalahkan kepentingan ilmu",
+      detail: "Jika terjadi konflik antara kelanjutan studi dan keselamatan subjek, studi harus dihentikan atau subjek dikeluarkan. Contoh pelanggaran: melanjutkan uji meski ada sinyal efek samping serius.",
+      tag: "Prinsip #1"
+    },
+    {
+      title: "Kepatuhan protokol",
+      desc: "Tidak menyimpang tanpa persetujuan etik & sponsor",
+      detail: "Setiap deviasi protokol harus terdokumentasi dan dilaporkan. Contoh pelanggaran: mengubah dosis atau jadwal kunjungan tanpa amandemen yang disetujui.",
+      tag: "Prinsip #2"
+    },
+    {
+      title: "Informed consent sukarela",
+      desc: "Diperoleh sebelum partisipasi, dari subjek/wakil sah",
+      detail: "Persetujuan harus diberikan tanpa paksaan, setelah penjelasan lengkap, dan sebelum prosedur apa pun dimulai. Contoh pelanggaran: menandatangani formulir setelah tindakan dilakukan.",
+      tag: "Prinsip #3"
+    },
+    {
+      title: "Kerahasiaan rekaman",
+      desc: "Identitas subjek dilindungi; akses terbatas",
+      detail: "Data diidentifikasi dengan kode, bukan nama. Akses hanya untuk pihak berwenang. Contoh pelanggaran: menyimpan daftar nama subjek di folder bersama tanpa enkripsi.",
+      tag: "Prinsip #4"
+    },
+    {
+      title: "Sistem penjaminan mutu",
+      desc: "Prosedur menjamin mutu di setiap aspek uji klinik",
+      detail: "SOP, pelatihan staf, audit internal, dan monitoring berkala. Contoh pelanggaran: tidak ada verifikasi data sumber (source data verification) sebelum analisis.",
+      tag: "Prinsip #5"
+    }
+  ];
+  const cur = gcp[activeGcpIdx];
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 6 · Good Clinical Practice</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
+        <p class="text-base text-muted mb-4">Klik tiap kartu untuk melihat contoh konkret</p>
 
-                <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5 mb-5">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi</p>
-                  <p class="text-sm text-ink leading-15">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
-                </div>
+        <!-- Definisi ringkas -->
+        <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4 flex items-start gap-3">
+          <span class="px-2 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0 mt-0.5">Definisi</span>
+          <p class="text-base text-ink leading-15">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
+        </div>
 
-                <div class="grid grid-cols-5 gap-2.5 mb-5">
-                  ${gcp.map((g, idx) => `
-                    <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeGcpIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-sm font-bold font-display leading-115">${g.title}</p>
-                      <p class="text-sm  mt-1.5 leading-15 ${activeGcpIdx === idx ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
-                    </button>
-                  `).join('')}
+        <!-- 5 kartu prinsip -->
+        <div class="grid grid-cols-5 gap-2.5 mb-4">
+          ${gcp.map((g, idx) => {
+            const active = activeGcpIdx === idx;
+            return `
+              <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="group relative flex flex-col text-left p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer ${active ? 'bg-sage-600 text-white border-sage-600 shadow-md -translate-y-0.5' : 'bg-paper text-ink border-line hover:border-sage-500 hover:-translate-y-0.5 hover:shadow-sm'}">
+             <div class="inline-flex gap-2">   <p class="my-auto inline-flex w-6 h-6 rounded-full items-center justify-center text-base font-bold mb-2 ${active ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800 group-hover:bg-sage-300'}">${idx + 1}</p>
+                <p class="text-lg font-bold font-display leading-115 ${active ? 'text-sage-50' : 'text-sage-700'}">${g.title}</p>
                 </div>
+                <p class="text-sm mt-1.5 leading-15 ${active ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
+                ${active ? `<span class="hidden absolute top-2 right-2 text-white text-xs">✓</span>` : ''}
+              </button>
+            `;
+          }).join('')}
+        </div>
 
-                <div class="bg-paper border border-line rounded-2xl p-4 flex items-start gap-3">
-                  <span class="px-2.5 py-1 rounded-lg bg-ink text-white text-sm  font-bold shrink-0">Update</span>
-                  <p class="text-xs text-muted leading-15"><strong class="text-ink">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
+        <!-- Panel detail dinamis -->
+        <div class="bg-white border-2 border-sage-300 rounded-2xl p-4 mb-4 transition-all duration-200">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2 py-0.5 rounded-md bg-sage-600 text-white text-[10px] font-bold uppercase tracking-wider">${cur.tag}</span>
+            <h3 class="text-base font-bold text-ink font-display">${cur.title}</h3>
+          </div>
+          <p class="text-sm text-ink leading-15 mb-2">${cur.desc}</p>
+          <div class="bg-sage-50 border border-sage-200 rounded-xl p-3">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh & Konsekuensi</p>
+            <p class="text-xs text-muted leading-15">${cur.detail}</p>
+          </div>
+        </div>
+
+        <!-- Update ICH E6(R3) -->
+        <div class="bg-red-700 text-white rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0">Update</span>
+          <p class="text-xs text-sage-50 leading-15"><strong class="text-white">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
         case 7: {
           const resp = [
@@ -488,9 +540,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 6 · GCP — Tanggung Jawab Peneliti</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 7 · GCP — Tanggung Jawab Peneliti</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">GCP — Tanggung Jawab Peneliti (Investigators)</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="space-y-2.5 mb-5">
                   ${resp.map((r, i) => `
                     <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-paper border border-line">
@@ -521,9 +573,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 7 · Critical Appraisal</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Mengapa Penting?</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
                   <ul class="text-sm text-ink space-y-1.5">
@@ -557,7 +609,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal — Tiga Langkah</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Critical Appraisal — Tiga Langkah</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Tiga Langkah Sistematis</h2>
                 <p class="text-base text-muted mb-6">Kerangka kerja CA (Qin et al., 2025)</p>
 
@@ -596,9 +648,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Evidence-Based Dentistry</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 10 · Evidence-Based Dentistry</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
                   <p class="text-xs text-ink leading-15 italic">Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences.</p>
@@ -641,7 +693,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 10 · EBD — Lima Langkah Proses</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD — Lima Langkah Proses</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD — Lima Langkah Proses</h2>
                 <p class="text-base text-muted mb-4">Menurut Australian Dental Association (2025)</p>
 
@@ -680,9 +732,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD dalam Praktik</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · EBD dalam Praktik</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
                   <p class="text-sm text-ink leading-15">Karies dentin dalam molar pertama mandibula — amalgam vs komposit?</p>
@@ -726,9 +778,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · Proposal Penelitian</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Proposal Penelitian</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Proposal Penelitian — Struktur Minimal</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="border border-line rounded-2xl overflow-hidden bg-white">
                   <table class="w-full text-left border-collapse">
                     <thead>
@@ -768,7 +820,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Item Etik Wajib</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Item Etik Wajib</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Item Etik yang Wajib Dicantumkan</h2>
                 <p class="text-xs text-muted mb-4">Berdasarkan pedoman klirens etik BRIN dan praktik internasional</p>
 
@@ -802,9 +854,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Integrasi Kelima Topik</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Integrasi Kelima Topik</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
                   <p class="text-sm text-ink leading-15">Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun</p>
@@ -838,7 +890,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Ringkasan</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Ringkasan</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Ringkasan dan Pesan Kunci</h2>
                 <p class="text-xs text-muted mb-4">Lima hal yang harus diingat</p>
 
@@ -879,9 +931,9 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Daftar Pustaka</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 17 · Daftar Pustaka</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Referensi Utama</h2>
-
+                <p class="text-base text-[#ffffff] mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
                     <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-15">
