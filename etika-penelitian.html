@@ -17,10 +17,10 @@
               50: '#F4F7F4', 100: '#EEF3EF', 200: '#DAE4DC', 300: '#B8CBBB',
               500: '#7C9A82', 600: '#6B8E76', 700: '#52705B', 800: '#3D5444',
             },
-          ink: '#09090B',
-          muted: '#3F3F46',
+          ink: '#111111',
+          muted: '#4A4F4B',
           line: '#E2E6E1',
-          paper: '#F7FCFF',
+          paper: '#fafafa',
         },
         fontFamily: {
           sans: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
@@ -30,6 +30,7 @@
         },
         lineHeight: {
           '115': '1.15',
+          '125': '1.25',
           '15': '1.5',
         },
       },
@@ -104,7 +105,7 @@
     <div id="notesPanelBody"></div>
   </div>
 
-  <div class="px-5 py-3 border-t border-line bg-paper text-[11px] text-muted">
+  <div class="px-5 py-3 border-t border-line bg-paper text-sm  text-muted">
     <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">N</kbd> buka/tutup · 
     <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">1</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">2</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">3</kbd> ganti tab
   </div>
@@ -235,7 +236,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-300">
                   MODUL INTEGRATIF KEDOKTERAN GIGI
                 </span>
                 <span class="hidden text-xs font-medium text-muted">Semester 3 · Draft Presentasi</span>
@@ -252,12 +253,12 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 
               </div>
 
-              <div class="pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+              <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
                 <div class="grid grid-rows-2 grid-flow-col gap-x-5 gap-y-2">
-                  <p class="mt-4 text-3xl text-muted max-w-2xl leading-15 font-extrabold">
+                  <p class="text-3xl text-muted max-w-2xl leading-15 font-extrabold">
                   drg. Agam F. Erwana, Sp.P.M.
                 </p>
-                <p class="mt-4 text-base text-muted max-w-2xl leading-15">
+                <p class="text-base text-muted max-w-2xl">
                   DOKTER GIGI SPESIALIS PENYAKIT MULUT
                 </p>
                 </div>
@@ -287,18 +288,18 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-5 gap-3 mb-5">
                   ${roadmap.map((r, idx) => `
-                    <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeRoadmapIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${r.n}</span>
-                      <p class="text-sm font-bold font-display mt-2 leading-snug">${r.title}</p>
-                      <p class="text-[11px] mt-1.5 leading-15 ${activeRoadmapIdx === idx ? 'text-sage-50' : 'text-muted'}">${r.short}</p>
+                      <h3 class="text-xl font-extrabold font-display mt-3 leading-snug">${r.title}</h3>
+                      <p class="text-sm mt-1 leading-125 ${activeRoadmapIdx === idx ? 'text-sage-50' : 'text-muted'}">${r.short}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Keterkaitan Topik ${cur.n}</p>
-                  <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.title}</h3>
-                  <p class="text-base text-ink leading-15">${cur.detail}</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Keterkaitan Topik ${cur.n}</p>
+                  <h3 class="text-3xl font-bold text-ink font-display mb-2">${cur.title}</h3>
+                  <p class="text-lg text-ink leading-15">${cur.detail}</p>
                 </div>
               </div>
             </div>
@@ -307,7 +308,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
         case 3: {
           const principles = [
-            { title: "Respect for Person", sub: "Menghormati harkat dan martabat manusia", body: "Wajib Informed Consent (PSP), sukarela, rahasia terlindungi" },
+            { title: "Respect for Person", sub: "Menghormati harkat dan martabat manusia", body: "Wajib Informed Consent/ Penjelasan Sebelum Persetujuan (PSP), sukarela, rahasia terlindungi" },
             { title: "Beneficence", sub: "Berbuat baik, do no harm", body: "Manfaat potensial harus melebihi risiko; risiko diminimalkan" },
             { title: "Justice", sub: "Keadilan, tidak diskriminatif", body: "Beban dan manfaat terdistribusi adil; lindungi subjek rentan" }
           ];
@@ -321,24 +322,24 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${principles.map((p, idx) => `
-                    <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
-                      <p class="text-base font-bold font-display">${p.title}</p>
-                      <p class="text-xs mt-1.5 leading-15 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
+                    <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="text-xl font-extrabold font-display">${p.title}</p>
+                      <p class="text-sm mt-1 leading-125 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
-                  <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.title}</h3>
-                  <p class="text-base text-ink leading-15 mb-3">${cur.sub}</p>
-                  <div class="bg-white border border-sage-200 rounded-2xl p-4">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
+                  <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.title}</h3>
+                  <p class="text-lg text-ink leading-15 mb-3">${cur.sub}</p>
+                  <div class="bg-white border border-sage-300 rounded-2xl p-4">
+                    <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
                     <p class="text-sm text-ink font-medium">${cur.body}</p>
                   </div>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Regulasi kunci di Indonesia</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Regulasi kunci di Indonesia</p>
                   <ul class="text-xs text-muted space-y-1">
                     <li>• <strong class="text-ink">UU No. 36/2009</strong> tentang Kesehatan (Pasal 44 ayat 2): uji coba pada manusia wajib berdasarkan tiga prinsip etik umum</li>
                     <li>• <strong class="text-ink">PP No. 39/1995</strong>: persetujuan tertulis wajib untuk penelitian pada manusia</li>
@@ -367,15 +368,15 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${topics.map((tp, idx) => `
-                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
-                      <span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-[11px] font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</span>
+                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-sm  font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</span>
                       <p class="text-xs font-bold font-display mt-2 leading-snug">${tp.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
                   <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
               </div>
@@ -399,14 +400,14 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-4 gap-2.5 mb-5">
                   ${apps.map((ap, idx) => `
-                    <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <p class="text-sm font-bold font-display leading-snug">${ap.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
                   <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
 
@@ -420,7 +421,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                       </div>
                     ` : ''}
                     <div class="mt-3">
-                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-200 hover:bg-sage-100'}">
+                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-300 hover:bg-sage-100'}">
                         ${consentRevealed ? '✓ Sembunyikan Panduan' : 'Tampilkan Panduan Diskusi'}
                       </button>
                     </div>
@@ -445,22 +446,22 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Good Clinical Practice</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5 mb-5">
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi</p>
                   <p class="text-sm text-ink leading-15">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${gcp.map((g, idx) => `
-                    <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeGcpIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeGcpIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <p class="text-sm font-bold font-display leading-snug">${g.title}</p>
-                      <p class="text-[11px] mt-1.5 leading-15 ${activeGcpIdx === idx ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
+                      <p class="text-sm  mt-1.5 leading-15 ${activeGcpIdx === idx ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 flex items-start gap-3">
-                  <span class="px-2.5 py-1 rounded-lg bg-ink text-white text-[11px] font-bold shrink-0">Update</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-ink text-white text-sm  font-bold shrink-0">Update</span>
                   <p class="text-xs text-muted leading-15"><strong class="text-ink">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
                 </div>
               </div>
@@ -494,7 +495,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 flex items-start gap-3">
+                <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 flex items-start gap-3">
                   <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Relevansi</span>
                   <p class="text-xs text-ink leading-15">Meskipun belum melakukan uji klinik, prinsip GCP berlaku untuk penelitian observasional dan studi klinis skripsi — <strong>informed consent, kerahasiaan data, dan persetujuan etik tetap wajib.</strong></p>
                 </div>
@@ -516,7 +517,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Critical Appraisal — Mengapa Penting?</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
                   <ul class="text-sm text-ink space-y-1.5">
                     <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
                     <li>• Sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya</li>
@@ -526,7 +527,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Tiga keterampilan inti critical appraisal (British Dental Journal, 2025):</p>
                 <div class="grid grid-cols-3 gap-3">
                   ${skills.map((s, idx) => `
-                    <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
                       <p class="text-sm font-bold font-display mt-2 leading-snug">${s.t}</p>
                       <p class="text-xs mt-1.5 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
@@ -554,20 +555,20 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${steps.map((s, idx) => `
-                    <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <p class="text-xs font-bold uppercase tracking-wider ${activeCaStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Langkah ${idx + 1}</p>
                       <p class="text-base font-bold font-display mt-1">${s.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
                   <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.t}</h3>
                   <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Keterampilan pendukung wajib:</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Keterampilan pendukung wajib:</p>
                   <ul class="text-xs text-muted space-y-1">
                     <li>• Memahami desain penelitian (RCT, kohort, case-control, cross-sectional)</li>
                     <li>• Memahami prinsip epidemiologi dan biostatistik dasar</li>
@@ -590,14 +591,14 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Evidence-Based Dentistry</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 mb-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4">
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
                   <p class="text-xs text-ink leading-15 italic">Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 mb-4">
                   ${pillars.map((p, idx) => `
-                    <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
                       <p class="text-sm font-bold font-display leading-snug">${p.t}</p>
                       <p class="text-xs mt-1.5 leading-15 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
                     </button>
@@ -605,7 +606,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 </div>
 
                 <div class="flex items-center justify-between gap-3">
-                  <button onclick="ebdMythsOpen = !ebdMythsOpen; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${ebdMythsOpen ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                  <button onclick="ebdMythsOpen = !ebdMythsOpen; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${ebdMythsOpen ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                     ${ebdMythsOpen ? '▲ Sembunyikan "Yang BUKAN EBD"' : '▼ Tampilkan "Yang BUKAN EBD"'}
                   </button>
                 </div>
@@ -638,21 +639,21 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
                   ${steps.map((s, idx) => `
-                    <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeEbdStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeEbdStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <p class="text-[10px] font-bold uppercase tracking-wider ${activeEbdStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Langkah ${idx + 1}</p>
                       <p class="text-sm font-bold font-display mt-1 leading-snug">${s.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-5 mb-4">
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 mb-4">
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.t}</h3>
                   <p class="text-sm text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-3.5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1.5">Hierarki bukti (tertinggi → terendah)</p>
-                  <p class="text-[11px] text-muted leading-15">RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1.5">Hierarki bukti (tertinggi → terendah)</p>
+                  <p class="text-sm  text-muted leading-15">RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli</p>
                 </div>
               </div>
             </div>
@@ -675,26 +676,26 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
                   <p class="text-sm text-ink leading-15">Karies dentin dalam molar pertama mandibula — amalgam vs komposit?</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
                   ${steps.map((s, idx) => `
-                    <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeCaseStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeCaseStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <p class="text-[10px] font-bold uppercase tracking-wider ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">${idx + 1}</p>
                       <p class="text-sm font-bold font-display mt-1">${s.label}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-5 mb-4">
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 mb-4">
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.label}</h3>
                   <p class="text-base text-ink leading-15">${cur.content}</p>
                 </div>
 
                 <div class="bg-ink text-white rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
                   <p class="text-sm leading-15">EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.</p>
                 </div>
               </div>
@@ -723,7 +724,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <div class="border border-line rounded-2xl overflow-hidden bg-white">
                   <table class="w-full text-left border-collapse">
                     <thead>
-                      <tr class="bg-sage-50 border-b border-line text-[11px] uppercase tracking-wider text-sage-800 font-bold">
+                      <tr class="bg-sage-50 border-b border-line text-sm  uppercase tracking-wider text-sage-800 font-bold">
                         <th class="px-4 py-2.5 w-1/4">Bagian</th>
                         <th class="px-4 py-2.5">Isi</th>
                       </tr>
@@ -773,7 +774,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 </div>
 
                 <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">Kesalahan umum mahasiswa</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-amber-800 mb-1">Kesalahan umum mahasiswa</p>
                   <p class="text-xs text-amber-900 leading-15">Menulis 'akan dilakukan informed consent' tanpa menjelaskan <strong>siapa</strong> yang menyampaikan, <strong>kapan</strong>, <strong>dokumen apa</strong>, dan <strong>bagaimana kerahasiaan dijaga</strong>.</p>
                 </div>
               </div>
@@ -797,20 +798,20 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
                   <p class="text-sm text-ink leading-15">Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
                   ${topics.map((tp, idx) => `
-                    <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeIntegrationIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                    <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeIntegrationIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <p class="text-sm font-bold font-display leading-snug">${tp.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Pertanyaan pemandu — ${cur.t}</p>
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Pertanyaan pemandu — ${cur.t}</p>
                   <p class="text-lg text-ink leading-15">${cur.q}</p>
                 </div>
               </div>
@@ -835,10 +836,10 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
 
                 <div class="grid grid-cols-5 gap-3 mb-4">
                   ${points.map((p, i) => `
-                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5">
-                      <span class="inline-flex w-6 h-6 rounded-full bg-sage-600 text-white text-[11px] font-bold items-center justify-center">${i + 1}</span>
+                    <div class="bg-sage-50 border border-sage-300 rounded-2xl p-3.5">
+                      <span class="inline-flex w-6 h-6 rounded-full bg-sage-600 text-white text-sm  font-bold items-center justify-center">${i + 1}</span>
                       <p class="text-sm font-bold text-ink font-display mt-2 leading-snug">${p.t}</p>
-                      <p class="text-[11px] text-muted mt-1.5 leading-15">${p.d}</p>
+                      <p class="text-sm  text-muted mt-1.5 leading-15">${p.d}</p>
                     </div>
                   `).join('')}
                 </div>
@@ -905,15 +906,15 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               <span>Catatan Penyaji</span>
-              <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-200 text-sage-700">N</kbd>
+              <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-300 text-sage-700">N</kbd>
             </button>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-paper border border-line text-sage-800">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-sm  font-semibold bg-paper border border-line text-sage-800">
               <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
               <span>Sync Aktif</span>
             </span>
           </div>
           <div class="flex items-center gap-2 text-xs text-muted">
-            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-800 font-semibold border border-sage-200">${s.session}</span>
+            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-800 font-semibold border border-sage-300">${s.session}</span>
             <span class="font-medium">${s.duration}</span>
           </div>
         </div>
@@ -928,7 +929,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
       `).join('');
 
       return `
-        <div class="mt-6 pt-4 border-t border-line flex items-center justify-between gap-3">
+        <div class="mt-4 pt-4 border-t border-line flex items-center justify-between gap-3">
           <!-- KIRI: tombol langkah berdampingan -->
           <div class="flex items-center gap-3">
             <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-sage-700 border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
@@ -941,7 +942,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
               ${optionsHtml}
             </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200">
+            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-100 border border-sage-200">
               ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
             </span>
           </div>
@@ -952,7 +953,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
               ${optionsHtml}
             </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-200">
+            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-300">
               ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
             </span>
           </div>
@@ -1122,8 +1123,8 @@ function renderNotesPanel() {
 
   if (notesTab === 'narasi') {
     body.innerHTML = `
-      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
+      <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5">
+        <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
         <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
       </div>
     `;
@@ -1132,11 +1133,11 @@ function renderNotesPanel() {
     const promptList = Array.isArray(rawPrompt) ? rawPrompt : [rawPrompt];
     body.innerHTML = `
       <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
+        <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
         <p class="text-sm text-ink leading-15">${s.notes}</p>
       </div>
       <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
+        <p class="text-sm  font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
         <ul class="text-xs text-muted leading-15 space-y-2">
           ${promptList.map(q => `
             <li class="flex items-start gap-2">
@@ -1150,7 +1151,7 @@ function renderNotesPanel() {
   } else {
     body.innerHTML = `
       <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
+        <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
         <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
         <p class="text-xs text-muted leading-15">${s.pacing}</p>
       </div>
