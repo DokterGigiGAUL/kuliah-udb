@@ -637,23 +637,23 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal</p>
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Mengapa Penting?</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
+                <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
 
-                <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
+                  <p class="text-3xl font-extrabold capitalize tracking-wide text-rose-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
+                <div class="bg-rose-50 border border-rose-300 border-line rounded-2xl p-4 mb-8">
                   <ul class="text-sm text-ink space-y-1.5">
                     <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
                     <li>• Sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya</li>
                   </ul>
                 </div>
 
-                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Tiga keterampilan inti critical appraisal (British Dental Journal, 2025):</p>
+                <p class="class="text-2xl font-extrabold capitalize text-sage-700 mb-3"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">--British Dental Journal, 2025</p></p>
                 <div class="grid grid-cols-3 gap-3">
                   ${skills.map((s, idx) => `
                     <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
-                      <p class="text-sm font-bold font-display mt-2 leading-115">${s.t}</p>
-                      <p class="text-xs mt-1.5 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
+                      <p class="text-xl font-bold font-display mt-4 leading-15">${s.t}</p>
+                      <p class="text-base mt-3 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -716,15 +716,16 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
         <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
-                  <p class="text-xs text-ink leading-15 italic">Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences.</p>
+                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi American Dental Associations</p>
+                  <p class="text-lg text-ink leading-15 italic">"Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences."</p>
+                  <p class="text-lg text-ink leading-15 pt-2">Kedokteran gigi berbasis bukti adalah pendekatan perawatan kesehatan mulut yang membutuhkan integrasi yang bijaksana dari penilaian sistematis terhadap bukti ilmiah yang relevan secara klinis, yang berkaitan dengan kondisi dan riwayat mulut dan medis pasien, dengan keahlian klinis dokter gigi dan kebutuhan serta preferensi perawatan pasien.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 mb-4">
                   ${pillars.map((p, idx) => `
                     <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
-                      <p class="text-sm font-bold font-display leading-115">${p.t}</p>
-                      <p class="text-xs mt-1.5 leading-15 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
+                      <p class="text-xl font-bold font-display leading-115">${p.t}</p>
+                      <p class="text-base mt-2 leading-125 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -736,8 +737,8 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
                 </div>
 
                 ${ebdMythsOpen ? `
-                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-900 leading-15">
-                    <strong>Yang BUKAN EBD:</strong> bukan <em>cookbook</em> yang harus diikuti semua dokter gigi; bukan alat pengendalian biaya pihak ketiga; bukan campur tangan dalam hubungan dokter-pasien.
+                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-base text-amber-900 leading-15">
+                    <strong>Evidence Based Dentistry:<br/></strong>- Bukan <em>cookbook</em> yang harus diikuti semua dokter gigi; <br/>- Bukan alat pengendalian biaya pihak ketiga; <br/>- Bukan campur tangan dalam hubungan dokter-pasien.
                   </div>
                 ` : ''}
               </div>
