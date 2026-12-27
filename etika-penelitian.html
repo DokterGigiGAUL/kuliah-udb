@@ -358,7 +358,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
             <p class="text-lg text-ink leading-15 mb-3">${cur.body}</p>
             </div>
             <div class="bg-white border border-sage-200 rounded-2xl p-4">
-              <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
+              <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
               <p class="text-base text-ink font-medium">${cur.body}</p>
             </div>
           </div>
@@ -611,7 +611,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
           </div>
           <p class="text-xl text-ink leading-15 mb-6">${cur.d}</p>
           <div class="bg-sage-50 border border-sage-200 rounded-xl p-3 text-base">
-            <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh & Konsekuensi</p>
+            <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">Contoh & Konsekuensi</p>
             <p class="text-lg text-muted leading-125">${cur.detail}</p>
           </div>
         </div>
@@ -723,7 +723,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
 
       <!-- CONTOH KEDOKTERAN GIGI -->
       <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">
+        <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">
           Contoh Kedokteran Gigi
         </p>
         <p class="text-lg text-muted leading-relaxed">${cur.ex}</p>
@@ -822,7 +822,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
 
         <!-- PANEL DETAIL -->
         <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-6">
-          <h3 class="text-32xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+          <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
           <p class="text-lg text-ink leading-15">${cur.d}</p>
         </div>
 
@@ -860,7 +860,7 @@ case 12: {
         <!-- SKENARIO -->
         <div class="bg-paper border border-line rounded-2xl px-4 py-3 mb-5">
           <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-          <p class="text-lg text-ink leading-relaxed">
+          <p class="text-xl text-ink leading-relaxed">
             Karies dentin dalam molar pertama mandibula — amalgam vs komposit?
           </p>
         </div>
@@ -873,7 +873,7 @@ case 12: {
                      ${activeCaseStepIdx === idx
                        ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
                        : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <p class="text-xl font-bold uppercase tracking-wider ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+              <p class="text-xl font-bold ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
                 ${idx + 1} <span class="text-xl font-bold font-display mt-1 pl-1 capitalize">- ${s.label}</span>
               </p>
             </button>
@@ -883,7 +883,7 @@ case 12: {
         <!-- PANEL DETAIL -->
         <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
           <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.label}</h3>
-          <p class="text-xl text-ink leading-relaxed">${cur.content}</p>
+          <p class="text-xl text-ink leading-15">${cur.content}</p>
         </div>
 
         <!-- PESAN KUNCI -->
@@ -899,46 +899,77 @@ case 12: {
 }
           
         case 13: {
-          const rows = [
-            ["Judul", "Singkat, akurat, mencerminkan variabel dan desain"],
-            ["Latar Belakang", "Signifikansi klinis, celah pengetahuan, kontroversi yang ada"],
-            ["Rumusan Masalah", "Pertanyaan penelitian spesifik (PICO)"],
-            ["Tujuan", "Tujuan umum + tujuan khusus yang terukur"],
-            ["Hipotesis", "Pernyataan yang dapat diuji (jika applicable)"],
-            ["Metodologi", "Desain, populasi, sampel, kriteria inklusi/eksklusi, instrumen, prosedur, analisis statistik"],
-            ["Aspek Etik", "Informed consent, klirens etik, kerahasiaan, penanganan risiko"],
-            ["Anggaran & Jadwal", "Realistis, mencakup sumber daya"],
-            ["Daftar Pustaka", "Sesuai gaya yang ditentukan (Vancouver/ABNT)"]
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Proposal Penelitian</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Proposal Penelitian — Struktur Minimal</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
+  const rows = [
+    ["Judul", "Singkat, akurat, mencerminkan variabel dan desain",
+     "Rumuskan dalam ≤ 15 kata. Pastikan variabel bebas, terikat, dan desain studi langsung terbaca."],
+    ["Latar Belakang", "Signifikansi klinis, celah pengetahuan, kontroversi yang ada",
+     "Jelaskan mengapa penelitian ini penting: data epidemiologi lokal, kesenjangan bukti, atau perdebatan klinis terkini."],
+    ["Rumusan Masalah", "Pertanyaan penelitian spesifik (PICO)",
+     "Tulis satu pertanyaan utama yang bisa dijawab dengan data. Gunakan format PICO agar tajam dan terukur."],
+    ["Tujuan", "Tujuan umum + tujuan khusus yang terukur",
+     "Tujuan umum = arah penelitian. Tujuan khusus = langkah operasional yang bisa dievaluasi keberhasilannya."],
+    ["Hipotesis", "Pernyataan yang dapat diuji (jika applicable)",
+     "Hipotesis nol (H0) vs alternatif (H1). Wajib untuk desain analitik/eksperimental; opsional untuk deskriptif."],
+    ["Metodologi", "Desain, populasi, sampel, kriteria inklusi/eksklusi, instrumen, prosedur, analisis statistik",
+     "Bagian terpanjang. Setiap prosedur harus dapat direplikasi. Jelaskan cara pengambilan sampel dan uji statistik yang dipakai."],
+    ["Aspek Etik", "Informed consent, klirens etik, kerahasiaan, penanganan risiko",
+     "Cantumkan nomor klirens etik, jenis PSP yang dipakai, prosedur anonimisasi, dan penanganan kejadian tidak diinginkan."],
+    ["Anggaran & Jadwal", "Realistis, mencakup sumber daya",
+     "Rinci biaya bahan habis pakai, honor, transportasi. Jadwal dibuat dalam bentuk timeline bulanan yang realistis."],
+    ["Daftar Pustaka", "Sesuai gaya yang ditentukan (Vancouver/ABNT)",
+     "Gunakan manajer referensi (Mendeley/Zotero). Minimal 20 referensi, 70% dari 5 tahun terakhir."]
+  ];
 
-                <div class="border border-line rounded-2xl overflow-hidden bg-white">
-                  <table class="w-full text-left border-collapse">
-                    <thead>
-                      <tr class="bg-sage-50 border-b border-line text-sm  uppercase tracking-wider text-sage-800 font-bold">
-                        <th class="px-4 py-2.5 w-1/4">Bagian</th>
-                        <th class="px-4 py-2.5">Isi</th>
-                      </tr>
-                    </thead>
-                    <tbody class="divide-y divide-line text-xs">
-                      ${rows.map(r => `
-                        <tr class="hover:bg-sage-50/50 transition">
-                          <td class="px-4 py-2 font-semibold text-ink align-top">${r[0]}</td>
-                          <td class="px-4 py-2 text-muted leading-15">${r[1]}</td>
-                        </tr>
-                      `).join('')}
-                    </tbody>
-                  </table>
-                </div>
+  if (typeof window._propIdx === "undefined") window._propIdx = 0;
+  const cur = rows[window._propIdx];
+
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Proposal Penelitian</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Proposal Penelitian — Struktur Minimal</h2>
+        <p class="text-lg text-[#ffffff] mb-2">Klik tiap bagian untuk melihat penjelasan</p>
+
+        <!-- GRID 3x3 -->
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          ${rows.map((r, idx) => `
+            <button onclick="window._propIdx=${idx}; renderCurrentSlide();"
+              class="text-left p-4 rounded-2xl border transition cursor-pointer
+                     ${window._propIdx === idx
+                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold uppercase tracking-wider
+                             ${window._propIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+                  Bagian ${idx + 1}
+                </span>
+                
               </div>
+              <p class="text-xl font-bold font-display leading-snug">${r[0]}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- KARTU PENJELASAN HORIZONTAL -->
+        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5">
+          <div class="grid grid-cols-6 gap-4 items-start">
+            <div class="col-span-3">
+              
+              <h3 class="text-3xl font-extrabold text-ink font-display leading-tight mb-2">${cur[0]}</h3>
+              <p class="text-xl text-ink leading-15">${cur[1]}</p>
             </div>
-          `;
-        }
+            <div class="col-span-3 bg-white p-4 rounded-2xl border border-sage-300">
+              <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">Tips</p>
+              <p class="text-lg text-muted leading-15">${cur[2]}</p>
+            </div>
+            
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
         case 14: {
           const items = [
