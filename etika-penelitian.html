@@ -1192,69 +1192,56 @@ case 12: {
     // ==============================
     // BUILDER BARIS ATAS & FOOTER
     // ==============================
-    function buildPresenterTopLeftControl(s) {
-      if (!isPresenterMode) return '';
-      return `
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
-          <div class="flex items-center gap-2">
-            <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Catatan Penyaji</span>
-              <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-300 text-sage-700">N</kbd>
-            </button>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-sm  font-semibold bg-paper border border-line text-sage-800">
-              <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
-              <span>Sync Aktif</span>
-            </span>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-muted">
-            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-800 font-semibold border border-sage-300">${s.session}</span>
-            <span class="font-medium">${s.duration}</span>
-          </div>
+    
+function buildSlideFooterNav(s) {
+  const optionsHtml = slides.map((item, idx) => `
+    <option value="${idx}" ${idx === currentSlideIndex ? 'selected' : ''}>
+      ${item.id}. ${item.title}
+    </option>
+  `).join('');
+
+  const presenterControls = isPresenterMode ? `
+    <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>Catatan Penyaji</span>
+      <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-300 text-sage-700">N</kbd>
+    </button>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-paper border border-line text-sage-800">
+      <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+      <span>Sync Aktif</span>
+    </span>
+  ` : '';
+
+  return `
+    <div class="mt-4 pt-4 border-t border-line flex items-center justify-between gap-3">
+
+      <!-- KANAN: navigasi + dropdown + nomor slide (satu blok) -->
+      <div class="flex items-center gap-3">
+        <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''}
+          class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          ← <span class="hidden sm:inline">Sebelumnya</span>
+        </button>
+        <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''}
+          class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+          <span class="hidden sm:inline">Selanjutnya</span> →
+        </button>
+        <div class="flex items-center gap-2.5">
+          <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide"
+            class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
+            ${optionsHtml}
+          </select>
+          <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-100 border border-sage-200">
+            ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
+          </span>
         </div>
-      `;
-    }
-
-    function buildSlideFooterNav(s) {
-      const optionsHtml = slides.map((item, idx) => `
-        <option value="${idx}" ${idx === currentSlideIndex ? 'selected' : ''}>
-          ${item.id}. ${item.title} (${item.duration})
-        </option>
-      `).join('');
-
-      return `
-        <div class="mt-4 pt-4 border-t border-line flex items-center justify-between gap-3">
-          <!-- KIRI: tombol langkah berdampingan -->
-          <div class="flex items-center gap-3">
-            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-sage-700 border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-            ← <span class="hidden sm:inline">Sebelumnya</span>
-            </button>
-            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-              <span class="hidden sm:inline">Selanjutnya</span> →
-            </button>
-            <div class="flex items-center gap-2.5">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
-              ${optionsHtml}
-            </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-100 border border-sage-200">
-              ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
-            </span>
-          </div>
-          </div>
-          
-          <!-- KANAN: pilihan slide + nomor slide -->
-          <div class="hidden flex items-center gap-2.5">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
-              ${optionsHtml}
-            </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-300">
-              ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
-            </span>
-          </div>
-        </div>
-      `;
-    }
-
+      </div>
+      <!-- KIRI: Catatan Penyaji + Sync Aktif -->
+      <div class="flex items-center gap-2">
+        ${presenterControls}
+      </div>
+    </div>
+  `;
+}
     // ==============================
     // NAVIGASI & SINKRONISASI
     // ==============================
@@ -1297,27 +1284,23 @@ case 12: {
     }
 
     function renderCurrentSlide() {
-      const s = slides[currentSlideIndex];
-      const viewport = document.getElementById('slideViewport');
+  const s = slides[currentSlideIndex];
+  const viewport = document.getElementById('slideViewport');
 
-      viewport.innerHTML = `
-        ${buildPresenterTopLeftControl(s)}
-        <div class="flex-1 flex flex-col justify-between">
-          ${renderSlideContent(s.id)}
-        </div>
-        ${buildSlideFooterNav(s)}
-      `;
+  viewport.innerHTML = `
+    <div class="flex-1 flex flex-col justify-between overflow-hidden">
+      ${renderSlideContent(s.id)}
+    </div>
+    ${buildSlideFooterNav(s)}
+  `;
 
-      document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
+  document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
 
-      const notesSlideLabel = document.getElementById('notesSlideLabel');
-      const notesContent = document.getElementById('notesContent');
-      const notesPacing = document.getElementById('notesPacing');
-      if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
-      if (notesContent) notesContent.textContent = s.notes;
-      if (notesPacing) notesPacing.textContent = `${s.timeRange} — ${s.pacing}`;
-      renderNotesPanel();
-    }
+  const notesSlideLabel = document.getElementById('notesSlideLabel');
+  if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
+
+  renderNotesPanel();
+}
 
     function nextSlide() {
       if (currentSlideIndex < slides.length - 1) {
