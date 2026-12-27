@@ -13,10 +13,10 @@
     theme: {
       extend: {
         colors: {
-          sky: {
-            50: '#F0F9FF', 100: '#DFF2FE', 200: '#B8E6FE', 300: '#74D4FF', 400: '#21BCFF',
-            500: '#34A6F4', 600: '#2984D1', 700: '#1C69A8', 800: '#10598A', 900: #024A70,
-          },
+          sage: {
+              50: '#F4F7F4', 100: '#EEF3EF', 200: '#DAE4DC', 300: '#B8CBBB',
+              500: '#7C9A82', 600: '#6B8E76', 700: '#52705B', 800: '#3D5444',
+            },
           ink: '#09090B',
           muted: '#3F3F46',
           line: '#E2E6E1',
@@ -45,7 +45,10 @@
     }
     h1, h2, h3, h4, .font-display { font-family: 'Inter', 'Plus Jakarta Sans', sans-serif; }
     h1, h2 { font-weight: 800; }
-
+    .text-6xl {
+      font-size: 3.75rem;
+      line-height: 1.15;
+    }
     #stageWrap {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
     }
@@ -72,7 +75,7 @@
 <body>
 
   <div class="fixed top-0 left-0 right-0 h-1 bg-line z-50">
-    <div id="progressBar" class="h-full bg-sky-600 transition-all duration-300 ease-out" style="width: 6.25%;"></div>
+    <div id="progressBar" class="h-full bg-sage-600 transition-all duration-300 ease-out" style="width: 6.25%;"></div>
   </div>
 
   <div id="stageWrap">
@@ -80,12 +83,12 @@
   </div>
 
   <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
-  <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sky-50">
+  <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
     <div>
       <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji</h3>
-      <p id="notesSlideLabel" class="text-xs text-sky-800 mt-0.5">Slide 1 · 3 menit</p>
+      <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
     </div>
-    <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sky-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
+    <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
   </div>
 
   <!-- Tab navigasi -->
@@ -129,8 +132,8 @@
         notes: "Fokus pada lima hal yang wajib disampaikan kepada calon subjek sebelum informed consent. Tekankan bahwa kelima poin ini adalah syarat minimal, bukan opsional.",
         pacing: "Klik tiap kartu judul satu per satu; minta mahasiswa menjelaskan konsekuensi bila satu poin dihilangkan.",
         narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
-      { id: 5, title: "Informed Consent — Aplikasi Spesifik Kedokteran Gigi", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 20–25",
-        notes: "Fokus pada aplikasi spesifik kedokteran gigi: spesimen gigi/darah, subjek anak (TALE), penelitian observasional, dan data rekam medik.",
+      { id: 5, title: "Informed Consent — Kedokteran Gigi", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 20–25",
+        notes: "Fokus pada pengaplikasian di bidang kedokteran gigi: spesimen gigi/darah, subjek anak (TALE), penelitian observasional, dan data rekam medik.",
         pacing: "Klik tiap kartu judul; gunakan pertanyaan refleksi di akhir slide sebagai pemantik diskusi 2–3 menit.",
         narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
       { id: 6, title: "GCP — Prinsip Inti", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 25–33",
@@ -228,18 +231,18 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200">
+                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-200">
                   MODUL INTEGRATIF KEDOKTERAN GIGI
                 </span>
-                <span class="text-xs font-medium text-muted">Semester 3 · Draft Presentasi</span>
+                <span class="hidden text-xs font-medium text-muted">Semester 3 · Draft Presentasi</span>
               </div>
 
               <div class="my-auto py-4 max-w-4xl">
-                <div class="w-14 h-1.5 bg-sky-600 rounded-full mb-6"></div>
-                <p class="mt-4 mb-2 text-2xl font-medium text-sky-700 font-display uppercase tracking-[.25rem]">
+                <div class="w-14 h-1.5 bg-sage-600 rounded-full mb-6"></div>
+                <p class="mt-4 mb-2 text-2xl font-medium text-sage-700 font-display uppercase tracking-[.25rem]">
                   Kerangka Kerja Riset Klinis Kedokteran Gigi
                 </p>
-                <h1 class="text-6xl font-extrabold tracking-tight text-ink leading-115 font-display">
+                <h1 class="text-6xl font-extrabold tracking-tight text-ink tracking-[0.01em] font-display">
                   Etika Penelitian, Good Clinical Practice, Critical Appraisal, Evidence-Based Dentistry, & Proposal Penelitian
                 </h1>
                 
@@ -254,7 +257,7 @@
                   DOKTER GIGI SPESIALIS PENYAKIT MULUT
                 </p>
                 </div>
-                <button onclick="nextSlide()" class="text-lg inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 text-white font-semibold hover:bg-sky-700 transition cursor-pointer">
+                <button onclick="nextSlide()" class="text-lg inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 text-white font-semibold hover:bg-sage-700 transition cursor-pointer">
                   Mulai Presentasi →
                 </button>
               </div>
@@ -273,23 +276,23 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 2 · Peta Jalan</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 2 · Peta Jalan</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Peta Jalan Materi</h2>
                 
                 <p class="text-base text-muted mb-5">Bagaimana kelima topik saling terhubung</p>
 
                 <div class="grid grid-cols-5 gap-3 mb-5">
                   ${roadmap.map((r, idx) => `
-                    <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
-                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeRoadmapIdx === idx ? 'bg-white text-sky-700' : 'bg-sky-200 text-sky-800'}">${r.n}</span>
+                    <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeRoadmapIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${r.n}</span>
                       <p class="text-sm font-bold font-display mt-2 leading-snug">${r.title}</p>
-                      <p class="text-[11px] mt-1.5 leading-15 ${activeRoadmapIdx === idx ? 'text-sky-50' : 'text-muted'}">${r.short}</p>
+                      <p class="text-[11px] mt-1.5 leading-15 ${activeRoadmapIdx === idx ? 'text-sage-50' : 'text-muted'}">${r.short}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Keterkaitan Topik ${cur.n}</p>
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Keterkaitan Topik ${cur.n}</p>
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.title}</h3>
                   <p class="text-base text-ink leading-15">${cur.detail}</p>
                 </div>
@@ -308,30 +311,30 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 3 · Etika Penelitian</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 3 · Etika Penelitian</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Etika Penelitian — Tiga Prinsip Dasar</h2>
                 <p class="text-base text-muted mb-5">Landasan etik penelitian kesehatan di Indonesia</p>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${principles.map((p, idx) => `
-                    <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
+                    <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <p class="text-base font-bold font-display">${p.title}</p>
-                      <p class="text-xs mt-1.5 leading-15 ${activePrincipleIdx === idx ? 'text-sky-50' : 'text-muted'}">${p.sub}</p>
+                      <p class="text-xs mt-1.5 leading-15 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6 mb-5">
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
                   <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.title}</h3>
                   <p class="text-base text-ink leading-15 mb-3">${cur.sub}</p>
-                  <div class="bg-white border border-sky-200 rounded-2xl p-4">
-                    <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">Implikasi Praktis</p>
+                  <div class="bg-white border border-sage-200 rounded-2xl p-4">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
                     <p class="text-sm text-ink font-medium">${cur.body}</p>
                   </div>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Regulasi kunci di Indonesia</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Regulasi kunci di Indonesia</p>
                   <ul class="text-xs text-muted space-y-1">
                     <li>• <strong class="text-ink">UU No. 36/2009</strong> tentang Kesehatan (Pasal 44 ayat 2): uji coba pada manusia wajib berdasarkan tiga prinsip etik umum</li>
                     <li>• <strong class="text-ink">PP No. 39/1995</strong>: persetujuan tertulis wajib untuk penelitian pada manusia</li>
@@ -355,20 +358,20 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 4 · Informed Consent (Bagian 1)</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 4 · Informed Consent (Bagian 1)</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Informed Consent — Yang Harus Disampaikan</h2>
 
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${topics.map((tp, idx) => `
-                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
-                      <span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-[11px] font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sky-700' : 'bg-sky-200 text-sky-800'}">${idx + 1}</span>
+                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-[11px] font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</span>
                       <p class="text-xs font-bold font-display mt-2 leading-snug">${tp.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Penjelasan — ${cur.t}</p>
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
                   <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
               </div>
@@ -387,24 +390,24 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 5 · Informed Consent (Bagian 2)</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Informed Consent (Bagian 2)</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Informed Consent — Aplikasi Spesifik Kedokteran Gigi</h2>
 
                 <div class="grid grid-cols-4 gap-2.5 mb-5">
                   ${apps.map((ap, idx) => `
-                    <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
+                    <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <p class="text-sm font-bold font-display leading-snug">${ap.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6 mb-5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Penjelasan — ${cur.t}</p>
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
                   <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
 
-                <div class="flex items-start gap-3 bg-white border border-sky-300 rounded-2xl p-4">
-                  <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold shrink-0">Refleksi</span>
+                <div class="flex items-start gap-3 bg-white border border-sage-300 rounded-2xl p-4">
+                  <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Refleksi</span>
                   <div class="flex-1">
                     <p class="text-sm text-ink leading-15">Jika Anda ingin meneliti efektivitas pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan?</p>
                     ${consentRevealed ? `
@@ -413,7 +416,7 @@
                       </div>
                     ` : ''}
                     <div class="mt-3">
-                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sky-600 text-white border-sky-600' : 'bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100'}">
+                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-200 hover:bg-sage-100'}">
                         ${consentRevealed ? '✓ Sembunyikan Panduan' : 'Tampilkan Panduan Diskusi'}
                       </button>
                     </div>
@@ -435,19 +438,19 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 5 · Good Clinical Practice</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Good Clinical Practice</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5 mb-5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">Definisi</p>
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi</p>
                   <p class="text-sm text-ink leading-15">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${gcp.map((g, idx) => `
-                    <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeGcpIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
+                    <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeGcpIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <p class="text-sm font-bold font-display leading-snug">${g.title}</p>
-                      <p class="text-[11px] mt-1.5 leading-15 ${activeGcpIdx === idx ? 'text-sky-50' : 'text-muted'}">${g.desc}</p>
+                      <p class="text-[11px] mt-1.5 leading-15 ${activeGcpIdx === idx ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -472,13 +475,13 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 6 · GCP — Tanggung Jawab Peneliti</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 6 · GCP — Tanggung Jawab Peneliti</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">GCP — Tanggung Jawab Peneliti (Investigators)</h2>
 
                 <div class="space-y-2.5 mb-5">
                   ${resp.map((r, i) => `
                     <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-paper border border-line">
-                      <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                      <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
                       <div class="flex-1">
                         <p class="text-sm font-bold text-ink font-display">${r.t}</p>
                         <p class="text-xs text-muted leading-15 mt-0.5">${r.d}</p>
@@ -487,8 +490,8 @@
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 flex items-start gap-3">
-                  <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-xs font-bold shrink-0">Relevansi</span>
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 flex items-start gap-3">
+                  <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Relevansi</span>
                   <p class="text-xs text-ink leading-15">Meskipun belum melakukan uji klinik, prinsip GCP berlaku untuk penelitian observasional dan studi klinis skripsi — <strong>informed consent, kerahasiaan data, dan persetujuan etik tetap wajib.</strong></p>
                 </div>
               </div>
@@ -505,24 +508,24 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 7 · Critical Appraisal</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 7 · Critical Appraisal</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Critical Appraisal — Mengapa Penting?</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
                   <ul class="text-sm text-ink space-y-1.5">
                     <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
                     <li>• Sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya</li>
                   </ul>
                 </div>
 
-                <p class="text-xs font-bold uppercase tracking-wider text-sky-700 mb-2">Tiga keterampilan inti critical appraisal (British Dental Journal, 2025):</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">Tiga keterampilan inti critical appraisal (British Dental Journal, 2025):</p>
                 <div class="grid grid-cols-3 gap-3">
                   ${skills.map((s, idx) => `
-                    <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sky-400'}">
-                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sky-700' : 'bg-sky-100 text-sky-800'}">${s.n}</span>
+                    <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-400'}">
+                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
                       <p class="text-sm font-bold font-display mt-2 leading-snug">${s.t}</p>
-                      <p class="text-xs mt-1.5 leading-15 ${activeCaSkillIdx === idx ? 'text-sky-50' : 'text-muted'}">${s.d}</p>
+                      <p class="text-xs mt-1.5 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -541,26 +544,26 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 8 · Critical Appraisal — Tiga Langkah</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal — Tiga Langkah</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Critical Appraisal — Tiga Langkah Sistematis</h2>
                 <p class="text-base text-muted mb-5">Kerangka kerja CA (Qin et al., 2025)</p>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${steps.map((s, idx) => `
-                    <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaStepIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
-                      <p class="text-xs font-bold uppercase tracking-wider ${activeCaStepIdx === idx ? 'text-sky-100' : 'text-sky-700'}">Langkah ${idx + 1}</p>
+                    <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <p class="text-xs font-bold uppercase tracking-wider ${activeCaStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Langkah ${idx + 1}</p>
                       <p class="text-base font-bold font-display mt-1">${s.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6 mb-5">
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
                   <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.t}</h3>
                   <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Keterampilan pendukung wajib:</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Keterampilan pendukung wajib:</p>
                   <ul class="text-xs text-muted space-y-1">
                     <li>• Memahami desain penelitian (RCT, kohort, case-control, cross-sectional)</li>
                     <li>• Memahami prinsip epidemiologi dan biostatistik dasar</li>
@@ -580,25 +583,25 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 9 · Evidence-Based Dentistry</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-4">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Evidence-Based Dentistry</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 mb-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">Definisi ADA</p>
+                <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 mb-4">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
                   <p class="text-xs text-ink leading-15 italic">Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 mb-4">
                   ${pillars.map((p, idx) => `
-                    <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sky-400'}">
+                    <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-400'}">
                       <p class="text-sm font-bold font-display leading-snug">${p.t}</p>
-                      <p class="text-xs mt-1.5 leading-15 ${activePillarIdx === idx ? 'text-sky-50' : 'text-muted'}">${p.d}</p>
+                      <p class="text-xs mt-1.5 leading-15 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="flex items-center justify-between gap-3">
-                  <button onclick="ebdMythsOpen = !ebdMythsOpen; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${ebdMythsOpen ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sky-400'}">
+                  <button onclick="ebdMythsOpen = !ebdMythsOpen; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${ebdMythsOpen ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                     ${ebdMythsOpen ? '▲ Sembunyikan "Yang BUKAN EBD"' : '▼ Tampilkan "Yang BUKAN EBD"'}
                   </button>
                 </div>
@@ -625,26 +628,26 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 10 · EBD — Lima Langkah Proses</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-4">EBD — Lima Langkah Proses</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 10 · EBD — Lima Langkah Proses</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">EBD — Lima Langkah Proses</h2>
                 <p class="text-base text-muted mb-4">Menurut Australian Dental Association (2025)</p>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
                   ${steps.map((s, idx) => `
-                    <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeEbdStepIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
-                      <p class="text-[10px] font-bold uppercase tracking-wider ${activeEbdStepIdx === idx ? 'text-sky-100' : 'text-sky-700'}">Langkah ${idx + 1}</p>
+                    <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeEbdStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <p class="text-[10px] font-bold uppercase tracking-wider ${activeEbdStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Langkah ${idx + 1}</p>
                       <p class="text-sm font-bold font-display mt-1 leading-snug">${s.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-5 mb-4">
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-5 mb-4">
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.t}</h3>
                   <p class="text-sm text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-3.5">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1.5">Hierarki bukti (tertinggi → terendah)</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1.5">Hierarki bukti (tertinggi → terendah)</p>
                   <p class="text-[11px] text-muted leading-15">RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli</p>
                 </div>
               </div>
@@ -664,30 +667,30 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 11 · EBD dalam Praktik</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-4">EBD dalam Praktik — Contoh Kasus</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD dalam Praktik</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">Skenario</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
                   <p class="text-sm text-ink leading-15">Karies dentin dalam molar pertama mandibula — amalgam vs komposit?</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
                   ${steps.map((s, idx) => `
-                    <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeCaseStepIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
-                      <p class="text-[10px] font-bold uppercase tracking-wider ${activeCaseStepIdx === idx ? 'text-sky-100' : 'text-sky-700'}">${idx + 1}</p>
+                    <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeCaseStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
+                      <p class="text-[10px] font-bold uppercase tracking-wider ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">${idx + 1}</p>
                       <p class="text-sm font-bold font-display mt-1">${s.label}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-5 mb-4">
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-5 mb-4">
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.label}</h3>
                   <p class="text-base text-ink leading-15">${cur.content}</p>
                 </div>
 
                 <div class="bg-ink text-white rounded-2xl p-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">Pesan Kunci</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
                   <p class="text-sm leading-15">EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.</p>
                 </div>
               </div>
@@ -710,20 +713,20 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 12 · Proposal Penelitian</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · Proposal Penelitian</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Proposal Penelitian — Struktur Minimal</h2>
 
                 <div class="border border-line rounded-2xl overflow-hidden bg-white">
                   <table class="w-full text-left border-collapse">
                     <thead>
-                      <tr class="bg-sky-50 border-b border-line text-[11px] uppercase tracking-wider text-sky-800 font-bold">
+                      <tr class="bg-sage-50 border-b border-line text-[11px] uppercase tracking-wider text-sage-800 font-bold">
                         <th class="px-4 py-2.5 w-1/4">Bagian</th>
                         <th class="px-4 py-2.5">Isi</th>
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-line text-xs">
                       ${rows.map(r => `
-                        <tr class="hover:bg-sky-50/50 transition">
+                        <tr class="hover:bg-sage-50/50 transition">
                           <td class="px-4 py-2 font-semibold text-ink align-top">${r[0]}</td>
                           <td class="px-4 py-2 text-muted leading-15">${r[1]}</td>
                         </tr>
@@ -752,14 +755,14 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 13 · Item Etik Wajib</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-4">Item Etik yang Wajib Dicantumkan</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Item Etik Wajib</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Item Etik yang Wajib Dicantumkan</h2>
                 <p class="text-xs text-muted mb-4">Berdasarkan pedoman klirens etik BRIN dan praktik internasional</p>
 
                 <div class="grid grid-rows-5 grid-flow-col gap-2 mb-4">
                   ${items.map((it, i) => `
                     <div class="flex items-start gap-2 p-2.5 rounded-xl bg-paper border border-line">
-                      <span class="w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                      <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
                       <p class="text-xs text-ink leading-snug">${it}</p>
                     </div>
                   `).join('')}
@@ -786,24 +789,24 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 14 · Integrasi Kelima Topik</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-4">Integrasi Kelima Topik — Studi Kasus</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Integrasi Kelima Topik</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-1">Skenario</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
                   <p class="text-sm text-ink leading-15">Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
                   ${topics.map((tp, idx) => `
-                    <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeIntegrationIdx === idx ? 'bg-sky-600 text-white border-sky-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sky-400'}">
+                    <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeIntegrationIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <p class="text-sm font-bold font-display leading-snug">${tp.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
-                <div class="bg-sky-50 border border-sky-200 rounded-3xl p-6">
-                  <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Pertanyaan pemandu — ${cur.t}</p>
+                <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Pertanyaan pemandu — ${cur.t}</p>
                   <p class="text-lg text-ink leading-15">${cur.q}</p>
                 </div>
               </div>
@@ -822,26 +825,26 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 15 · Ringkasan</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-4">Ringkasan dan Pesan Kunci</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Ringkasan</p>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Ringkasan dan Pesan Kunci</h2>
                 <p class="text-xs text-muted mb-4">Lima hal yang harus diingat</p>
 
                 <div class="grid grid-cols-5 gap-3 mb-4">
                   ${points.map((p, i) => `
-                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5">
-                      <span class="inline-flex w-6 h-6 rounded-full bg-sky-600 text-white text-[11px] font-bold items-center justify-center">${i + 1}</span>
+                    <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5">
+                      <span class="inline-flex w-6 h-6 rounded-full bg-sage-600 text-white text-[11px] font-bold items-center justify-center">${i + 1}</span>
                       <p class="text-sm font-bold text-ink font-display mt-2 leading-snug">${p.t}</p>
                       <p class="text-[11px] text-muted mt-1.5 leading-15">${p.d}</p>
                     </div>
                   `).join('')}
                 </div>
 
-                <button onclick="summaryExpanded = !summaryExpanded; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer mb-3 ${summaryExpanded ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:bg-sky-50'}">
+                <button onclick="summaryExpanded = !summaryExpanded; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer mb-3 ${summaryExpanded ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:bg-sage-50'}">
                   ${summaryExpanded ? '▲ Sembunyikan Tugas Lanjutan' : '▼ Tampilkan Tugas Lanjutan'}
                 </button>
 
                 ${summaryExpanded ? `
-                  <div class="bg-white border border-sky-300 rounded-2xl p-4 text-sm text-ink leading-15">
+                  <div class="bg-white border border-sage-300 rounded-2xl p-4 text-sm text-ink leading-15">
                     <strong class="font-semibold">Tugas lanjutan:</strong> susun draf proposal mini (1–2 halaman) untuk pertanyaan klinis sederhana, lalu saling menilai aspek etik & metodologis.
                   </div>
                 ` : ''}
@@ -863,13 +866,13 @@
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sky-700">Slide 16 · Daftar Pustaka</p>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Daftar Pustaka</p>
                 <h2 class="text-5xl font-extrabold text-ink font-display mb-3 mt-2">Referensi Utama</h2>
 
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
                     <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-15">
-                      <span class="w-1.5 h-1.5 rounded-full bg-sky-600 mt-2 shrink-0"></span>
+                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
                       <span>${r}</span>
                     </li>
                   `).join('')}
@@ -895,18 +898,18 @@
       return `
         <div class="mb-4 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
           <div class="flex items-center gap-2">
-            <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-300 bg-sky-50 text-sky-800 hover:bg-sky-100 transition cursor-pointer shadow-sm">
+            <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               <span>Catatan Penyaji</span>
-              <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sky-200 text-sky-700">N</kbd>
+              <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-200 text-sage-700">N</kbd>
             </button>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-paper border border-line text-sky-800">
-              <span class="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-paper border border-line text-sage-800">
+              <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
               <span>Sync Aktif</span>
             </span>
           </div>
           <div class="flex items-center gap-2 text-xs text-muted">
-            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 font-semibold border border-sky-200">${s.session}</span>
+            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-800 font-semibold border border-sage-200">${s.session}</span>
             <span class="font-medium">${s.duration}</span>
           </div>
         </div>
@@ -924,17 +927,17 @@
         <div class="mt-6 pt-4 border-t border-line flex items-center justify-between gap-3">
           <!-- KIRI: tombol langkah berdampingan -->
           <div class="flex items-center gap-3">
-            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-sky-700 border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-sage-700 border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
             <-- <span class="hidden sm:inline">Sebelumnya</span>
             </button>
-            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-sky-700 text-white hover:bg-sky-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
               <span class="hidden sm:inline">Selanjutnya</span> →
             </button>
             <div class="flex items-center gap-2.5">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer max-w-[260px] truncate">
+            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
               ${optionsHtml}
             </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sky-50 border border-sky-200">
+            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200">
               ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
             </span>
           </div>
@@ -942,10 +945,10 @@
           
           <!-- KANAN: pilihan slide + nomor slide -->
           <div class="hidden flex items-center gap-2.5">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500 cursor-pointer max-w-[260px] truncate">
+            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
               ${optionsHtml}
             </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sky-50 border border-sky-200">
+            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-200">
               ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
             </span>
           </div>
@@ -960,7 +963,7 @@
       const ts = Date.now();
       lastSyncTs = ts;
       const msg = { ...payload, ts };
-      if (syncChannel) { try { syncChannel.postMessky(msg); } catch (e) {} }
+      if (syncChannel) { try { syncChannel.postMessage(msg); } catch (e) {} }
       try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(msg)); } catch (e) {}
     }
 
@@ -1045,7 +1048,7 @@
     }
 
     if (syncChannel) {
-      syncChannel.onmessky = (event) => applySyncState(event.data);
+      syncChannel.onmessage = (event) => applySyncState(event.data);
     }
     window.addEventListener('storage', (event) => {
       if (event.key === SYNC_STORAGE_KEY && event.newValue) {
@@ -1084,7 +1087,7 @@ function renderNotesPanel() {
     const el = document.getElementById(id);
     if (!el) return;
     if (key === notesTab) {
-      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sky-600 text-white shadow-sm';
+      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sage-600 text-white shadow-sm';
     } else {
       el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-paper text-muted hover:text-ink border border-line';
     }
@@ -1092,15 +1095,15 @@ function renderNotesPanel() {
 
   if (notesTab === 'narasi') {
     body.innerHTML = `
-      <div class="bg-sky-50 border border-sky-200 rounded-2xl p-5">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
+      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
         <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
       </div>
     `;
   } else if (notesTab === 'ringkas') {
     body.innerHTML = `
       <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Catatan Utama Fasilitator</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
         <p class="text-sm text-ink leading-15">${s.notes}</p>
       </div>
       <div class="bg-white border border-line rounded-2xl p-4">
@@ -1111,7 +1114,7 @@ function renderNotesPanel() {
   } else {
     body.innerHTML = `
       <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-2">Alokasi Waktu</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
         <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
         <p class="text-xs text-muted leading-15">${s.pacing}</p>
       </div>
