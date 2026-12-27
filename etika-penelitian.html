@@ -873,7 +873,7 @@ case 12: {
                      ${activeCaseStepIdx === idx
                        ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
                        : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <p class="text-xl font-bold ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+              <p class="text-xl font-bold ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-ink'}">
                 ${idx + 1} <span class="text-xl font-bold font-display mt-1 pl-1 capitalize">- ${s.label}</span>
               </p>
             </button>
@@ -972,42 +972,82 @@ case 12: {
 }
 
         case 14: {
-          const items = [
-            "Deskripsi populasi dan subjek: karakteristik, kelompok rentan, metode rekrutmen",
-            "Sumber material penelitian: spesimen gigi, darah, data rekam medik",
-            "Cara penelitian memengaruhi individu: intervensi, prosedur, durasi",
-            "Ukuran perlindungan/minimisasi risiko",
-            "Kompensasi/ressarahan jika ada",
-            "Pernyataan kerahasiaan: komitmen menjaga sigilo data",
-            "Pernyataan publikasi: komitmen mempublikasikan hasil",
-            "Pernyataan penggunaan spesifik material/data",
-            "Term of responsibility peneliti: nama, kontak, institusi",
-            "Dokumen PSP/TCLE yang sesuai: dewasa, anak, disabilitas, term of donation"
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Item Etik Wajib</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Item Etik yang Wajib Dicantumkan</h2>
-                <p class="text-xs text-muted mb-4">Berdasarkan pedoman klirens etik BRIN dan praktik internasional</p>
+  const rows = [
+    ["Deskripsi populasi & subjek",
+     "Jelaskan karakteristik subjek, kelompok rentan (anak, lansia, disabilitas), dan metode rekrutmen yang adil.",
+     "Menulis '<strong>akan dilakukan informed consent</strong>' tanpa menjelaskan siapa yang menyampaikan, kapan, dokumen apa, dan bagaimana kerahasiaan dijaga."],
+    ["Sumber material penelitian",
+     "Sebutkan jenis spesimen (gigi, darah, saliva) atau data rekam medik yang digunakan, serta asal dan izin aksesnya.",
+     "Lupa mencantumkan izin akses dari institusi pemilik rekam medik atau rumah sakit tempat data berasal."],
+    ["Pengaruh protokol penelitian",
+     "Uraikan intervensi, prosedur, durasi, dan apa yang dirasakan subjek selama berpartisipasi.",
+     "Menulis '<strong>penelitian ini tidak berisiko</strong>' tanpa menjelaskan apa yang konkret dilakukan ke subjek."],
+    ["Minimalisasi risiko",
+     "Jelaskan langkah konkret untuk meminimalkan risiko fisik, psikologis, dan sosial subjek.",
+     "Menulis '<strong>risiko diminimalkan</strong>' tanpa menyebut prosedur spesifik — misalnya teknik anestesi, durasi, atau pendampingan."],
+    ["Pernyataan kerahasiaan",
+     "Komitmen menjaga sigilo data: anonimisasi, enkripsi, akses terbatas, dan prosedur penghapusan setelah selesai.",
+     "Menulis '<strong>data akan dijaga kerahasiaannya</strong>' tanpa menjelaskan bagaimana — siapa yang punya akses, di mana disimpan."],
+    ["Pernyataan publikasi",
+     "Komitmen mempublikasikan hasil tanpa memanipulasi data, serta menyebut potensi konflik kepentingan.",
+     "Tidak menyebut siapa yang akan mempublikasikan, di mana, dan bagaimana konflik kepentingan diungkap."],
+    ["Penggunaan data/ hasil penelitian",
+     "Apakah data/spesimen hanya untuk penelitian ini, atau akan disimpan untuk penelitian lanjutan?",
+     "Tidak menjelaskan berapa lama data disimpan, bagaimana dihapus, dan siapa yang bertanggung jawab."],
+    ["Term of responsibility peneliti",
+     "Nama peneliti utama, kontak yang dapat dihubungi, institusi afiliasi, dan penanggung jawab etik.",
+     "Tidak mencantumkan kontak yang dapat dihubungi subjek jika ada pertanyaan atau komplikasi."],
+    ["Dokumen PSP / TCLE yang sesuai",
+     "Jenis formulir: dewasa (TCLE/PSP), anak (TALE + persetujuan orang tua), disabilitas, atau term of donation.",
+     "Menggunakan satu formulir dewasa untuk semua subjek — termasuk anak-anak dan penyandang disabilitas."]
+  ];
 
-                <div class="grid grid-rows-5 grid-flow-col gap-2 mb-4">
-                  ${items.map((it, i) => `
-                    <div class="flex items-start gap-2 p-2.5 rounded-xl bg-paper border border-line">
-                      <span class="w-5 h-5 rounded-full bg-sage-600 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-                      <p class="text-xs text-ink leading-115">${it}</p>
-                    </div>
-                  `).join('')}
-                </div>
+  if (typeof window._etikIdx === "undefined") window._etikIdx = 0;
+  const cur = rows[window._etikIdx];
 
-                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-amber-800 mb-1">Kesalahan umum mahasiswa</p>
-                  <p class="text-xs text-amber-900 leading-15">Menulis 'akan dilakukan informed consent' tanpa menjelaskan <strong>siapa</strong> yang menyampaikan, <strong>kapan</strong>, <strong>dokumen apa</strong>, dan <strong>bagaimana kerahasiaan dijaga</strong>.</p>
-                </div>
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Item Etik Wajib</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Item Etik yang Wajib Dicantumkan</h2>
+        <p class="text-lg text-muted mb-4">Berdasarkan pedoman klirens etik BRIN dan praktik internasional</p>
+
+        <!-- GRID 3x3 -->
+        <div class="grid grid-cols-3 gap-3 mb-5">
+          ${rows.map((r, idx) => `
+            <button onclick="window._etikIdx=${idx}; renderCurrentSlide();"
+              class="text-left p-4 rounded-2xl border transition cursor-pointer
+                     ${window._etikIdx === idx
+                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-semibold uppercase tracking-wider
+                             ${window._etikIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+                  Item ${idx + 1}
+                </span>
               </div>
+              <p class="text-xl font-bold font-display leading-snug">${r[0]}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- KARTU PENJELASAN HORIZONTAL -->
+        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5">
+          <div class="grid grid-cols-6 gap-4 items-start">
+            <div class="col-span-3">
+              <h3 class="text-3xl font-extrabold text-ink font-display leading-tight mb-2">${cur[0]}</h3>
+              <p class="text-xl text-ink leading-15">${cur[1]}</p>
             </div>
-          `;
-        }
+            <div class="col-span-3 bg-white p-4 rounded-2xl border border-sage-300">
+              <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Kesalahan Umum</p>
+              <p class="text-lg text-muted leading-15">${cur[2]}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
         case 15: {
           const topics = [
