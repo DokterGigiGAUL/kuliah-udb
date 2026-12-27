@@ -47,7 +47,8 @@
     h1, h2 { font-weight: 800; }
     .text-6xl {
       font-size: 3.75rem;
-      line-height: 1.15;
+      line-height: 1.15!important;
+      letter-spacing: 0.01rem!important;
     }
     #stageWrap {
       position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -119,19 +120,22 @@
       { id: 1, title: "Cover Presentasi", session: "Sesi 1", duration: "3 menit", timeRange: "Menit 0–3",
         notes: "Buka sesi dengan menjelaskan bahwa modul ini mengintegrasikan lima kompetensi riset klinis yang saling terkait. Tekankan bahwa capaian akhir adalah proposal penelitian yang etis, ilmiah, dan feasible.",
         pacing: "3 menit pertama untuk pengantar, kontrak belajar, dan overview kelima topik.",
-        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
+        narasi: `Selamat pagi, teman-teman. Hari ini kita akan membahas lima topik yang sering dianggap terpisah, padahal sebenarnya saling mengunci: Etika Penelitian, Good Clinical Practice, Critical Appraisal, Evidence-Based Dentistry, dan Proposal Penelitian. Saya ingin teman-teman melihat kelimanya sebagai satu alur kerja. Etika dan GCP adalah 'izin' untuk meneliti. Critical appraisal adalah 'kacamata' untuk membaca bukti. EBD adalah 'kompas' untuk mengambil keputusan klinis. Dan proposal penelitian adalah 'latihan' merancang studi yang memenuhi semua syarat di atas. Jadi jangan hafal per topik — pahami alurnya.` },
       { id: 2, title: "Peta Jalan Materi", session: "Sesi 1", duration: "4 menit", timeRange: "Menit 3–7",
         notes: "Tunjukkan bahwa kelima topik bukan silabus terpisah, melainkan satu alur: etika → standar pelaksanaan → penilaian bukti → keputusan klinis → proposal.",
         pacing: "Klik tiap kartu satu per satu untuk memperlihatkan keterkaitan; 30–45 detik per kartu.",
-        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
+        narasi: `Perhatikan alurnya. Kita mulai dari etika karena tanpa izin etis, penelitian tidak boleh jalan sama sekali. Lalu GCP — ini standar kualitas pelaksanaan uji klinik, tapi prinsipnya berlaku untuk semua penelitian klinis. Setelah itu critical appraisal: bagaimana menilai apakah suatu penelitian layak dipercaya. Baru kemudian EBD: bagaimana memakai bukti itu untuk keputusan klinis nyata. Dan terakhir proposal: latihan merancang penelitian yang memenuhi semua syarat sebelumnya. Jadi kalau teman-teman ditanya 'kenapa urutannya begitu', jawabannya: karena setiap topik butuh topik sebelumnya.` },
       { id: 3, title: "Etika Penelitian — Tiga Prinsip Dasar", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 7–15",
         notes: "Tiga prinsip etik umum (Respect for Person, Beneficence, Justice) adalah fondasi regulasi Indonesia. Tekankan Pasal 44 ayat 2 UU 36/2009.",
         pacing: "Minta mahasiswa menyebut contoh pelanggaran tiap prinsip sebelum membuka detail regulasi.",
-        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
+        narasi: `Ada tiga prinsip yang wajib teman-teman pahami. Pertama, Respect for Person — menghormati harkat manusia. Artinya subjek harus tahu apa yang akan terjadi padanya, dan dia bebas memutuskan. Ini yang melahirkan informed consent. Kedua, Beneficence — berbuat baik, jangan merugikan. Manfaat penelitian harus lebih besar dari risikonya. Ketiga, Justice — adil. Beban dan manfaat penelitian harus terdistribusi adil, dan subjek rentan harus dilindungi.
+Kenapa ini penting di Indonesia? Karena ada dasar hukumnya. UU Kesehatan 2009 Pasal 44 ayat 2 menyatakan uji coba pada manusia wajib berdasarkan tiga prinsip etik umum. PP 1995 mewajibkan persetujuan tertulis. Dan SK Menkes 2002 mengatur persetujuan penelitian kesehatan. Jadi ini bukan sekadar teori — ini kewajiban hukum.` },
       { id: 4, title: "Informed Consent — Yang Harus Disampaikan", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 15–20",
         notes: "Fokus pada lima hal yang wajib disampaikan kepada calon subjek sebelum informed consent. Tekankan bahwa kelima poin ini adalah syarat minimal, bukan opsional.",
         pacing: "Klik tiap kartu judul satu per satu; minta mahasiswa menjelaskan konsekuensi bila satu poin dihilangkan.",
-        narasi: `Selamat pagi, teman-teman mahasiswa semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya akan menjadi fondasi seluruh praktik kedokteran gigi Anda selama empat tahun ke depan. Coba bayangkan: Anda suatu hari membuka praktik, lalu datang seorang pasien lansia yang hanya bisa berbahasa daerah, seorang anak dengan autisme yang menolak membuka mulut, seorang pasien yang takut jarum sejak kecil, dan seorang pasien yang menolak dirawat oleh dokter gigi perempuan karena alasan budaya. Semua ini akan Anda hadapi — dan bukan di ujian tulis, melainkan di kursi gigi, dengan pasien yang nyata. Materi hari ini akan membekali Anda dengan kerangka berpikir dan keterampilan dasar untuk menghadapi keberagaman pasien tersebut. Kita akan mulai dari konsep, lalu masuk ke kasus-kasus konkret di bidang kedokteran gigi, dan diakhiri dengan refleksi diri. Saya minta Anda mencatat, karena beberapa prinsip di sini akan Anda pakai jauh setelah kuliah ini selesai.` },
+        narasi: `Informed consent itu bukan formulir yang disodorkan lalu ditandatangani. Ada lima hal yang wajib disampaikan: tujuan penelitian dan penggunaan hasil, jaminan kerahasiaan, metode yang dipakai, risiko yang mungkin timbul, dan hak subjek untuk berhenti kapan saja.
+Sekarang, di kedokteran gigi ada kekhususan. Pertama, kalau penelitian memakai spesimen gigi atau darah, perlu term of donation tersendiri — bukan sekadar consent biasa. Kedua, kalau subjeknya anak-anak — dan ini sering terjadi di riset karies atau preventif — perlu TALE (Term of Assent) untuk usia 7 sampai 17 tahun, ditambah persetujuan orang tua. Ketiga, penelitian observasional atau survei tetap perlu klirens etik, meskipun formulirnya berbeda. Keempat, kalau memakai data rekam medik, perlu izin akses dan anonimisasi.
+Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan? Jawabannya minimal: klirens etik, PSP untuk orang tua, TALE untuk anak, dan pernyataan kerahasiaan data.` },
       { id: 5, title: "Informed Consent — Kedokteran Gigi", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 20–25",
         notes: "Fokus pada pengaplikasian di bidang kedokteran gigi: spesimen gigi/darah, subjek anak (TALE), penelitian observasional, dan data rekam medik.",
         pacing: "Klik tiap kartu judul; gunakan pertanyaan refleksi di akhir slide sebagai pemantik diskusi 2–3 menit.",
@@ -1093,6 +1097,36 @@ function renderNotesPanel() {
     }
   });
 
+  // ===== DUMMY PLACEHOLDER PERTANYAAN PEMICU =====
+  // Ganti teks di bawah ini dengan pertanyaan pemicu per slide.
+  // Bisa berupa array (1–3 pertanyaan) atau string tunggal.
+  const promptQuestions = {
+    1:  "Etika bukan pintu masuk yang harus dilewati cepat-cepat. Etika adalah fondasi yang menentukan apakah penelitian kita layak disebut penelitian.",
+    2:  "Urutan ini bukan kebetulan. Setiap topik adalah bekal untuk topik berikutnya. Kalau dilompati, proposalnya akan terlihat jadi tapi tidak bernyawa.",
+    3:  "Satu pelanggaran etik sering kali menyeret prinsip lainnya. Karena itu, informed consent bukan satu-satunya syarat — tapi syarat yang paling terlihat.",
+    4:  "Persetujuan orang tua melindungi anak dari sisi hukum. TALE melindungi anak dari sisi kemanusiaan. Keduanya dibutuhkan.",
+    5:  "Dalam Good Clinical Practice, tidak ada data yang cukup berharga untuk mengorbankan satu manusia. Titik.",
+    6:  "GCP bukan hanya untuk uji klinik besar. Prinsipnya adalah cara kita memperlakukan subjek — dan itu berlaku di semua jenis penelitian.",
+    7:  "Klaim 'terbukti ilmiah' baru bermakna kalau kita tahu **studi apa**, **bagaimana desainnya**, dan **siapa yang mendanai**. Tanpa itu, itu hanya iklan.",
+    8:  "Statistik menjawab 'apakah ini nyata?'. Klinis menjawab 'apakah ini penting?'. Keduanya harus dijawab sebelum praktik berubah.",
+    9:  "Evidence Based Dentistry tidak menghasilkan jawaban tunggal. EBD menghasilkan keputusan yang bisa dipertanggungjawabkan — untuk pasien tertentu, dalam kondisi tertentu.",
+    10: "**Jawaban inti:**
+"**P** — Pasien dewasa dengan risiko atau riwayat periodontitis. **I** — Scaling rutin (misalnya setiap 6 bulan). **C** — Tanpa scaling rutin, atau scaling dengan interval lebih panjang. **O** — Kejadian periodontitis, kedalaman poket, kehilangan tulang alveolar, atau parameter klinis lain."
+
+**Penjelasan pendukung:**
+- P harus spesifik: dewasa? dengan diabetes? perokok? — semakin spesifik, semakin tajam pencarian.
+- I harus jelas: scaling saja, atau scaling + root planing? interval berapa?
+- C bisa berupa "tanpa intervensi", "interval lebih panjang", atau "perawatan standar".
+- O harus terukur: parameter klinis (CAL, BOP, poket) atau outcome pasien (kepuasan, kualitas hidup).",
+    11: "EBD bukan tentang keseragaman keputusan. EBD tentang konsistensi penalaran. Dua dokter bisa berbeda keputusan, asal keduanya bisa mempertanggungjawabkannya.",
+    12: "Judul adalah janji. Metodologi adalah cara menepati janji itu. Kalau keduanya tidak nyambung, proposalnya sudah lemah sebelum dibaca.",
+    13: "Data rekam medik bukan 'data gratis'. Setiap rekam medik adalah amanah dari pasien — dan penelitian wajib menghormati amanah itu.",
+    14: "Proposal yang baik bukan yang formatnya lengkap, tapi yang penalarannya bisa dipertanggungjawabkan. Critical appraisal adalah alat untuk memastikan penalaran itu.",
+    15: "Etika dan GCP bisa dipelajari dalam satu semester. Critical appraisal dan EBD butuh latihan sepanjang karier. Mulailah sekarang — jangan tunggu skripsi.",
+    16: "Slide ini bukan akhir — ini awal dari diskusi yang akan berlanjut di luar kelas.",
+    17: "Tidak ada pertanyaan pemicu untuk Slide 17 — placeholder."
+  };
+
   if (notesTab === 'narasi') {
     body.innerHTML = `
       <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
@@ -1101,6 +1135,8 @@ function renderNotesPanel() {
       </div>
     `;
   } else if (notesTab === 'ringkas') {
+    const rawPrompt = promptQuestions[s.id] ?? "Pertanyaan pemicu belum diisi untuk slide ini.";
+    const promptList = Array.isArray(rawPrompt) ? rawPrompt : [rawPrompt];
     body.innerHTML = `
       <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
@@ -1108,7 +1144,14 @@ function renderNotesPanel() {
       </div>
       <div class="bg-white border border-line rounded-2xl p-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
-        <p class="text-xs text-muted leading-15">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
+        <ul class="text-xs text-muted leading-15 space-y-2">
+          ${promptList.map(q => `
+            <li class="flex items-start gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-1.5 shrink-0"></span>
+              <span>${q}</span>
+            </li>
+          `).join('')}
+        </ul>
       </div>
     `;
   } else {
