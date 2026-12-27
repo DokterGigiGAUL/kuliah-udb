@@ -1050,82 +1050,108 @@ case 12: {
 }
 
         case 15: {
-          const topics = [
-            { t: "Etika Penelitian", q: "Apakah penelitian adil? Apakah anak-anak dilindungi? Siapa yang memberikan persetujuan?" },
-            { t: "GCP", q: "Apakah protokol jelas? Ada pemantauan kejadian tidak diinginkan? Data tercatat akurat?" },
-            { t: "Critical Appraisal", q: "Apakah studi sebelumnya tentang gel fluorida valid? Hasilnya signifikan secara klinis?" },
-            { t: "EBD", q: "Apakah rekomendasi sesuai preferensi orang tua dan kondisi sekolah? Feasible?" },
-            { t: "Proposal", q: "Apakah semua di atas tertuang dalam dokumen sistematis yang dapat direview komite etik?" }
-          ];
-          const cur = topics[activeIntegrationIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Integrasi Kelima Topik</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
+  const topics = [
+    { t: "Etika Penelitian", q: "Apakah penelitian adil? Apakah anak-anak dilindungi? Siapa yang memberikan persetujuan?" },
+    { t: "GCP", q: "Apakah protokol jelas? Ada pemantauan kejadian tidak diinginkan? Data tercatat akurat?" },
+    { t: "Critical Appraisal", q: "Apakah studi sebelumnya tentang gel fluorida valid? Hasilnya signifikan secara klinis?" },
+    { t: "EBD", q: "Apakah rekomendasi sesuai preferensi orang tua dan kondisi sekolah? Feasible?" },
+    { t: "Proposal", q: "Apakah semua di atas tertuang dalam dokumen sistematis yang dapat direview komite etik?" }
+  ];
+  const cur = topics[activeIntegrationIdx];
 
-                <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-                  <p class="text-sm text-ink leading-15">Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun</p>
-                </div>
+  return `
+    <div class="flex-1 flex flex-col slide-enter overflow-hidden">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Integrasi Kelima Topik</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
+        <p class="text-lg text-[#ffffff] mb-2">Klik tiap kartu untuk melihat pertanyaan pemandu</p>
 
-                <div class="grid grid-cols-5 gap-2 mb-4">
-                  ${topics.map((tp, idx) => `
-                    <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeIntegrationIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-sm font-bold font-display leading-115">${tp.t}</p>
-                    </button>
-                  `).join('')}
-                </div>
+        <!-- SKENARIO -->
+        <div class="bg-paper border border-line rounded-2xl p-5 mb-5">
+          <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
+          <p class="text-xl text-ink leading-125">
+            Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun
+          </p>
+        </div>
 
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Pertanyaan pemandu — ${cur.t}</p>
-                  <p class="text-lg text-ink leading-15">${cur.q}</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
+        <!-- 5 KARTU TOPIK -->
+        <div class="grid grid-cols-5 gap-3 mb-5">
+          ${topics.map((tp, idx) => `
+            <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();"
+              class="text-left p-4 rounded-2xl border transition cursor-pointer
+                     ${activeIntegrationIdx === idx
+                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
+              <p class="text-xs font-bold uppercase tracking-wider
+                        ${activeIntegrationIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+                Topik ${idx + 1}
+              </p>
+              <p class="text-xl font-bold font-display mt-1 leading-snug">${tp.t}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- PANEL PERTANYAAN PEMANDU -->
+        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
+          <p class="text-3xl font-extrabold capitalize tracking-wide text-ink mb-2">${cur.t}
+          </p>
+          <p class="text-xl text-ink leading-125">${cur.q}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
 
         case 16: {
-          const points = [
-            { t: "Etika bukan formalitas", d: "Tiga prinsip + informed consent adalah syarat mutlak, bukan lampiran" },
-            { t: "GCP adalah standar kualitas", d: "Prinsipnya berlaku untuk semua penelitian klinis, bukan hanya uji obat" },
-            { t: "Critical appraisal bisa dilatih", d: "Validitas → signifikansi → aplikabilitas" },
-            { t: "EBD = bukti + keahlian + pasien", d: "Tidak ada keputusan klinis yang bebas nilai" },
-            { t: "Proposal adalah cermin pemahaman", d: "Proposal lemah = pemahaman kelima topik belum terintegrasi" }
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Ringkasan</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Ringkasan dan Pesan Kunci</h2>
-                <p class="text-xs text-muted mb-4">Lima hal yang harus diingat</p>
+  const points = [
+    { t: "Etika bukan formalitas", d: "Tiga prinsip + informed consent adalah syarat mutlak, bukan lampiran" },
+    { t: "GCP adalah standar kualitas", d: "Prinsipnya berlaku untuk semua penelitian klinis, bukan hanya uji obat" },
+    { t: "Critical appraisal bisa dilatih", d: "Validitas → signifikansi → aplikabilitas" },
+    { t: "EBD = bukti + keahlian + pasien", d: "Tidak ada keputusan klinis yang bebas nilai" },
+    { t: "Proposal adalah cermin pemahaman", d: "Proposal lemah = pemahaman kelima topik belum terintegrasi" }
+  ];
 
-                <div class="grid grid-cols-5 gap-3 mb-4">
-                  ${points.map((p, i) => `
-                    <div class="bg-sage-50 border border-sage-300 rounded-2xl p-3.5">
-                      <span class="inline-flex w-6 h-6 rounded-full bg-sage-600 text-white text-sm  font-bold items-center justify-center">${i + 1}</span>
-                      <p class="text-sm font-bold text-ink font-display mt-2 leading-115">${p.t}</p>
-                      <p class="text-sm  text-muted mt-1.5 leading-15">${p.d}</p>
-                    </div>
-                  `).join('')}
-                </div>
+  if (typeof window._summaryExpanded === "undefined") window._summaryExpanded = false;
 
-                <button onclick="summaryExpanded = !summaryExpanded; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer mb-3 ${summaryExpanded ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:bg-sage-50'}">
-                  ${summaryExpanded ? '▲ Sembunyikan Tugas Lanjutan' : '▼ Tampilkan Tugas Lanjutan'}
-                </button>
+  return `
+    <div class="flex-1 flex flex-col slide-enter overflow-hidden">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Ringkasan</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Ringkasan dan Pesan Kunci</h2>
+        <p class="text-lg text-muted mb-6">Lima hal yang harus diingat</p>
 
-                ${summaryExpanded ? `
-                  <div class="bg-white border border-sage-300 rounded-2xl p-4 text-sm text-ink leading-15">
-                    <strong class="font-semibold">Tugas lanjutan:</strong> susun draf proposal mini (1–2 halaman) untuk pertanyaan klinis sederhana, lalu saling menilai aspek etik & metodologis.
-                  </div>
-                ` : ''}
-              </div>
+        <!-- 5 KARTU PESAN KUNCI -->
+        <div class="grid grid-cols-5 gap-3 mb-6">
+          ${points.map((p, i) => `
+            <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4">
+              <span class="inline-flex w-7 h-7 rounded-full bg-sage-600 text-white text-sm font-bold items-center justify-center">
+                ${i + 1}
+              </span>
+              <p class="text-xl font-extrabold text-ink font-display mt-4 leading-125">${p.t}</p>
+              <p class="text-lg text-muted mt-2 leading-125">${p.d}</p>
             </div>
-          `;
-        }
+          `).join('')}
+        </div>
 
+        <!-- TOMBOL TUGAS LANJUTAN -->
+        <button onclick="window._summaryExpanded = !window._summaryExpanded; renderCurrentSlide();"
+          class="self-start px-5 py-2.5 rounded-xl text-lg font-semibold border transition cursor-pointer mb-4
+                 ${window._summaryExpanded
+                   ? 'bg-ink text-white border-ink'
+                   : 'bg-red-700 text-white border-line hover:bg-red-900'}">
+          ${window._summaryExpanded ? '▲ Sembunyikan Tugas' : '▼ Tampilkan Tugas'}
+        </button>
+
+        ${window._summaryExpanded ? `
+          <div class="bg-sage-700 border border-sage-300 rounded-2xl p-5 text-xl text-sage-50 leading-relaxed">
+            <strong class="font-semibold">Tugas referat</strong><br/> Susun draf proposal mini (1–2 halaman) untuk pertanyaan klinis sederhana, lalu saling menilai aspek etik & metodologis.
+          </div>
+        ` : ''}
+      </div>
+    </div>
+  `;
+}
+          
         case 17: {
           const refs = [
             "Kementerian Kesehatan RI. Pedoman dan Standar Etik Penelitian dan Pengembangan Kesehatan Nasional.",
