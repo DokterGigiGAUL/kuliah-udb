@@ -282,7 +282,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 2 · Peta Jalan</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Peta Jalan Materi</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Peta Jalan Materi</h2>
                 
                 <p class="text-base text-muted mb-5">Bagaimana kelima topik saling terhubung</p>
 
@@ -317,7 +317,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 3 · Etika Penelitian</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Etika Penelitian — Tiga Prinsip Dasar</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Etika Penelitian — Tiga Prinsip Dasar</h2>
                 <p class="text-base text-muted mb-5">Landasan etik penelitian kesehatan di Indonesia</p>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
@@ -330,7 +330,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                 </div>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-                  <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.title}</h3>
+                  <h3 class="text-3xl font-bold text-ink font-display mb-2">${cur.title}</h3>
                   <p class="text-lg text-ink leading-15 mb-3">${cur.sub}</p>
                   <div class="bg-white border border-sage-300 rounded-2xl p-4">
                     <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
@@ -364,13 +364,13 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 4 · Informed Consent (Bagian 1)</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Informed Consent — Yang Harus Disampaikan</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Informed Consent — Yang Harus Disampaikan</h2>
 
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${topics.map((tp, idx) => `
                     <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-6 h-6 rounded-full items-center justify-center text-sm  font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</span>
-                      <p class="text-lg font-bold font-display mt-3 leading-125">${tp.t}</p>
+                      <p class="text-base font-bold font-display mt-3 leading-125">${tp.t}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -396,19 +396,19 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Informed Consent (Bagian 2)</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Informed Consent — Aplikasi Spesifik Kedokteran Gigi</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Informed Consent — Aplikasi Spesifik Kedokteran Gigi</h2>
 
                 <div class="grid grid-cols-4 gap-2.5 mb-5">
                   ${apps.map((ap, idx) => `
                     <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-sm font-bold font-display leading-snug">${ap.t}</p>
+                      <p class="text-base text-center font-bold font-display leading-snug">${ap.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
-                  <p class="text-base text-ink leading-15">${cur.d}</p>
+                  <p class="text-3xl font-extrabold capitalize text-ink mb-2">${cur.t}</p>
+                  <p class="text-lg text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="flex items-start gap-3 bg-white border border-sage-300 rounded-2xl p-4">
@@ -421,7 +421,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
                       </div>
                     ` : ''}
                     <div class="mt-3">
-                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-300 hover:bg-sage-100'}">
+                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-base font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-300 hover:bg-sage-100'}">
                         ${consentRevealed ? '✓ Sembunyikan Panduan' : 'Tampilkan Panduan Diskusi'}
                       </button>
                     </div>
@@ -444,7 +444,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Good Clinical Practice</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5 mb-5">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi</p>
@@ -481,7 +481,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 6 · GCP — Tanggung Jawab Peneliti</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">GCP — Tanggung Jawab Peneliti (Investigators)</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">GCP — Tanggung Jawab Peneliti (Investigators)</h2>
 
                 <div class="space-y-2.5 mb-5">
                   ${resp.map((r, i) => `
@@ -514,7 +514,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 7 · Critical Appraisal</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Critical Appraisal — Mengapa Penting?</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Critical Appraisal — Mengapa Penting?</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
@@ -550,7 +550,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal — Tiga Langkah</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Critical Appraisal — Tiga Langkah Sistematis</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Critical Appraisal — Tiga Langkah Sistematis</h2>
                 <p class="text-base text-muted mb-5">Kerangka kerja CA (Qin et al., 2025)</p>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
@@ -589,7 +589,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Evidence-Based Dentistry</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
@@ -634,7 +634,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 10 · EBD — Lima Langkah Proses</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">EBD — Lima Langkah Proses</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">EBD — Lima Langkah Proses</h2>
                 <p class="text-base text-muted mb-4">Menurut Australian Dental Association (2025)</p>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
@@ -673,7 +673,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD dalam Praktik</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
@@ -719,7 +719,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · Proposal Penelitian</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Proposal Penelitian — Struktur Minimal</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Proposal Penelitian — Struktur Minimal</h2>
 
                 <div class="border border-line rounded-2xl overflow-hidden bg-white">
                   <table class="w-full text-left border-collapse">
@@ -761,7 +761,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Item Etik Wajib</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Item Etik yang Wajib Dicantumkan</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Item Etik yang Wajib Dicantumkan</h2>
                 <p class="text-xs text-muted mb-4">Berdasarkan pedoman klirens etik BRIN dan praktik internasional</p>
 
                 <div class="grid grid-rows-5 grid-flow-col gap-2 mb-4">
@@ -795,7 +795,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Integrasi Kelima Topik</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
@@ -831,7 +831,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Ringkasan</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Ringkasan dan Pesan Kunci</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Ringkasan dan Pesan Kunci</h2>
                 <p class="text-xs text-muted mb-4">Lima hal yang harus diingat</p>
 
                 <div class="grid grid-cols-5 gap-3 mb-4">
@@ -872,7 +872,7 @@ Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak se
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Daftar Pustaka</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10 mt-2">Referensi Utama</h2>
+                <h2 class="text-5xl font-extrabold text-ink font-display mb-6 mt-2">Referensi Utama</h2>
 
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
