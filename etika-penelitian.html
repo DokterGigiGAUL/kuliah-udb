@@ -605,7 +605,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
 
         <!-- Panel detail dinamis -->
         <div class="bg-white border-2 border-sage-300 rounded-2xl p-4 mb-4 transition-all duration-200">
-          <div class="flex items-center gap-2 mb-1.5">
+          <div class="flex items-center gap-3 mb-1.5">
             <span class="px-2 py-0.5 rounded-md bg-sage-600 text-white text-[10px] font-bold uppercase tracking-wider">${cur.tag}</span>
             <h3 class="text-3xl font-extrabold text-ink font-display">${cur.t}</h3>
           </div>
@@ -639,7 +639,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
                 <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Mengapa Penting?</h2>
                 <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
 
-                  <p class="text-3xl font-extrabold capitalize tracking-wide text-rose-700 mb-2">Masalah utama literatur kedokteran gigi:</p>
+                  <p class="text-3xl font-extrabold capitalize tracking-wide text-rose-70ink0 mb-2">Masalah utama literatur kedokteran gigi:</p>
                 <div class="bg-rose-50 border border-rose-300 border-line rounded-2xl p-4 mb-8">
                   <ul class="text-sm text-ink space-y-1.5">
                     <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
@@ -647,13 +647,13 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
                   </ul>
                 </div>
 
-                <p class="class="text-2xl font-extrabold capitalize text-sage-700 mb-3"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">--British Dental Journal, 2025</p></p>
+                <p class="text-2xl font-extrabold capitalize text-sage-700 mb-3"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-2">--British Dental Journal, 2025</p></p>
                 <div class="grid grid-cols-3 gap-3">
                   ${skills.map((s, idx) => `
                     <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
-                      <p class="text-xl font-bold font-display mt-4 leading-15">${s.t}</p>
-                      <p class="text-base mt-3 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
+                      <p class="text-xl font-bold font-display mt-43 leading-15">${s.t}</p>
+                      <p class="text-base mt-32 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -663,44 +663,85 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
         }
 
         case 9: {
-          const steps = [
-            { t: "Validitas", d: "Apakah desain studi sesuai pertanyaan? Ada bias seleksi/pengukuran/confounding? Analisis statistik tepat?" },
-            { t: "Signifikansi Hasil", d: "Seberapa besar efeknya? Apakah confidence interval bermakna klinis, bukan hanya statistik?" },
-            { t: "Aplikabilitas Klinis", d: "Apakah populasi studi mirip pasien saya? Apakah intervensi feasible? Apakah outcome relevan?" }
-          ];
-          const cur = steps[activeCaStepIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Critical Appraisal — Tiga Langkah</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Tiga Langkah Sistematis</h2>
-                <p class="text-base text-muted mb-6">Kerangka kerja CA (Qin et al., 2025)</p>
+  const steps = [
+    {
+      t: "Validitas",
+      d: "Apakah desain studi sesuai pertanyaan? Ada bias seleksi/pengukuran/confounding? Analisis statistik tepat?",
+      ex: "Contoh: RCT amalgam vs komposit — apakah operator dan pasien ter-blinding? Apakah ukuran kavitas setara?"
+    },
+    {
+      t: "Signifikansi Hasil",
+      d: "Seberapa besar efeknya? Apakah confidence interval bermakna klinis, bukan hanya statistik?",
+      ex: "Contoh: survival amalgam 90% vs komposit 85% — signifikan statistik, tapi apakah bermakna klinis?"
+    },
+    {
+      t: "Aplikabilitas Klinis",
+      d: "Apakah populasi studi mirip pasien saya? Apakah intervensi feasible? Apakah outcome relevan?",
+      ex: "Contoh: studi implan di Swedia — apakah feasible di puskesmas dengan pasien diabetes tinggi?"
+    }
+  ];
 
-                <div class="grid grid-cols-3 gap-3 mb-5">
-                  ${steps.map((s, idx) => `
-                    <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-xs font-bold uppercase tracking-wider ${activeCaStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Langkah ${idx + 1}</p>
-                      <p class="text-base font-bold font-display mt-1">${s.t}</p>
-                    </button>
-                  `).join('')}
-                </div>
+  const cur = steps[activeCaStepIdx];
 
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-                  <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.t}</h3>
-                  <p class="text-base text-ink leading-15">${cur.d}</p>
-                </div>
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
 
-                <div class="bg-paper border border-line rounded-2xl p-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Keterampilan pendukung wajib:</p>
-                  <ul class="text-xs text-muted space-y-1">
-                    <li>• Memahami desain penelitian (RCT, kohort, case-control, cross-sectional)</li>
-                    <li>• Memahami prinsip epidemiologi dan biostatistik dasar</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          `;
-        }
+      <!-- HEADER -->
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">
+          Slide 9 · Critical Appraisal — Tiga Langkah
+        </p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">
+          Critical Appraisal — Tiga Langkah Sistematis
+        </h2>
+        <p class="text-lg text-muted mb-6">
+          Kerangka kerja CA (Qin et al., 2025)
+        </p>
+      </div>
+
+      <!-- 3 KARTU LANGKAH -->
+      <div class="grid grid-cols-3 gap-3 mb-5">
+        ${steps.map((s, idx) => `
+          <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();"
+            class="text-left p-4 rounded-2xl border transition cursor-pointer
+                   ${activeCaStepIdx === idx
+                     ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                     : 'bg-paper text-ink border-line hover:border-sage-500'}">
+            <p class="text-xs font-bold uppercase tracking-wider ${activeCaStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+              Langkah ${idx + 1}
+            </p>
+            <p class="text-lg font-bold font-display mt-1">${s.t}</p>
+          </button>
+        `).join('')}
+      </div>
+
+      <!-- PANEL DETAIL AKTIF -->
+      <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
+        <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.t}</h3>
+        <p class="text-lg text-ink leading-relaxed">${cur.d}</p>
+      </div>
+
+      <!-- CONTOH KEDOKTERAN GIGI -->
+      <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">
+          Contoh Kedokteran Gigi
+        </p>
+        <p class="text-lg text-muted leading-relaxed">${cur.ex}</p>
+      </div>
+
+      <!-- KETERAMPILAN PENDUKUNG -->
+      <div class="bg-paper border border-line rounded-2xl p-4">
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">
+          Keterampilan pendukung wajib:
+        </p>
+        <ul class="text-lg text-muted space-y-1">
+          <li>• Memahami desain penelitian (RCT, kohort, case-control, cross-sectional)</li>
+          <li>• Memahami prinsip epidemiologi dan biostatistik dasar</li>
+        </ul>
+      </div>
+    </div>
+  `;
+}
 
         case 10: {
           const pillars = [
@@ -717,15 +758,15 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4">
                   <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi American Dental Associations</p>
-                  <p class="text-lg text-ink leading-15 italic">"Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences."</p>
-                  <p class="text-lg text-ink leading-15 pt-2">Kedokteran gigi berbasis bukti adalah pendekatan perawatan kesehatan mulut yang membutuhkan integrasi yang bijaksana dari penilaian sistematis terhadap bukti ilmiah yang relevan secara klinis, yang berkaitan dengan kondisi dan riwayat mulut dan medis pasien, dengan keahlian klinis dokter gigi dan kebutuhan serta preferensi perawatan pasien.</p>
+                  <p class="text-base text-ink leading-15 italic">"Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences."</p>
+                  <p class="text-base text-ink leading-15 pt-2">Kedokteran gigi berbasis bukti adalah pendekatan perawatan kesehatan mulut yang membutuhkan integrasi yang bijaksana dari penilaian sistematis terhadap bukti ilmiah yang relevan secara klinis, yang berkaitan dengan kondisi dan riwayat mulut dan medis pasien, dengan keahlian klinis dokter gigi dan kebutuhan serta preferensi perawatan pasien.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 mb-4">
                   ${pillars.map((p, idx) => `
                     <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
-                      <p class="text-xl font-bold font-display leading-115">${p.t}</p>
-                      <p class="text-base mt-2 leading-125 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
+                      <p class="text-lg font-bold font-display leading-115">${p.t}</p>
+                      <p class="text-sm mt-2 leading-125 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -737,7 +778,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
                 </div>
 
                 ${ebdMythsOpen ? `
-                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-base text-amber-900 leading-15">
+                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-sm text-amber-900 leading-15">
                     <strong>Evidence Based Dentistry:<br/></strong>- Bukan <em>cookbook</em> yang harus diikuti semua dokter gigi; <br/>- Bukan alat pengendalian biaya pihak ketiga; <br/>- Bukan campur tangan dalam hubungan dokter-pasien.
                   </div>
                 ` : ''}
@@ -747,88 +788,116 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
         }
 
         case 11: {
-          const steps = [
-            { t: "The Question", d: "Rumuskan pertanyaan klinis relevan & fokus (format PICO: Population, Intervention, Comparison, Outcome)" },
-            { t: "The Search", d: "Pencarian sistematis bukti terbaik; nilai kekuatan bukti; identifikasi celah pengetahuan" },
-            { t: "The Appraisal", d: "Critical appraisal terhadap validitas bukti (sumber sekunder atau tools CA)" },
-            { t: "The Application", d: "Terapkan hasil ke perawatan pasien: keahlian klinis, preferensi, nilai, keadaan pasien" },
-            { t: "The Evaluation", d: "Nilai outcome kesehatan & outcome yang dilaporkan pasien untuk informasikan perawatan selanjutnya" }
-          ];
-          const cur = steps[activeEbdStepIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD — Lima Langkah Proses</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD — Lima Langkah Proses</h2>
-                <p class="text-base text-muted mb-4">Menurut Australian Dental Association (2025)</p>
+  const steps = [
+    { t: "The Question", d: "Rumuskan pertanyaan klinis relevan & fokus (format PICO: Population, Intervention, Comparison, Outcome)" },
+    { t: "The Search", d: "Pencarian sistematis bukti terbaik; nilai kekuatan bukti; identifikasi celah pengetahuan" },
+    { t: "The Appraisal", d: "Critical appraisal terhadap validitas bukti (sumber sekunder atau tools CA)" },
+    { t: "The Application", d: "Terapkan hasil ke perawatan pasien: keahlian klinis, preferensi, nilai, keadaan pasien" },
+    { t: "The Evaluation", d: "Nilai outcome kesehatan & outcome yang dilaporkan pasien untuk informasikan perawatan selanjutnya" }
+  ];
+  const cur = steps[activeEbdStepIdx];
 
-                <div class="grid grid-cols-5 gap-2 mb-4">
-                  ${steps.map((s, idx) => `
-                    <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeEbdStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-[10px] font-bold uppercase tracking-wider ${activeEbdStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Langkah ${idx + 1}</p>
-                      <p class="text-sm font-bold font-display mt-1 leading-115">${s.t}</p>
-                    </button>
-                  `).join('')}
-                </div>
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD — Lima Langkah Proses</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD — Lima Langkah Proses</h2>
+        <p class="text-lg text-muted mb-6">Menurut Australian Dental Association (2025)</p>
 
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 mb-4">
-                  <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.t}</h3>
-                  <p class="text-sm text-ink leading-15">${cur.d}</p>
-                </div>
+        <!-- 5 KARTU LANGKAH -->
+        <div class="grid grid-cols-5 gap-3 mb-6">
+          ${steps.map((s, idx) => `
+            <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();"
+              class="text-left p-4 rounded-2xl border transition cursor-pointer
+                     ${activeEbdStepIdx === idx
+                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
+              <p class="text-xs font-bold uppercase tracking-wider ${activeEbdStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+                Langkah ${idx + 1}
+              </p>
+              <p class="text-xl font-bold font-display mt-1 leading-snug">${s.t}</p>
+            </button>
+          `).join('')}
+        </div>
 
-                <div class="bg-paper border border-line rounded-2xl p-3.5">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1.5">Hierarki bukti (tertinggi → terendah)</p>
-                  <p class="text-sm  text-muted leading-15">RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
+        <!-- PANEL DETAIL -->
+        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-6">
+          <h3 class="text-32xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+          <p class="text-lg text-ink leading-15">${cur.d}</p>
+        </div>
 
-        case 12: {
-          const steps = [
-            { label: "Question", content: "PICO: Pasien dewasa dengan karies dentin dalam → tumpatan komposit → tumpatan amalgam → keberhasilan restorasi jangka panjang (survival, komplikasi, kepuasan pasien)" },
-            { label: "Search", content: "Cari systematic review/RCT tentang survival restorasi komposit vs amalgam pada molar posterior" },
-            { label: "Appraisal", content: "Nilai validitas SR/RCT (randomisasi adekuat? follow-up cukup? outcome objektif?)" },
-            { label: "Application", content: "Sesuaikan dengan kondisi kavitas, preferensi pasien (estetika), ketersediaan material, keahlian operator" },
-            { label: "Evaluation", content: "Evaluasi keberhasilan restorasi pada kontrol berikutnya" }
-          ];
-          const cur = steps[activeCaseStepIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · EBD dalam Praktik</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
+        <!-- HIERARKI BUKTI -->
+        <div class="bg-paper border border-line rounded-2xl p-5">
+          <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">
+            Hierarki bukti (tertinggi → terendah)
+          </p>
+          <p class="text-lg text-muted leading-relaxed">
+            RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+          
+case 12: {
+  const steps = [
+    { label: "Question", content: "PICO: Pasien dewasa dengan karies dentin dalam → tumpatan komposit → tumpatan amalgam → keberhasilan restorasi jangka panjang (survival, komplikasi, kepuasan pasien)" },
+    { label: "Search", content: "Cari systematic review/RCT tentang survival restorasi komposit vs amalgam pada molar posterior" },
+    { label: "Appraisal", content: "Nilai validitas SR/RCT (randomisasi adekuat? follow-up cukup? outcome objektif?)" },
+    { label: "Application", content: "Sesuaikan dengan kondisi kavitas, preferensi pasien (estetika), ketersediaan material, keahlian operator" },
+    { label: "Evaluation", content: "Evaluasi keberhasilan restorasi pada kontrol berikutnya" }
+  ];
+  const cur = steps[activeCaseStepIdx];
+
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · EBD dalam Praktik</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
         <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
 
-                <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-                  <p class="text-sm text-ink leading-15">Karies dentin dalam molar pertama mandibula — amalgam vs komposit?</p>
-                </div>
+        <!-- SKENARIO -->
+        <div class="bg-paper border border-line rounded-2xl px-4 py-3 mb-5">
+          <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
+          <p class="text-lg text-ink leading-relaxed">
+            Karies dentin dalam molar pertama mandibula — amalgam vs komposit?
+          </p>
+        </div>
 
-                <div class="grid grid-cols-5 gap-2 mb-4">
-                  ${steps.map((s, idx) => `
-                    <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();" class="text-left p-3 rounded-2xl border transition cursor-pointer ${activeCaseStepIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-[10px] font-bold uppercase tracking-wider ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">${idx + 1}</p>
-                      <p class="text-sm font-bold font-display mt-1">${s.label}</p>
-                    </button>
-                  `).join('')}
-                </div>
+        <!-- 5 KARTU LANGKAH -->
+        <div class="grid grid-cols-5 gap-3 mb-5">
+          ${steps.map((s, idx) => `
+            <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();"
+              class="text-left px-4 py-2 rounded-2xl border transition cursor-pointer
+                     ${activeCaseStepIdx === idx
+                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
+              <p class="text-xl font-bold uppercase tracking-wider ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
+                ${idx + 1} <span class="text-xl font-bold font-display mt-1 pl-1 capitalize">- ${s.label}</span>
+              </p>
+            </button>
+          `).join('')}
+        </div>
 
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 mb-4">
-                  <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.label}</h3>
-                  <p class="text-base text-ink leading-15">${cur.content}</p>
-                </div>
+        <!-- PANEL DETAIL -->
+        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
+          <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.label}</h3>
+          <p class="text-xl text-ink leading-relaxed">${cur.content}</p>
+        </div>
 
-                <div class="bg-ink text-white rounded-2xl p-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
-                  <p class="text-sm leading-15">EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-
+        <!-- PESAN KUNCI -->
+        <div class="bg-ink text-white rounded-2xl p-5">
+          <p class="text-sm font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
+          <p class="text-lg leading-relaxed">
+            EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.
+          </p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+          
         case 13: {
           const rows = [
             ["Judul", "Singkat, akurat, mencerminkan variabel dan desain"],
