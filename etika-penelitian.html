@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
+    <script defer>
     tailwind.config = {
       theme: {
         extend: {
@@ -20,9 +20,13 @@
             ink: '#111111', muted: '#4A4F4B', line: '#E2E6E1', paper: '#F7F8F6',
           },
           fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
-          }
+            sans: ['"Inter Tight"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            display: ['Inter', '"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            hand: ['"Nothing You Could Do"', 'cursive'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          --leading-115: 1.15;
+          --leading-15: 1.5;
         }
       }
     };
@@ -227,23 +231,26 @@
 
               <div class="my-auto py-4 max-w-4xl">
                 <div class="w-14 h-1.5 bg-sage-600 rounded-full mb-6"></div>
-                <h1 class="text-[38px] font-extrabold tracking-tight text-ink leading-[1.14] font-display">
+                <p class="mt-4 text-2xl font-medium text-sage-700 font-display uppercase tracking-widest">
+                  Kerangka Kerja Riset Klinis Kedokteran Gigi
+                </p>
+                <h1 class="text-6xl font-extrabold tracking-tight text-ink leading-115 font-display">
                   Etika Penelitian, Good Clinical Practice, Critical Appraisal, Evidence-Based Dentistry, & Proposal Penelitian
                 </h1>
-                <p class="mt-4 text-xl font-medium text-sage-700 font-display">
-                  Draft Presentasi Kuliah — Siap Direvisi
+                <p class="mt-4 text-3xl text-muted max-w-2xl leading-15 font-extrabold">
+                  drg. Agam F. Erwana, Sp.P.M.
                 </p>
-                <p class="mt-4 text-base text-muted max-w-2xl leading-relaxed">
-                  Disusun untuk pembelajaran berbasis kompetensi riset klinis
+                <p class="mt-4 text-base text-muted max-w-2xl leading-15">
+                  DOKTER GIGI SPESIALIS PENYAKIT MULUT
                 </p>
               </div>
 
               <div class="pt-6 border-t border-line flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
-                <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                  <span><strong class="text-ink">Modul Integratif Kedokteran Gigi</strong> · Semester 3</span>
-                  <span>16 slide</span>
+                <div class="grid grid-rows-2 grid-flow-col gap-x-5 gap-y-2">
+                  <span class="text-xl"><strong class="text-ink">Agam F. Erwana, drg., Sp.P.M.</strong></span>
+                  <span class="text-base">Dokter Gigi Spesialis Penyakit Mulut</span>
                 </div>
-                <button onclick="nextSlide()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 text-white font-semibold hover:bg-sage-700 transition cursor-pointer">
+                <button onclick="nextSlide()" class="text-lg inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 text-white font-semibold hover:bg-sage-700 transition cursor-pointer">
                   Mulai Presentasi →
                 </button>
               </div>
@@ -271,7 +278,7 @@
                     <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeRoadmapIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${r.n}</span>
                       <p class="text-sm font-bold font-display mt-2 leading-snug">${r.title}</p>
-                      <p class="text-[11px] mt-1.5 leading-relaxed ${activeRoadmapIdx === idx ? 'text-sage-50' : 'text-muted'}">${r.short}</p>
+                      <p class="text-[11px] mt-1.5 leading-15 ${activeRoadmapIdx === idx ? 'text-sage-50' : 'text-muted'}">${r.short}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -279,7 +286,7 @@
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Keterkaitan Topik ${cur.n}</p>
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.title}</h3>
-                  <p class="text-base text-ink leading-relaxed">${cur.detail}</p>
+                  <p class="text-base text-ink leading-15">${cur.detail}</p>
                 </div>
               </div>
             </div>
@@ -304,14 +311,14 @@
                   ${principles.map((p, idx) => `
                     <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <p class="text-base font-bold font-display">${p.title}</p>
-                      <p class="text-xs mt-1.5 leading-relaxed ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
+                      <p class="text-xs mt-1.5 leading-15 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
                   <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.title}</h3>
-                  <p class="text-base text-ink leading-relaxed mb-3">${cur.sub}</p>
+                  <p class="text-base text-ink leading-15 mb-3">${cur.sub}</p>
                   <div class="bg-white border border-sage-200 rounded-2xl p-4">
                     <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
                     <p class="text-sm text-ink font-medium">${cur.body}</p>
@@ -357,7 +364,7 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
-                  <p class="text-base text-ink leading-relaxed">${cur.d}</p>
+                  <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
               </div>
             </div>
@@ -388,15 +395,15 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Penjelasan — ${cur.t}</p>
-                  <p class="text-base text-ink leading-relaxed">${cur.d}</p>
+                  <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="flex items-start gap-3 bg-white border border-sage-300 rounded-2xl p-4">
                   <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Refleksi</span>
                   <div class="flex-1">
-                    <p class="text-sm text-ink leading-relaxed">Jika Anda ingin meneliti efektivitas pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan?</p>
+                    <p class="text-sm text-ink leading-15">Jika Anda ingin meneliti efektivitas pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan?</p>
                     ${consentRevealed ? `
-                      <div class="mt-3 pt-3 border-t border-line text-xs text-muted leading-relaxed">
+                      <div class="mt-3 pt-3 border-t border-line text-xs text-muted leading-15">
                         <strong class="text-ink">Panduan:</strong> klirens etik dari komite etik; informed consent orang tua; TALE (usia 7–17) untuk anak; term of donation bila ada spesimen; pernyataan kerahasiaan data; prosedur penanganan risiko; identitas penanggung jawab.
                       </div>
                     ` : ''}
@@ -428,21 +435,21 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5 mb-5">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi</p>
-                  <p class="text-sm text-ink leading-relaxed">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
+                  <p class="text-sm text-ink leading-15">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${gcp.map((g, idx) => `
                     <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeGcpIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400'}">
                       <p class="text-sm font-bold font-display leading-snug">${g.title}</p>
-                      <p class="text-[11px] mt-1.5 leading-relaxed ${activeGcpIdx === idx ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
+                      <p class="text-[11px] mt-1.5 leading-15 ${activeGcpIdx === idx ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4 flex items-start gap-3">
                   <span class="px-2.5 py-1 rounded-lg bg-ink text-white text-[11px] font-bold shrink-0">Update</span>
-                  <p class="text-xs text-muted leading-relaxed"><strong class="text-ink">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
+                  <p class="text-xs text-muted leading-15"><strong class="text-ink">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
                 </div>
               </div>
             </div>
@@ -469,7 +476,7 @@
                       <span class="w-6 h-6 rounded-full bg-sage-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
                       <div class="flex-1">
                         <p class="text-sm font-bold text-ink font-display">${r.t}</p>
-                        <p class="text-xs text-muted leading-relaxed mt-0.5">${r.d}</p>
+                        <p class="text-xs text-muted leading-15 mt-0.5">${r.d}</p>
                       </div>
                     </div>
                   `).join('')}
@@ -477,7 +484,7 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 flex items-start gap-3">
                   <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Relevansi</span>
-                  <p class="text-xs text-ink leading-relaxed">Meskipun belum melakukan uji klinik, prinsip GCP berlaku untuk penelitian observasional dan studi klinis skripsi — <strong>informed consent, kerahasiaan data, dan persetujuan etik tetap wajib.</strong></p>
+                  <p class="text-xs text-ink leading-15">Meskipun belum melakukan uji klinik, prinsip GCP berlaku untuk penelitian observasional dan studi klinis skripsi — <strong>informed consent, kerahasiaan data, dan persetujuan etik tetap wajib.</strong></p>
                 </div>
               </div>
             </div>
@@ -510,7 +517,7 @@
                     <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-400'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
                       <p class="text-sm font-bold font-display mt-2 leading-snug">${s.t}</p>
-                      <p class="text-xs mt-1.5 leading-relaxed ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
+                      <p class="text-xs mt-1.5 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -544,7 +551,7 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 mb-5">
                   <h3 class="text-2xl font-bold text-ink font-display mb-2">${cur.t}</h3>
-                  <p class="text-base text-ink leading-relaxed">${cur.d}</p>
+                  <p class="text-base text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-4">
@@ -573,14 +580,14 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 mb-4">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi ADA</p>
-                  <p class="text-xs text-ink leading-relaxed italic">Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences.</p>
+                  <p class="text-xs text-ink leading-15 italic">Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences.</p>
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 mb-4">
                   ${pillars.map((p, idx) => `
                     <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-400'}">
                       <p class="text-sm font-bold font-display leading-snug">${p.t}</p>
-                      <p class="text-xs mt-1.5 leading-relaxed ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
+                      <p class="text-xs mt-1.5 leading-15 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
                     </button>
                   `).join('')}
                 </div>
@@ -592,7 +599,7 @@
                 </div>
 
                 ${ebdMythsOpen ? `
-                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-900 leading-relaxed">
+                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-900 leading-15">
                     <strong>Yang BUKAN EBD:</strong> bukan <em>cookbook</em> yang harus diikuti semua dokter gigi; bukan alat pengendalian biaya pihak ketiga; bukan campur tangan dalam hubungan dokter-pasien.
                   </div>
                 ` : ''}
@@ -628,12 +635,12 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-5 mb-4">
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.t}</h3>
-                  <p class="text-sm text-ink leading-relaxed">${cur.d}</p>
+                  <p class="text-sm text-ink leading-15">${cur.d}</p>
                 </div>
 
                 <div class="bg-paper border border-line rounded-2xl p-3.5">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1.5">Hierarki bukti (tertinggi → terendah)</p>
-                  <p class="text-[11px] text-muted leading-relaxed">RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli</p>
+                  <p class="text-[11px] text-muted leading-15">RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli</p>
                 </div>
               </div>
             </div>
@@ -657,7 +664,7 @@
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-                  <p class="text-sm text-ink leading-relaxed">Karies dentin dalam molar pertama mandibula — amalgam vs komposit?</p>
+                  <p class="text-sm text-ink leading-15">Karies dentin dalam molar pertama mandibula — amalgam vs komposit?</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
@@ -671,12 +678,12 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-5 mb-4">
                   <h3 class="text-xl font-bold text-ink font-display mb-2">${cur.label}</h3>
-                  <p class="text-base text-ink leading-relaxed">${cur.content}</p>
+                  <p class="text-base text-ink leading-15">${cur.content}</p>
                 </div>
 
                 <div class="bg-ink text-white rounded-2xl p-4">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
-                  <p class="text-sm leading-relaxed">EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.</p>
+                  <p class="text-sm leading-15">EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.</p>
                 </div>
               </div>
             </div>
@@ -713,7 +720,7 @@
                       ${rows.map(r => `
                         <tr class="hover:bg-sage-50/50 transition">
                           <td class="px-4 py-2 font-semibold text-ink align-top">${r[0]}</td>
-                          <td class="px-4 py-2 text-muted leading-relaxed">${r[1]}</td>
+                          <td class="px-4 py-2 text-muted leading-15">${r[1]}</td>
                         </tr>
                       `).join('')}
                     </tbody>
@@ -755,7 +762,7 @@
 
                 <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-1">Kesalahan umum mahasiswa</p>
-                  <p class="text-xs text-amber-900 leading-relaxed">Menulis 'akan dilakukan informed consent' tanpa menjelaskan <strong>siapa</strong> yang menyampaikan, <strong>kapan</strong>, <strong>dokumen apa</strong>, dan <strong>bagaimana kerahasiaan dijaga</strong>.</p>
+                  <p class="text-xs text-amber-900 leading-15">Menulis 'akan dilakukan informed consent' tanpa menjelaskan <strong>siapa</strong> yang menyampaikan, <strong>kapan</strong>, <strong>dokumen apa</strong>, dan <strong>bagaimana kerahasiaan dijaga</strong>.</p>
                 </div>
               </div>
             </div>
@@ -779,7 +786,7 @@
 
                 <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-                  <p class="text-sm text-ink leading-relaxed">Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun</p>
+                  <p class="text-sm text-ink leading-15">Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun</p>
                 </div>
 
                 <div class="grid grid-cols-5 gap-2 mb-4">
@@ -792,7 +799,7 @@
 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6">
                   <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Pertanyaan pemandu — ${cur.t}</p>
-                  <p class="text-lg text-ink leading-relaxed">${cur.q}</p>
+                  <p class="text-lg text-ink leading-15">${cur.q}</p>
                 </div>
               </div>
             </div>
@@ -819,7 +826,7 @@
                     <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5">
                       <span class="inline-flex w-6 h-6 rounded-full bg-sage-600 text-white text-[11px] font-bold items-center justify-center">${i + 1}</span>
                       <p class="text-sm font-bold text-ink font-display mt-2 leading-snug">${p.t}</p>
-                      <p class="text-[11px] text-muted mt-1.5 leading-relaxed">${p.d}</p>
+                      <p class="text-[11px] text-muted mt-1.5 leading-15">${p.d}</p>
                     </div>
                   `).join('')}
                 </div>
@@ -829,7 +836,7 @@
                 </button>
 
                 ${summaryExpanded ? `
-                  <div class="bg-white border border-sage-300 rounded-2xl p-4 text-sm text-ink leading-relaxed">
+                  <div class="bg-white border border-sage-300 rounded-2xl p-4 text-sm text-ink leading-15">
                     <strong class="font-semibold">Tugas lanjutan:</strong> susun draf proposal mini (1–2 halaman) untuk pertanyaan klinis sederhana, lalu saling menilai aspek etik & metodologis.
                   </div>
                 ` : ''}
@@ -856,7 +863,7 @@
 
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
-                    <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-relaxed">
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-15">
                       <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
                       <span>${r}</span>
                     </li>
@@ -864,7 +871,7 @@
                 </ul>
 
                 <div class="mt-6 bg-ink text-white rounded-2xl p-5 text-center">
-                  <p class="text-lg font-medium italic leading-relaxed font-display">
+                  <p class="text-lg font-medium italic leading-15 font-display">
                     Terima kasih — Siap untuk diskusi & revisi
                   </p>
                 </div>
@@ -1089,11 +1096,11 @@ function renderNotesPanel() {
     body.innerHTML = `
       <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
-        <p class="text-sm text-ink leading-relaxed">${s.notes}</p>
+        <p class="text-sm text-ink leading-15">${s.notes}</p>
       </div>
       <div class="bg-white border border-line rounded-2xl p-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
-        <p class="text-xs text-muted leading-relaxed">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
+        <p class="text-xs text-muted leading-15">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
       </div>
     `;
   } else {
@@ -1101,7 +1108,7 @@ function renderNotesPanel() {
       <div class="bg-white border border-line rounded-2xl p-4">
         <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
         <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
-        <p class="text-xs text-muted leading-relaxed">${s.pacing}</p>
+        <p class="text-xs text-muted leading-15">${s.pacing}</p>
       </div>
     `;
   }
