@@ -536,9 +536,9 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
         </div>
 
         <!-- Update ICH E6(R3) -->
-        <div class="bg-red-700 text-white rounded-2xl p-3.5 flex items-start gap-3">
-          <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0">Update</span>
-          <p class="text-xs text-sage-50 leading-15"><strong class="text-white">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
+        <div class="bg-red-50 border border-line border-red-800 rounded-2xl p-3.5 flex items-start gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-red-800 text-white text-xs font-bold shrink-0">Update</span>
+          <p class="text-xs text-red-800 leading-15"><strong class="text-red-800">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
         </div>
       </div>
     </div>
@@ -617,7 +617,7 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
         </div>
 
         <!-- Relevansi -->
-        <div class="bg-amber-200 text-white rounded-2xl p-4 flex items-start gap-3">
+        <div class="bg-amber-100 border-amber-200 text-white rounded-2xl p-4 flex items-start gap-3">
           <span class="px-2.5 py-2.5 rounded-lg bg-amber-400 text-ink text-sm font-bold shrink-0">Relevansi</span>
           <p class="text-base text-ink leading-15 pl-4">Meskipun belum melakukan uji klinik, prinsip GCP berlaku untuk penelitian observasional dan studi klinis skripsi <br/>— <strong class="text-ink">informed consent, kerahasiaan data, dan persetujuan etik tetap wajib.</strong></p>
         </div>
@@ -842,11 +842,11 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
           
 case 12: {
   const steps = [
-    { label: "Question", content: "PICO: Pasien dewasa dengan karies dentin dalam → tumpatan komposit → tumpatan amalgam → keberhasilan restorasi jangka panjang (survival, komplikasi, kepuasan pasien)" },
-    { label: "Search", content: "Cari systematic review/RCT tentang survival restorasi komposit vs amalgam pada molar posterior" },
-    { label: "Appraisal", content: "Nilai validitas SR/RCT (randomisasi adekuat? follow-up cukup? outcome objektif?)" },
-    { label: "Application", content: "Sesuaikan dengan kondisi kavitas, preferensi pasien (estetika), ketersediaan material, keahlian operator" },
-    { label: "Evaluation", content: "Evaluasi keberhasilan restorasi pada kontrol berikutnya" }
+    { label: "The Question", content: "PICO: Pasien dewasa dengan karies dentin dalam → tumpatan komposit → tumpatan amalgam → keberhasilan restorasi jangka panjang (survival, komplikasi, kepuasan pasien)" },
+    { label: "The Search", content: "Cari systematic review/RCT tentang survival restorasi komposit vs amalgam pada molar posterior" },
+    { label: "The Appraisal", content: "Nilai validitas SR/RCT (randomisasi adekuat? follow-up cukup? outcome objektif?)" },
+    { label: "The Application", content: "Sesuaikan dengan kondisi kavitas, preferensi pasien (estetika), ketersediaan material, keahlian operator" },
+    { label: "The Evaluation", content: "Evaluasi keberhasilan restorasi pada kontrol berikutnya" }
   ];
   const cur = steps[activeCaseStepIdx];
 
@@ -873,9 +873,8 @@ case 12: {
                      ${activeCaseStepIdx === idx
                        ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
                        : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <p class="text-xl font-bold ${activeCaseStepIdx === idx ? 'text-sage-100' : 'text-ink'}">
-                ${idx + 1} <span class="text-xl font-bold font-display mt-1 pl-1 capitalize">- ${s.label}</span>
-              </p>
+              <span class="text-xl font-bold font-display mt-1 pl-1 capitalize">- ${s.label}</span>
+              
             </button>
           `).join('')}
         </div>
@@ -1036,7 +1035,7 @@ case 12: {
           <div class="grid grid-cols-6 gap-4 items-start">
             <div class="col-span-3">
               <h3 class="text-3xl font-extrabold text-ink font-display leading-tight mb-2">${cur[0]}</h3>
-              <p class="text-xl text-ink leading-15">${cur[1]}</p>
+              <p class="text-lg text-ink leading-15">${cur[1]}</p>
             </div>
             <div class="col-span-3 bg-white p-4 rounded-2xl border border-sage-300">
               <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Kesalahan Umum</p>
@@ -1052,9 +1051,9 @@ case 12: {
         case 15: {
   const topics = [
     { t: "Etika Penelitian", q: "Apakah penelitian adil? Apakah anak-anak dilindungi? Siapa yang memberikan persetujuan?" },
-    { t: "GCP", q: "Apakah protokol jelas? Ada pemantauan kejadian tidak diinginkan? Data tercatat akurat?" },
+    { t: "Good Clinical Practice", q: "Apakah protokol jelas? Ada pemantauan kejadian tidak diinginkan? Data tercatat akurat?" },
     { t: "Critical Appraisal", q: "Apakah studi sebelumnya tentang gel fluorida valid? Hasilnya signifikan secara klinis?" },
-    { t: "EBD", q: "Apakah rekomendasi sesuai preferensi orang tua dan kondisi sekolah? Feasible?" },
+    { t: "Evidence Based Dentistry", q: "Apakah rekomendasi sesuai preferensi orang tua dan kondisi sekolah? Feasible?" },
     { t: "Proposal", q: "Apakah semua di atas tertuang dalam dokumen sistematis yang dapat direview komite etik?" }
   ];
   const cur = topics[activeIntegrationIdx];
@@ -1078,7 +1077,7 @@ case 12: {
         <div class="grid grid-cols-5 gap-3 mb-5">
           ${topics.map((tp, idx) => `
             <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();"
-              class="text-left p-4 rounded-2xl border transition cursor-pointer
+              class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer
                      ${activeIntegrationIdx === idx
                        ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
                        : 'bg-paper text-ink border-line hover:border-sage-500'}">
@@ -1095,7 +1094,7 @@ case 12: {
         <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
           <p class="text-3xl font-extrabold capitalize tracking-wide text-ink mb-2">${cur.t}
           </p>
-          <p class="text-xl text-ink leading-125">${cur.q}</p>
+          <p class="text-lg text-ink leading-125">${cur.q}</p>
         </div>
       </div>
     </div>
@@ -1166,7 +1165,7 @@ case 12: {
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
                 <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 17 · Daftar Pustaka</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Referensi Utama</h2>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-2 mt-2">Referensi Utama</h2>
 
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
@@ -1177,9 +1176,9 @@ case 12: {
                   `).join('')}
                 </ul>
 
-                <div class="mt-6 bg-ink text-white rounded-2xl p-5 text-center">
-                  <p class="text-lg font-medium italic leading-15 font-display">
-                    Terima kasih — Siap untuk diskusi & revisi
+                <div class="mt-6 bg-sage-700 text-white rounded-2xl p-5 text-center">
+                  <p class="text-2xl font-extrabold uppercase leading-15 font-display">
+                    Terima kasih
                   </p>
                 </div>
               </div>
