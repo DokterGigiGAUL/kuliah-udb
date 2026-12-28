@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Etika Penelitian, GCP, Critical Appraisal, EBD, & Proposal Penelitian</title>
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
@@ -404,6 +406,7 @@ function applyInteractiveState(st) {
 
                 <div class="grid grid-cols-5 gap-3 mb-5">
                   ${roadmap.map((r, idx) => `
+                    
                     <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
                       <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeRoadmapIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${r.n}</span>
                       <h3 class="text-xl font-bold font-display mt-3 leading-115">${r.title}</h3>
@@ -441,8 +444,8 @@ function applyInteractiveState(st) {
           <!-- KIRI: 3 kartu vertikal -->
           <div class="flex flex-col gap-3">
             ${principles.map((p, idx) => `
+              
               <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      
                 <p class="text-xl font-bold font-display">${p.title}</p>
                 <p class="text-base mt-1 leading-125 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
               </button>
@@ -478,11 +481,11 @@ function applyInteractiveState(st) {
 
                 case 4: {
           const topics = [
-            { t: "Tujuan penelitian & Penggunaan hasil", d: "Jelaskan tujuan studi secara awam dan bagaimana hasil akan digunakan (publikasi, kebijakan, produk). Subjek berhak tahu ke mana datanya akan pergi." },
-            { t: "Jaminan kerahasiaan data pribadi", d: "Sampaikan bagaimana identitas dilindungi: anonimisasi, kode subjek, akses terbatas, penyimpanan terenkripsi, dan siapa yang boleh melihat data." },
-            { t: "Metode yang digunakan", d: "Jelaskan prosedur yang akan dijalani subjek: berapa lama, berapa kali kunjungan, alat dan bahan apa yang dipergunakan, apakah ada rasa sakit atau ketidaknyamanan." },
-            { t: "Risiko yang mungkin timbul", d: "Sebutkan risiko medis, psikologis, sosial, dan ekonomi secara jujur. Jelaskan juga upaya minimisasi risiko dan kompensasi bila terjadi cedera." },
-            { t: "Hak menghentikan keterlibatan", d: "Subjek berhak keluar kapan saja tanpa konsekuensi, tanpa perlu alasan, dan tanpa kehilangan hak atas pelayanan kesehatan yang sedang berjalan." }
+            { n: 1, t: "Tujuan penelitian & Penggunaan hasil", d: "Jelaskan tujuan studi secara awam dan bagaimana hasil akan digunakan (publikasi, kebijakan, produk). Subjek berhak tahu ke mana datanya akan pergi." },
+            { n: 2, t: "Perlindungan data pribadi", d: "Sampaikan bagaimana kerahasiaan identitas dan data pribadi dilindungi: anonimisasi, kode subjek, akses terbatas, penyimpanan terenkripsi, dan siapa yang boleh melihat data." },
+            { n: 3, t: "Metode yang digunakan", d: "Jelaskan prosedur yang akan dijalani subjek: berapa lama, berapa kali kunjungan, alat dan bahan apa yang dipergunakan, apakah ada rasa sakit atau ketidaknyamanan." },
+            { n: 4, t: "Risiko yang mungkin timbul", d: "Sebutkan risiko medis, psikologis, sosial, dan ekonomi secara jujur. Jelaskan juga upaya minimisasi risiko dan kompensasi bila terjadi cedera." },
+            { n: 5, t: "Hak menghentikan keterlibatan", d: "Subjek berhak keluar kapan saja tanpa konsekuensi, tanpa perlu alasan, dan tanpa kehilangan hak atas pelayanan kesehatan yang sedang berjalan." }
           ];
           const cur = topics[activeConsentTopicIdx];
           return `
@@ -493,9 +496,9 @@ function applyInteractiveState(st) {
                 <p class="text-base text-[#ffffff] mb-2">Landasan etik penelitian kesehatan di Indonesia</p>
                 <div class="grid grid-cols-5 gap-2.5 mb-5">
                   ${topics.map((tp, idx) => `
-                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="flex flex-row gap-4 my-auto align-top text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <span class="inline-flex w-8 h-6 rounded-full items-center justify-center text-xs my-auto font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</span>
-                      <p class="text-base font-bold font-display my-auto leading-125">${tp.t}</p>
+                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="flex flex-col gap-4 my-auto align-top text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs my-auto font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</p>
+                      <h3 class="text-xl font-bold font-display my-auto leading-125">${tp.t}</h3>
                     </button>
                   `).join('')}
                 </div>
@@ -511,10 +514,10 @@ function applyInteractiveState(st) {
 
         case 5: {
           const apps = [
-            { t: "Spesimen gigi/darah", d: "Perlu term of donation tersendiri: jenis spesimen, jumlah, tujuan penggunaan, durasi penyimpanan, siapa yang mengakses, dan hak subjek untuk menarik spesimen." },
-            { t: "Subjek anak-anak", d: "Perlu TALE (usia 7–17) sebagai persetujuan anak + persetujuan orang tua/wali. Jelaskan dengan bahasa sesuai usia; hormati penolakan anak." },
-            { t: "Survei/  observasional", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
-            { t: "Data rekam medik", d: "Perlu izin akses dari institusi + anonimisasi sebelum analisis. Jelaskan dasar hukum, siapa yang memegang kunci, dan jaminan kerahasiaan." }
+            { icon: '<i class="fa-solid fa-droplet"></i>',iconw: '<i class="fa-solid fa-droplet text-red-700 text-2xl"></i>',t: "Spesimen gigi/darah", d: "Perlu term of donation tersendiri: jenis spesimen, jumlah, tujuan penggunaan, durasi penyimpanan, siapa yang mengakses, dan hak subjek untuk menarik spesimen." },
+            { icon: '<i class="fa-solid fa-baby"></i>',iconw: '<i class="fa-solid fa-baby text-teal-700 text-2xl"></i>', t: "Subjek anak-anak", d: "Perlu TALE (usia 7–17) sebagai persetujuan anak + persetujuan orang tua/wali. Jelaskan dengan bahasa sesuai usia; hormati penolakan anak." },
+            { icon: '<i class="fa-solid fa-clipboard-list"></i>',iconw: '<i class="fa-solid fa-clipboard-list text-green-700 text-2xl"></i>', t: "Survei/  observasional", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
+            { icon: '<i class="fa-solid fa-file-lines"></i>',iconw: '<i class="fa-solid fa-file-lines text-blue-700 text-2xl"></i>',t: "Data rekam medik", d: "Perlu izin akses dari institusi + anonimisasi sebelum analisis. Jelaskan dasar hukum, siapa yang memegang kunci, dan jaminan kerahasiaan." }
           ];
           const cur = apps[activeConsentAppIdx];
           return `
@@ -526,13 +529,13 @@ function applyInteractiveState(st) {
                 <div class="grid grid-cols-4 gap-2.5 mb-5">
                   ${apps.map((ap, idx) => `
                     <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-base text-center font-bold font-display leading-115">${ap.t}</p>
+                      <p class="text-xl text-center font-bold font-display leading-115"><span class="text-xl leading-none ">${ap.icon}</span>&nbsp;&nbsp;${ap.t}</p>
                     </button>
                   `).join('')}
                 </div>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-                  <p class="text-3xl font-extrabold capitalize text-ink mb-2">${cur.t}</p>
+                  <p class="text-3xl font-extrabold capitalize text-ink mb-2"><span class="text-xl leading-none">${cur.iconw}</span>&nbsp;&nbsp;${cur.t}</p>
                   <p class="text-lg text-ink leading-15">${cur.d}</p>
                 </div>
 
