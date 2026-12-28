@@ -381,6 +381,7 @@ Sekarang saya ingin mengajak Anda melakukan pemantik diskusi singkat. Coba ingat
 
     // State interaktif per slide
     let loFocusCore = false;
+    let loVisibleCount = 1; // jumlah kartu yang sudah tampil (1–5). 1 = kartu pertama langsung tampil.
     let activeRealityTab = "1dari3";
     let slide4CardExpanded = false;
     let selectedDiversityDim = "Semua";
@@ -1740,10 +1741,27 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
   renderNotesPanel();
 }
-
+    function advanceSlide2Reveal() {
+      // Hanya berlaku di Slide 2
+      if (slides[currentSlideIndex].id !== 2) return false;
+      if (loVisibleCount < 5) {
+        loVisibleCount++;
+        renderCurrentSlide();
+        return true; // berhasil menampilkan kartu berikutnya
+      }
+      return false; // semua kartu sudah tampil, lanjut ke nextSlide()
+    }
+        document.getElementById('stageWrap').addEventListener('click', (e) => {
+      // Hindari klik pada tombol/link/select di dalam slide
+      if (e.target.closest('button, a, select, input, textarea')) return;
+      const handled = advanceSlide2Reveal();
+      if (!handled) nextSlide();
+    });
+    
     function nextSlide() {
       if (currentSlideIndex < slides.length - 1) {
         currentSlideIndex++;
+            if (slides[currentSlideIndex].id === 2) loVisibleCount = 1;
         renderCurrentSlide();
         scrollToSlideTop();
         broadcastState({ type: 'slide', index: currentSlideIndex });
@@ -1753,6 +1771,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     function prevSlide() {
       if (currentSlideIndex > 0) {
         currentSlideIndex--;
+            if (slides[currentSlideIndex].id === 2) loVisibleCount = 1;
         renderCurrentSlide();
         scrollToSlideTop();
         broadcastState({ type: 'slide', index: currentSlideIndex });
@@ -1762,6 +1781,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     function goToSlide(idx) {
       if (idx >= 0 && idx < slides.length) {
         currentSlideIndex = idx;
+            if (slides[currentSlideIndex].id === 2) loVisibleCount = 1;
         renderCurrentSlide();
         scrollToSlideTop();
         broadcastState({ type: 'slide', index: currentSlideIndex });
@@ -1900,6 +1920,17 @@ function renderNotesPanel() {
     // Shortcut Keyboard
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            if (e.key === ' ' || e.code === 'Space') {
+        e.preventDefault();
+        const handled = advanceSlide2Reveal();
+        if (!handled) nextSlide();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        const handled = advanceSlide2Reveal();
+        if (!handled) nextSlide();
+        return;
+      }
       if (e.key === 'ArrowRight') nextSlide();
       if (e.key === 'ArrowLeft') prevSlide();
       if (isPresenterMode && (e.key === 'n' || e.key === 'N')) toggleNotes();
