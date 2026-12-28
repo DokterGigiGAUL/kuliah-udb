@@ -1711,27 +1711,23 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     }
 
     function renderCurrentSlide() {
-      const s = slides[currentSlideIndex];
-      const viewport = document.getElementById('slideViewport');
+  const s = slides[currentSlideIndex];
+  const viewport = document.getElementById('slideViewport');
 
-      viewport.innerHTML = `
-        ${buildPresenterTopLeftControl(s)}
-        <div class="flex-1 flex flex-col justify-between">
-          ${renderSlideContent(s.id)}
-        </div>
-        ${buildSlideFooterNav(s)}
-      `;
+  viewport.innerHTML = `
+    <div class="flex-1 flex flex-col justify-between overflow-hidden">
+      ${renderSlideContent(s.id)}
+    </div>
+    ${buildSlideFooterNav(s)}
+  `;
 
-      document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
+  document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
 
-      const notesSlideLabel = document.getElementById('notesSlideLabel');
-      const notesContent = document.getElementById('notesContent');
-      const notesPacing = document.getElementById('notesPacing');
-      if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
-      if (notesContent) notesContent.textContent = s.notes;
-      if (notesPacing) notesPacing.textContent = `${s.timeRange} — ${s.pacing}`;
-      renderNotesPanel();
-    }
+  const notesSlideLabel = document.getElementById('notesSlideLabel');
+  if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
+
+  renderNotesPanel();
+}
 
     function nextSlide() {
       if (currentSlideIndex < slides.length - 1) {
