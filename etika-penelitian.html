@@ -514,10 +514,10 @@ function applyInteractiveState(st) {
 
         case 5: {
           const apps = [
-            { icon: '<i class="fa-solid fa-droplet"></i>',iconw: '<i class="fa-solid fa-droplet text-red-700 text-2xl"></i>',t: "Spesimen gigi/darah", d: "Perlu term of donation tersendiri: jenis spesimen, jumlah, tujuan penggunaan, durasi penyimpanan, siapa yang mengakses, dan hak subjek untuk menarik spesimen." },
-            { icon: '<i class="fa-solid fa-baby"></i>',iconw: '<i class="fa-solid fa-baby text-teal-700 text-2xl"></i>', t: "Subjek anak-anak", d: "Perlu TALE (usia 7–17) sebagai persetujuan anak + persetujuan orang tua/wali. Jelaskan dengan bahasa sesuai usia; hormati penolakan anak." },
-            { icon: '<i class="fa-solid fa-clipboard-list"></i>',iconw: '<i class="fa-solid fa-clipboard-list text-green-700 text-2xl"></i>', t: "Survei/  observasional", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
-            { icon: '<i class="fa-solid fa-file-lines"></i>',iconw: '<i class="fa-solid fa-file-lines text-blue-700 text-2xl"></i>',t: "Data rekam medik", d: "Perlu izin akses dari institusi + anonimisasi sebelum analisis. Jelaskan dasar hukum, siapa yang memegang kunci, dan jaminan kerahasiaan." }
+            { icon: '<i class="fa-solid fa-droplet"></i>',iconw: '<i class="fa-solid fa-droplet text-red-600 text-2xl"></i>',t: "Spesimen gigi/darah", d: "Perlu term of donation tersendiri: jenis spesimen, jumlah, tujuan penggunaan, durasi penyimpanan, siapa yang mengakses, dan hak subjek untuk menarik spesimen." },
+            { icon: '<i class="fa-solid fa-baby"></i>',iconw: '<i class="fa-solid fa-baby text-amber-600 text-2xl"></i>', t: "Subjek anak-anak", d: "Perlu TALE (usia 7–17) sebagai persetujuan anak + persetujuan orang tua/wali. Jelaskan dengan bahasa sesuai usia; hormati penolakan anak." },
+            { icon: '<i class="fa-solid fa-clipboard-list"></i>',iconw: '<i class="fa-solid fa-clipboard-list text-emerald-600 text-2xl"></i>', t: "Survei/  observasional", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
+            { icon: '<i class="fa-solid fa-file-lines"></i>',iconw: '<i class="fa-solid fa-file-lines text-sky-600 text-2xl"></i>',t: "Data rekam medik", d: "Perlu izin akses dari institusi + anonimisasi sebelum analisis. Jelaskan dasar hukum, siapa yang memegang kunci, dan jaminan kerahasiaan." }
           ];
           const cur = apps[activeConsentAppIdx];
           return `
@@ -627,12 +627,12 @@ function applyInteractiveState(st) {
         <div class="bg-white border-2 border-sage-300 rounded-2xl p-4 mb-4 transition-all duration-200">
           <div class="flex items-center gap-2 mb-1.5">
             <span class="px-2 py-0.5 rounded-md bg-sage-600 text-white text-[10px] font-bold uppercase tracking-wider">${cur.tag}</span>
-            <h3 class="text-base font-bold text-ink font-display">${cur.title}</h3>
+            <h3 class="text-xl font-bold text-ink font-display">${cur.title}</h3>
           </div>
-          <p class="text-base text-ink leading-15 mb-2">${cur.desc}</p>
+          <p class="text-lg text-ink leading-15 mb-2">${cur.desc}</p>
           <div class="bg-sage-50 border border-sage-200 rounded-xl p-3">
             <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh & Konsekuensi</p>
-            <p class="text-sm text-muted leading-125">${cur.detail}</p>
+            <p class="text-base text-muted leading-125">${cur.detail}</p>
           </div>
         </div>
 
@@ -728,41 +728,97 @@ function applyInteractiveState(st) {
 }
 
         case 8: {
-          const skills = [
-            { n: 1, t: "Mengenali klaim tidak berdasar", d: "Mendeteksi klaim manfaat terapi yang landasan buktinya lemah" },
-            { n: 2, t: "Menilai keadilan perbandingan", d: "Apakah perbandingan antar-terapi adil dan reliabel" },
-            { n: 3, t: "Membantu pilihan informed pasien", d: "Berdasarkan bukti yang dinilai kritis" }
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Mengapa Penting?</h2>
-                <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
+  const skills = [
+    {
+      n: 1,
+      t: "Mengenali klaim tidak berdasar",
+      d: "Mendeteksi klaim manfaat terapi yang landasan buktinya lemah",
+      example: "Iklan pasta gigi mengklaim 'terbukti ilmiah mencegah karies' tanpa menyebut studi apa, ukuran sampel, atau siapa pendananya.",
+      signal: "Klaim tanpa sitasi jelas, tanpa angka efek, tanpa pembanding."
+    },
+    {
+      n: 2,
+      t: "Menilai keadilan perbandingan",
+      d: "Apakah perbandingan antar-terapi adil dan reliabel",
+      example: "Studi membandingkan komposit A vs amalgam, tetapi operator kelompok komposit lebih berpengalaman dan kavitasnya lebih kecil.",
+      signal: "Kelompok tidak setara di awal; operator berbeda; outcome diukur tanpa blinding."
+    },
+    {
+      n: 3,
+      t: "Membantu pilihan informed pasien",
+      d: "Berdasarkan bukti yang dinilai kritis",
+      example: "Pasien bertanya: 'Dok, saya baca komposit lebih baik dari amalgam. Benarkah?' — Anda menjelaskan bukti, trade-off, dan preferensi pasien.",
+      signal: "Keputusan klinis menjadi dialog dua arah, bukan satu perintah."
+    }
+  ];
+  const cur = skills[activeCaSkillIdx] || skills[0];
 
-                  <p class="text-3xl font-extrabold capitalize tracking-wide text-rose-70ink0 mb-2">Masalah utama literatur kedokteran gigi:</p>
-                <div class="bg-rose-50 border border-rose-300 border-line rounded-2xl p-4 mb-8">
-                  <ul class="text-sm text-ink space-y-1.5">
-                    <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
-                    <li>• Sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya</li>
-                  </ul>
-                </div>
+  return `
+    <div class="flex-1 flex flex-col justify-between slide-enter">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal</p>
+        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Mengapa Penting?</h2>
+        <p class="text-lg text-muted mb-5">Klik tiap kartu untuk melihat contoh konkret</p>
 
-                <p class="text-2xl font-extrabold capitalize text-sage-700 mb-2"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-3">--British Dental Journal, 2025</p></p>
-                <div class="grid grid-cols-3 gap-3">
-                  ${skills.map((s, idx) => `
-                    <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
-                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
-                      <p class="text-xl font-bold font-display mt-3 leading-15">${s.t}</p>
-                      <p class="text-base mt-2 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
+        <!-- Masalah utama -->
+        <div class="flex items-baseline justify-between mb-2">
+          <p class="text-xl font-extrabold tracking-wide text-ink">Masalah utama literatur kedokteran gigi:</p>
+        </div>
+        <div class="bg-rose-50 border border-rose-300 rounded-2xl p-4 mb-5">
+          <ul class="text-lg text-ink space-y-1.5">
+            <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
+            <li>• Sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya</li>
+          </ul>
+        </div>
+
+        <!-- Judul keterampilan + sumber -->
+        <div class="flex items-baseline justify-between mb-2">
+          <p class="text-xl font-extrabold tracking-wide text-sage-700">Tiga keterampilan inti critical appraisal</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-sage-700">— British Dental Journal, 2025</p>
+        </div>
+
+        <!-- 3 kartu keterampilan -->
+        <div class="grid grid-cols-3 gap-3 mb-4">
+          ${skills.map((s, idx) => `
+            <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();"
+              class="text-left p-4 rounded-2xl border transition cursor-pointer
+                     ${activeCaSkillIdx === idx
+                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
+                       : 'bg-white text-ink border-line hover:border-sage-500'}">
+              <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold
+                           ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">
+                ${s.n}
+              </span>
+              <p class="text-xl font-bold font-display mt-3 leading-15">${s.t}</p>
+              <p class="text-base mt-2 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Panel detail dinamis — muncul dengan slide-enter saat kartu diganti -->
+        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 slide-enter" key="${activeCaSkillIdx}">
+          <div class="grid grid-cols-12 gap-4 items-start">
+            <div class="col-span-2">
+              <span class="inline-flex w-9 h-9 rounded-full bg-sage-600 text-white text-base font-bold items-center justify-center">
+                ${cur.n}
+              </span>
+              <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mt-2">Keterampilan ${cur.n}</p>
             </div>
-          `;
-        }
-
+            <div class="col-span-6">
+              <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kedokteran Gigi</p>
+              <p class="text-lg text-ink leading-15">${cur.example}</p>
+            </div>
+            <div class="col-span-4 bg-white border border-sage-200 rounded-2xl p-4">
+              <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Sinyal untuk Curiga</p>
+              <p class="text-base text-muted leading-15">${cur.signal}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+          
         case 9: {
   const steps = [
     {
