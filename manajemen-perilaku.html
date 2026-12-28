@@ -406,6 +406,22 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     let activeSummaryPillar = null; // index pilar yang ter-highlight (0–3)
     let savedReflection = "";
 
+        // Semua state yang disinkronkan lintas jendela
+    const SYNC_STATE_KEYS = [
+      'loFocusCore', 'loVisibleCount',
+      'activeRealityTab', 'slide4CardExpanded',
+      'activeDiversityCard', 'activeBarrierIdx',
+      'activeDeescalationStep', 'slide11Mode',
+      'activePrincipleCards', 'flippedPrincipleCards', 'activePrincipleIdx',
+      'activePracticeLetter',
+      'activeCulturePoint',
+      'activeDisabilityTab',
+      'case1Revealed', 'case1Choice',
+      'case2Revealed', 'case2Choice',
+      'summaryExpanded', 'activeSummaryPillar',
+      'savedReflection'
+    ];
+    
     const diversityFilterList = [
       "Semua",
       "Budaya & Etnis",
@@ -1686,10 +1702,10 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     // ==============================
     // NAVIGASI & SINKRONISASI DUA JENDELA
     // ==============================
-    function broadcastState(payload) {
+        function broadcastState(payload) {
       const ts = Date.now();
       lastSyncTs = ts;
-      const msg = { ...payload, ts };
+      const msg = { ...payload, state: collectSyncState(), ts };
       if (syncChannel) {
         try { syncChannel.postMessage(msg); } catch (e) {}
       }
@@ -1698,21 +1714,85 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
       } catch (e) {}
     }
 
-    function applySyncState(msg) {
-      if (!msg || typeof msg !== 'object') return;
-      if (typeof msg.ts === 'number' && msg.ts <= lastSyncTs) return;
-      if (msg.type === 'slide' && typeof msg.index === 'number') {
-        if (msg.index >= 0 && msg.index < slides.length) {
-          lastSyncTs = msg.ts || Date.now();
-          if (msg.index !== currentSlideIndex) {
-            currentSlideIndex = msg.index;
-            renderCurrentSlide();
-            scrollToSlideTop();
-          }
-        }
-      }
+        function collectSyncState() {
+      const state = {};
+      SYNC_STATE_KEYS.forEach(k => {
+        // Ambil nilai dari scope global
+        const v = eval(k);
+        state[k] = Array.isArray(v) ? [...v] : v;
+      });
+      return state;
     }
 
+        function applySyncSnapshot(state) {
+      if (!state || typeof state !== 'object') return;
+
+      if ('loFocusCore' in state) loFocusCore = state.loFocusCore;
+      if ('loVisibleCount' in state) loVisibleCount = state.loVisibleCount;
+
+      if ('activeRealityTab' in state) activeRealityTab = state.activeRealityTab;
+      if ('slide4CardExpanded' in state) slide4CardExpanded = state.slide4CardExpanded;
+
+      if ('activeDiversityCard' in state) activeDiversityCard = state.activeDiversityCard;
+      if ('activeBarrierIdx' in state) activeBarrierIdx = state.activeBarrierIdx;
+
+      if ('activeDeescalationStep' in state) activeDeescalationStep = state.activeDeescalationStep;
+      if ('slide11Mode' in state) slide11Mode = state.slide11Mode;
+
+      if ('activePrincipleCards' in state) activePrincipleCards = [...state.activePrincipleCards];
+      if ('flippedPrincipleCards' in state) flippedPrincipleCards = [...state.flippedPrincipleCards];
+      if ('activePrincipleIdx' in state) activePrincipleIdx = state.activePrincipleIdx;
+
+      if ('activePracticeLetter' in state) activePracticeLetter = state.activePracticeLetter;
+
+      if ('activeCulturePoint' in state) activeCulturePoint = state.activeCulturePoint;
+
+      if ('activeDisabilityTab' in state) activeDisabilityTab = state.activeDisabilityTab;
+
+      if ('case1Revealed' in state) case1Revealed = state.case1Revealed;
+      if ('case1Choice' in state) case1Choice = state.case1Choice;
+      if ('case2Revealed' in state) case2Revealed = state.case2Revealed;
+      if ('case2Choice' in state) case2Choice = state.case2Choice;
+
+      if ('summaryExpanded' in state) summaryExpanded = state.summaryExpanded;
+      if ('activeSummaryPillar' in state) activeSummaryPillar = state.activeSummaryPillar;
+
+      if ('savedReflection' in state) savedReflection = state.savedReflection;
+    }
+    
+        function applySyncState(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      if (typeof msg.ts === 'number' && msg.ts <= lastSyncTs) return;
+
+      lastSyncTs = msg.ts || Date.now();
+
+      let needRender = false;
+
+      if (msg.type === 'slide' && typeof msg.index === 'number') {
+        if (msg.index >= 0 && msg.index < slides.length && msg.index !== currentSlideIndex) {
+          currentSlideIndex = msg.index;
+          needRender = true;
+          scrollToSlideTop();
+        }
+      }
+
+      if (msg.state) {
+        applySyncSnapshot(msg.state);
+        needRender = true;
+      }
+
+            if (needRender) {
+        isApplyingRemote = true;
+        renderCurrentSlide();
+        isApplyingRemote = false;
+      }
+    }
+    
+    function syncAndRender() {
+      renderCurrentSlide();
+      broadcastState({ type: 'state' });
+    }
+    
     function resyncFromStorage() {
       try {
         const raw = localStorage.getItem(SYNC_STORAGE_KEY);
@@ -1729,7 +1809,10 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
       if (notesBody) notesBody.scrollTop = 0;
     }
 
-    function renderCurrentSlide() {
+    
+  let isApplyingRemote = false;
+
+    function renderCurrentSlide()
   const s = slides[currentSlideIndex];
   const viewport = document.getElementById('slideViewport');
 
@@ -1746,7 +1829,12 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
   if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
 
   renderNotesPanel();
+    if (!isApplyingRemote) {
+        broadcastState({ type: 'state' });
+      }
+
 }
+    
     function advanceSlide2Reveal() {
       // Hanya berlaku di Slide 2
       if (slides[currentSlideIndex].id !== 2) return false;
