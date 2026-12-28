@@ -485,7 +485,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
             </div>
           `;
 
-                case 2: {
+                        case 2: {
           const items = [
             { n: 1, text: "Menjelaskan konsep keberagaman pasien dan dampaknya terhadap perilaku pasien di kursi gigi", core: false },
             { n: 2, text: "Mengidentifikasi hambatan komunikasi dalam praktik kedokteran gigi (bahasa, budaya, kecemasan dental, disabilitas, usia, literasi kesehatan)", core: false },
@@ -510,17 +510,23 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 </div>
 
                 <div class="space-y-3">
-                  ${items.map(item => {
+                  ${items.map((item, idx) => {
+                    const visible = idx < loVisibleCount;
                     const dimmed = loFocusCore && !item.core;
                     const highlighted = loFocusCore && item.core;
-                    // Nomor: hanya berubah jadi sage-600 text-white jika core DAN sedang disorot
                     const numberClass = highlighted
                       ? 'bg-sage-600 text-white'
                       : 'bg-sage-100 text-sage-800';
-                    // Tag: hanya tampil jika item.core DAN loFocusCore aktif
                     const showTag = item.core && loFocusCore;
+                    // Animasi masuk: fade + slide ke atas
+                    const animClass = visible
+                      ? 'opacity-100 translate-y-0'
+                      : 'opacity-0 translate-y-3 pointer-events-none';
                     return `
-                      <div class="flex items-start gap-4 p-4 rounded-2xl border transition-all duration-200 ${highlighted ? 'bg-sage-50 border-sage-500 shadow-sm' : dimmed ? 'bg-paper border-line opacity-45' : 'bg-white border-line hover:border-sage-300'}">
+                      <div class="flex items-start gap-4 p-4 rounded-2xl border transition-all duration-500 ease-out
+                        ${visible ? '' : 'invisible'}
+                        ${animClass}
+                        ${visible ? (highlighted ? 'bg-sage-50 border-sage-500 shadow-sm' : dimmed ? 'bg-paper border-line opacity-45' : 'bg-white border-line hover:border-sage-300') : 'bg-white border-line'}">
                         <div class="w-8 h-8 rounded-full flex items-center justify-center text-xl font-bold shrink-0 ${numberClass}">
                           ${item.n}
                         </div>
