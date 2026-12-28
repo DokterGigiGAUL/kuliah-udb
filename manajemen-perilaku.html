@@ -46,11 +46,7 @@
   --stage-h: 720px;
 }
 
-html,
-body {
-  height: 100%;
-  margin: 0;
-}
+html, body {height: 100%; margin: 0;}
 
 body {
   font-family: "Inter", sans-serif;
@@ -60,15 +56,14 @@ body {
   overflow: hidden;
 }
 
-h1, h2, h3, h4,
-.font-display {
-  font-family: "Inter", "Plus Jakarta Sans", sans-serif;
-}
-
-h1, h2 {
-  font-weight: 800;
-}
-
+h1, h2, h3, h4, .font-display {font-family: "Inter", "Plus Jakarta Sans", sans-serif;}
+h1, h2 {font-weight: 800;}
+.text-6xl {
+      font-size: 3.75rem;
+      line-height: 1.15!important;
+      letter-spacing: 0.01rem!important;
+    }
+    
 #stageWrap {
   position: fixed;
   inset: 0;
@@ -94,14 +89,9 @@ h1, h2 {
   transform-origin: center center;
 }
 
-#slideViewport::-webkit-scrollbar {
-  width: 0;
-  height: 0;
-}
+#slideViewport::-webkit-scrollbar {width: 0; height: 0;}
 
-.slide-enter {
-  animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
+.slide-enter {animation: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;}
 
 @keyframes fadeSlideIn {
   from {
@@ -114,23 +104,10 @@ h1, h2 {
   }
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cfd6cf;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #9fb0a2;
-}
+::-webkit-scrollbar {width: 6px; height: 6px;}
+::-webkit-scrollbar-track {background: transparent;}
+::-webkit-scrollbar-thumb {background: #cfd6cf; border-radius: 999px;}
+::-webkit-scrollbar-thumb:hover {background: #9fb0a2;}
 
 /* ===== Flip Card 3D (Slide 7) ===== */
 .flip-scene {
@@ -200,11 +177,11 @@ h1, h2 {
     <div id="notesPanelBody"></div>
   </div>
 
-  <div class="px-5 py-3 border-t border-line bg-paper text-[11px] text-muted">
+  <div class="px-5 py-3 border-t border-line bg-paper text-sm text-muted">
     <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">N</kbd> buka/tutup · 
     <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">1</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">2</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">3</kbd> ganti tab
   </div>
-</aside>
+  </aside>
 
   <!-- Overlay lembut untuk drawer di layar kecil -->
   <div id="notesOverlay" onclick="toggleNotes()" class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 hidden sm:hidden"></div>
@@ -536,7 +513,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                         </div>
                         <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
                           <p class="text-xl text-ink font-medium leading-snug">${item.text}</p>
-                          ${showTag ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-sage-200/70 text-sage-800">${item.tag}</span>` : ''}
+                          ${showTag ? `<span class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-sage-200/70 text-sage-800">${item.tag}</span>` : ''}
                         </div>
                       </div>
                     `;
@@ -1297,7 +1274,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
                     <div class="col-span-2 bg-sage-50 border border-sage-200 rounded-3xl p-6 flex flex-col justify-between">
                       <div>
-                        <span class="inline-flex px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage-200 text-sage-800 mb-3">Aktivitas Role-Play</span>
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-sm font-bold bg-sage-200 text-sage-800 mb-3">Aktivitas Role-Play</span>
                         <h3 class="text-lg font-bold text-ink font-display">Skenario 3 Menit</h3>
                         <p class="text-xs text-muted mt-2 leading-relaxed">
                           1 mahasiswa berperan sebagai <strong class="text-ink">pasien</strong> yang menolak membuka mulut sambil marah. 1 mahasiswa berperan sebagai <strong class="text-ink">dokter gigi</strong> yang melakukan de-eskalasi.
@@ -1310,7 +1287,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                           <button onclick="resetRoleplayTimer()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-line text-muted hover:bg-paper transition cursor-pointer">Reset</button>
                         </div>
                       </div>
-                      <p class="text-[11px] text-muted text-center">Setelah selesai, lakukan debrief singkat di kelas.</p>
+                      <p class="text-sm text-muted text-center">Setelah selesai, lakukan debrief singkat di kelas.</p>
                     </div>
                   </div>
                 `}
@@ -1626,64 +1603,49 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
     // ==============================
     // BUILDER BARIS ATAS & FOOTER DI DALAM SLIDE
     // ==============================
-    function buildPresenterTopLeftControl(s) {
-      if (!isPresenterMode) return '';
-      return `
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-line/70">
-          <div class="flex items-center gap-2">
-            <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-              <span>Catatan Penyaji</span>
-              <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-200 text-sage-700">N</kbd>
-            </button>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-paper border border-line text-sage-800">
-              <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
-              <span>Sync Aktif</span>
-            </span>
-          </div>
-          <div class="flex items-center gap-2 text-xs text-muted">
-            <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-800 font-semibold border border-sage-200">${s.session}</span>
-            <span class="font-medium">${s.duration}</span>
-          </div>
-        </div>
-      `;
-    }
 
         function buildSlideFooterNav(s) {
       const optionsHtml = slides.map((item, idx) => `
         <option value="${idx}" ${idx === currentSlideIndex ? 'selected' : ''}>
-          ${item.id}. ${item.title} (${item.duration})
+          ${item.id}. ${item.title}
         </option>
       `).join('');
 
+      const presenterControls = isPresenterMode ? `
+        <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Catatan Penyaji</span>
+          <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-300 text-sage-700">N</kbd>
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-paper border border-line text-sage-800">
+          <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+          <span>Sync Aktif</span>
+        </span>
+      ` : '';
+
       return `
-        <div class="mt-6 pt-4 border-t border-line flex items-center justify-between gap-3">
-          <!-- KIRI: tombol langkah berdampingan -->
+        <div class="mt-4 pt-4 border-t border-line flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-sage-700 border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-            <-- <span class="hidden sm:inline">Sebelumnya</span>
+            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''}
+              class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              ← <span class="hidden sm:inline">Sebelumnya</span>
             </button>
-            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''} class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''}
+              class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
               <span class="hidden sm:inline">Selanjutnya</span> →
             </button>
             <div class="flex items-center gap-2.5">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
-              ${optionsHtml}
-            </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-200">
-              ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
-            </span>
+              <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide"
+                class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
+                ${optionsHtml}
+              </select>
+              <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-100 border border-sage-200">
+                ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
+              </span>
+            </div>
           </div>
-          </div>
-          
-          <!-- KANAN: pilihan slide + nomor slide -->
-          <div class="hidden flex items-center gap-2.5">
-            <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide" class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
-              ${optionsHtml}
-            </select>
-            <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-50 border border-sage-200">
-              ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
-            </span>
+          <div class="flex items-center gap-2">
+            ${presenterControls}
           </div>
         </div>
       `;
@@ -1847,25 +1809,25 @@ function renderNotesPanel() {
   if (notesTab === 'narasi') {
     body.innerHTML = `
       <div class="bg-sage-50 border border-sage-200 rounded-2xl p-5">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
-        <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
+        <p class="text-base text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
       </div>
     `;
   } else if (notesTab === 'ringkas') {
     body.innerHTML = `
       <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
         <p class="text-sm text-ink leading-relaxed">${s.notes}</p>
       </div>
       <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
+        <p class="text-sm font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
         <p class="text-xs text-muted leading-relaxed">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
       </div>
     `;
   } else {
     body.innerHTML = `
       <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
+        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
         <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
         <p class="text-xs text-muted leading-relaxed">${s.pacing}</p>
       </div>
