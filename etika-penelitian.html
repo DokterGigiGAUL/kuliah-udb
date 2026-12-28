@@ -267,6 +267,52 @@ Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaa
     let activeIntegrationIdx = 0;
     let summaryExpanded = false;
 
+    // ==============================
+// INTERACTIVE STATE SYNC
+// ==============================
+function getInteractiveState() {
+  return {
+    activeRoadmapIdx,
+    activePrincipleIdx,
+    activeConsentTopicIdx,
+    activeConsentAppIdx,
+    consentRevealed,
+    activeGcpIdx,
+    activeCaSkillIdx,
+    activeCaStepIdx,
+    activePillarIdx,
+    ebdMythsOpen,
+    activeEbdStepIdx,
+    activeCaseStepIdx,
+    activeIntegrationIdx,
+    summaryExpanded,
+    _propIdx: (typeof window._propIdx === 'undefined' ? 0 : window._propIdx),
+    _etikIdx: (typeof window._etikIdx === 'undefined' ? 0 : window._etikIdx),
+    _summaryExpanded: (typeof window._summaryExpanded === 'undefined' ? false : window._summaryExpanded)
+  };
+}
+
+function applyInteractiveState(st) {
+  if (!st || typeof st !== 'object') return;
+  if (typeof st.activeRoadmapIdx === 'number')        activeRoadmapIdx = st.activeRoadmapIdx;
+  if (typeof st.activePrincipleIdx === 'number')      activePrincipleIdx = st.activePrincipleIdx;
+  if (typeof st.activeConsentTopicIdx === 'number')   activeConsentTopicIdx = st.activeConsentTopicIdx;
+  if (typeof st.activeConsentAppIdx === 'number')     activeConsentAppIdx = st.activeConsentAppIdx;
+  if (typeof st.consentRevealed === 'boolean')        consentRevealed = st.consentRevealed;
+  if (typeof st.activeGcpIdx === 'number')            activeGcpIdx = st.activeGcpIdx;
+  if (typeof st.activeCaSkillIdx === 'number')        activeCaSkillIdx = st.activeCaSkillIdx;
+  if (typeof st.activeCaStepIdx === 'number')         activeCaStepIdx = st.activeCaStepIdx;
+  if (typeof st.activePillarIdx === 'number')         activePillarIdx = st.activePillarIdx;
+  if (typeof st.ebdMythsOpen === 'boolean')           ebdMythsOpen = st.ebdMythsOpen;
+  if (typeof st.activeEbdStepIdx === 'number')        activeEbdStepIdx = st.activeEbdStepIdx;
+  if (typeof st.activeCaseStepIdx === 'number')       activeCaseStepIdx = st.activeCaseStepIdx;
+  if (typeof st.activeIntegrationIdx === 'number')    activeIntegrationIdx = st.activeIntegrationIdx;
+  if (typeof st.summaryExpanded === 'boolean')        summaryExpanded = st.summaryExpanded;
+  if (typeof st._propIdx === 'number')                window._propIdx = st._propIdx;
+  if (typeof st._etikIdx === 'number')                window._etikIdx = st._etikIdx;
+  if (typeof st._summaryExpanded === 'boolean')       window._summaryExpanded = st._summaryExpanded;
+}
+
     function scaleStage() {
       const stage = document.getElementById('slideViewport');
       if (!stage) return;
@@ -1283,19 +1329,24 @@ function buildSlideFooterNav(s) {
     }
 
     function applySyncState(msg) {
-      if (!msg || typeof msg !== 'object') return;
-      if (typeof msg.ts === 'number' && msg.ts <= lastSyncTs) return;
-      if (msg.type === 'slide' && typeof msg.index === 'number') {
-        if (msg.index >= 0 && msg.index < slides.length) {
-          lastSyncTs = msg.ts || Date.now();
-          if (msg.index !== currentSlideIndex) {
-            currentSlideIndex = msg.index;
-            renderCurrentSlide();
-            scrollToSlideTop();
-          }
-        }
-      }
+  if (!msg || typeof msg !== 'object') return;
+  if (typeof msg.ts === 'number' && msg.ts <= lastSyncTs) return;
+
+  // Terapkan state interaktif terlebih dahulu (jika ada)
+  if (msg.interactive) applyInteractiveState(msg.interactive);
+
+  // Terapkan nomor slide
+  if (msg.type === 'slide' && typeof msg.index === 'number') {
+    if (msg.index >= 0 && msg.index < slides.length) {
+      lastSyncTs = msg.ts || Date.now();
+      const slideChanged = msg.index !== currentSlideIndex;
+      currentSlideIndex = msg.index;
+      // Re-render tanpa broadcast balik untuk menghindari loop
+      renderCurrentSlide(true);
+      if (slideChanged) scrollToSlideTop();
     }
+  }
+}
 
     function resyncFromStorage() {
       try {
@@ -1312,7 +1363,7 @@ function buildSlideFooterNav(s) {
       if (notesBody) notesBody.scrollTop = 0;
     }
 
-    function renderCurrentSlide() {
+    function renderCurrentSlide(skipBroadcast = false) {
   const s = slides[currentSlideIndex];
   const viewport = document.getElementById('slideViewport');
 
@@ -1329,34 +1380,39 @@ function buildSlideFooterNav(s) {
   if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
 
   renderNotesPanel();
+
+  if (!skipBroadcast) {
+    broadcastState({
+      type: 'slide',
+      index: currentSlideIndex,
+      interactive: getInteractiveState()
+    });
+  }
 }
 
     function nextSlide() {
-      if (currentSlideIndex < slides.length - 1) {
-        currentSlideIndex++;
-        renderCurrentSlide();
-        scrollToSlideTop();
-        broadcastState({ type: 'slide', index: currentSlideIndex });
-      }
-    }
+  if (currentSlideIndex < slides.length - 1) {
+    currentSlideIndex++;
+    renderCurrentSlide();
+    scrollToSlideTop();
+  }
+}
 
-    function prevSlide() {
-      if (currentSlideIndex > 0) {
-        currentSlideIndex--;
-        renderCurrentSlide();
-        scrollToSlideTop();
-        broadcastState({ type: 'slide', index: currentSlideIndex });
-      }
-    }
+function prevSlide() {
+  if (currentSlideIndex > 0) {
+    currentSlideIndex--;
+    renderCurrentSlide();
+    scrollToSlideTop();
+  }
+}
 
-    function goToSlide(idx) {
-      if (idx >= 0 && idx < slides.length) {
-        currentSlideIndex = idx;
-        renderCurrentSlide();
-        scrollToSlideTop();
-        broadcastState({ type: 'slide', index: currentSlideIndex });
-      }
-    }
+function goToSlide(idx) {
+  if (idx >= 0 && idx < slides.length) {
+    currentSlideIndex = idx;
+    renderCurrentSlide();
+    scrollToSlideTop();
+  }
+}
 
     if (syncChannel) {
       syncChannel.onmessage = (event) => applySyncState(event.data);
