@@ -1,1493 +1,315 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Etika Penelitian, GCP, Critical Appraisal, EBD, & Proposal Penelitian</title>
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
-<style type="text/tailwindcss">
-  @import "tailwindcss";
-
-  @theme {
-    /* Colors (gabungan dari tailwind.config lama) */
-    --color-sage-50: #F4F7F4;
-    --color-sage-100: #EEF3EF;
-    --color-sage-200: #DAE4DC;
-    --color-sage-300: #B8CBBB;
-    --color-sage-500: #7C9A82;
-    --color-sage-600: #6B8E76;
-    --color-sage-700: #52705B;
-    --color-sage-800: #3D5444;
-    --color-ink: #111111;
-    --color-muted: #4A4F4B;
-    --color-line: #E2E6E1;
-    --color-paper: #fafafa;
-
-    /* Fonts */
-    --font-sans: "Inter", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Inter", "Inter Tight", sans-serif;
-    --font-hand: "Nothing You Could Do", cursive;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
-
-    /* Line heights */
-    --leading-115: 1.15;
-    --leading-125: 1.25;
-    --leading-15: 1.5;
-
-    /* Stage tokens & animation */
-    --spacing-stage-w: 1280px;
-    --spacing-stage-h: 720px;
-    --animate-slide-enter: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-
-    @keyframes fadeSlideIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panduan Peresepan untuk Praktek Dokter Gigi</title>
+<style>
+  :root{
+    --ink:#15181c; --paper:#f7f4ef; --white:#fff;
+    --maroon:#7a1f2b; --maroon-dark:#5c1620;
+    --teal:#0e6b6a; --amber:#d98a2b; --line:#e6dfd6; --muted:#5d6670;
+    --r:18px;
   }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  section{padding:44px 0}
+  h1{font-size:2.1rem;line-height:1.18;letter-spacing:-.02em}
+  h2{font-size:1.55rem;line-height:1.25;letter-spacing:-.015em;margin-bottom:12px}
+  p{color:var(--muted);font-size:1rem}
+  .eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--maroon);margin-bottom:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--maroon);color:#fff;padding:15px 26px;border-radius:14px;font-weight:800;font-size:1rem;border:none;cursor:pointer;text-decoration:none;width:100%;transition:.2s}
+  .btn:hover{background:var(--maroon-dark)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:#fff}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700;color:var(--ink)}
+  .badge .dot{width:8px;height:8px;background:#2e9e6b;border-radius:50%}
 
-  @layer base {
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
-    body {
-      @apply font-sans bg-black text-ink antialiased overflow-hidden;
-    }
-    h1, h2, h3, h4 {
-      font-family: var(--font-display);
-    }
-    h1, h2 {
-      font-weight: 800;
-    }
-  }
+  /* top bar */
+  .topbar{padding:16px 0;display:flex;justify-content:space-between;align-items:center}
+  .topbar strong{font-size:.95rem}
+  .topbar .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:.8rem;font-weight:700}
 
-  @layer components {
-    #stageWrap {
-      @apply fixed inset-0 flex items-center justify-center;
-    }
-    #slideViewport {
-      width: var(--spacing-stage-w);
-      height: var(--spacing-stage-h);
-      @apply bg-white border border-line rounded-[24px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] px-10 py-8 flex flex-col justify-between relative overflow-hidden origin-center shrink-0;
-    }
-    #slideViewport::-webkit-scrollbar {
-      width: 0;
-      height: 0;
-    }
-    .slide-enter {
-      animation: var(--animate-slide-enter);
-    }
-  }
+  /* hero */
+  .hero{background:var(--maroon);color:#fff;border-radius:0 0 28px 28px;padding:36px 0 44px}
+  .hero .eyebrow{color:#f0c9cf}
+  .hero h1{color:#fff;margin-bottom:14px}
+  .hero p{color:#f3dde0;margin-bottom:22px}
+  .hero .actions{display:grid;gap:12px}
+  .hero .btn{background:#fff;color:var(--maroon-dark)}
+  .hero .btn:hover{background:#fbe9eb}
+  .hero .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+  .hero .note{display:flex;align-items:center;gap:8px;font-size:.82rem;color:#f0c9cf;margin-top:16px}
+  .hero .note .dot{width:8px;height:8px;background:#7ee0a8;border-radius:50%}
 
-  ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
-  ::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  ::-webkit-scrollbar-thumb {
-    background: #CFD6CF;
-    border-radius: 9999px;
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: #9FB0A2;
+  /* author strip */
+  .author-strip{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:-26px;position:relative;z-index:2}
+  .author-strip .avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(145deg,var(--teal),var(--maroon));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;text-align:center;flex:0 0 auto}
+  .author-strip small{color:var(--muted)}
+  .author-strip strong{display:block;font-size:1rem}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center}
+  .stat b{display:block;font-size:1.5rem;color:var(--ink)}
+  .stat span{font-size:.82rem;color:var(--muted)}
+
+  /* numbered */
+  .num-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .num-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px}
+  .num-card .n{font-size:1.6rem;font-weight:900;color:#d9b8bd;margin-bottom:6px}
+  .num-card strong{display:block;margin-bottom:6px}
+  .num-card p{font-size:.9rem}
+
+  /* pain */
+  .pain{display:grid;gap:12px}
+  .pain .card{border-left:4px solid var(--amber)}
+  .pain strong{display:block;margin-bottom:4px}
+
+  /* learn */
+  .learn{display:grid;gap:10px}
+  .learn li{list-style:none;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:.95rem}
+  .learn li::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800}
+
+  /* preview */
+  .preview{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .page{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;aspect-ratio:1/1.3;display:flex;flex-direction:column;justify-content:center}
+  .page .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);margin-bottom:10px}
+  .page h4{font-size:.92rem;margin-bottom:6px}
+  .page p{font-size:.78rem}
+
+  /* offer */
+  .offer{background:var(--ink);color:#fff;border-radius:24px;padding:32px 22px;text-align:center}
+  .offer h2{color:#fff}
+  .offer p{color:#c8ccd2}
+  .offer .price{font-size:2.4rem;font-weight:900;color:#fff;margin:14px 0 4px}
+  .offer .price small{font-size:.95rem;color:#9aa2ab;font-weight:400;text-decoration:line-through;margin-left:8px}
+  .offer ul{text-align:left;margin:18px auto;max-width:360px;display:grid;gap:8px}
+  .offer li{list-style:none;color:#e8ebef;font-size:.92rem;padding-left:26px;position:relative}
+  .offer li::before{content:"🎁";position:absolute;left:0}
+  .offer .btn{background:#fff;color:var(--ink)}
+  .offer .btn:hover{background:#f1f1f1}
+
+  /* faq */
+  .faq{display:grid;gap:10px}
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .faq summary{font-weight:700;cursor:pointer;font-size:.96rem}
+  .faq p{font-size:.9rem;margin-top:8px}
+
+  /* support */
+  .support{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;text-align:center}
+  .support .btn{margin-top:14px;background:var(--teal)}
+  .support .btn:hover{background:#0a5655}
+
+  /* final cta */
+  .final{background:var(--maroon);color:#fff;border-radius:24px;padding:34px 22px;text-align:center;margin-bottom:40px}
+  .final h2{color:#fff}
+  .final p{color:#f3dde0}
+  .final .btn{background:#fff;color:var(--maroon-dark);margin-top:18px}
+  .final .btn:hover{background:#fbe9eb}
+
+  footer{text-align:center;padding:24px 0 40px;color:#8a929a;font-size:.8rem}
+
+  /* sticky */
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:60}
+  .sticky b{font-size:.95rem}
+  .sticky .btn{width:auto;padding:11px 18px;font-size:.9rem}
+
+  @media(max-width:640px){
+    h1{font-size:1.72rem}
+    h2{font-size:1.32rem}
+    .num-grid,.stats,.preview{grid-template-columns:1fr}
+    .preview{grid-template-columns:1fr 1fr}
+    .sticky{display:flex}
+    body{padding-bottom:64px}
+    section{padding:34px 0}
   }
 </style>
 </head>
 <body>
 
-  <div class="fixed top-0 left-0 right-0 h-1 bg-line z-50">
-    <div id="progressBar" class="h-full bg-sage-600 transition-all duration-300 ease-out" style="width: 6.25%;"></div>
-  </div>
+<div class="wrap topbar">
+  <strong>🦷 Peresepan Praktek Gigi</strong>
+  <span class="pill">Lihat produk</span>
+</div>
 
-  <div id="stageWrap">
-    <div id="slideViewport"></div>
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">— Untuk Dokter Gigi Praktek, Internsip, dan Dokter Jaga</div>
+    <h1>Pasien bawa 7 macam obat, jam praktek tinggal 10 menit. Anda buka resep dari mana?</h1>
+    <p>Panduan peresepan praktis yang menyusun keputusan klinis menjadi urutan langkah — analgesik, antibiotik, dan interaksi obat. Baca sebelum pasien berikutnya duduk di kursi Anda.</p>
+    <div class="actions">
+      <button class="btn" onclick="beli()">Beli Sekarang — Rp 249.000 →</button>
+      <button class="btn ghost" onclick="document.getElementById('isi').scrollIntoView({behavior:'smooth'})">Baru kenal? Lihat isinya dulu</button>
+    </div>
+    <div class="note"><span class="dot"></span> Ditulis oleh dokter spesialis penyakit mulut</div>
   </div>
+</header>
 
-  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
-  <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
+<!-- AUTHOR STRIP -->
+<div class="wrap">
+  <div class="author-strip">
+    <div class="avatar">FOTO<br>ANDA</div>
     <div>
-      <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji</h3>
-      <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
+      <small>DIBUAT OLEH</small>
+      <strong>dr. Nama Anda, Sp.PM</strong>
+      <small>Dokter Gigi Spesialis Penyakit Mulut • Panduan Peresepan Praktek</small>
     </div>
-    <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
   </div>
 
-  <!-- Tab navigasi -->
-  <div class="px-4 pt-3 pb-2 flex gap-1.5 border-b border-line bg-white">
-    <button onclick="notesTab='narasi'; renderNotesPanel();" id="tabNarasi" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Narasi Lengkap</button>
-    <button onclick="notesTab='ringkas'; renderNotesPanel();" id="tabRingkas" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ringkasan</button>
-    <button onclick="notesTab='pacing'; renderNotesPanel();" id="tabPacing" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Pacing</button>
+  <div class="stats">
+    <div class="stat"><b>[X]+ tahun</b><span>Praktek klinis</span></div>
+    <div class="stat"><b>[X]+</b><span>Dokter sudah membaca</span></div>
   </div>
+</div>
 
-  <div class="p-5 overflow-y-auto flex-1">
-    <!-- Isi dirender oleh renderNotesPanel() -->
-    <div id="notesPanelBody"></div>
+<!-- PAIN -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Yang sering kejadian</div>
+    <h2>Ragu di resep jarang karena kurang ilmu. Lebih sering karena urutannya belum jelas di kepala.</h2>
+    <p style="margin-bottom:18px">Anda sudah belajar farmakologi bertahun-tahun. Masalahnya, saat pasien sudah di kursi gigi, yang Anda butuhkan adalah urutan langkah — bukan membaca ulang 40 halaman buku teks.</p>
+    <div class="pain">
+      <div class="card"><strong>Ragu memberi antibiotik?</strong><p>Tidak yakin infeksi benar-benar butuh antibiotik atau cukup perawatan lokal.</p></div>
+      <div class="card"><strong>Takut interaksi obat?</strong><p>Pasien membawa daftar obat panjang dan Anda harus memutuskan dalam hitungan menit.</p></div>
+      <div class="card"><strong>Ingin resep yang seragam?</strong><p>Ingin standar peresepan yang konsisten untuk seluruh tim di klinik.</p></div>
+    </div>
   </div>
+</section>
 
-  <div class="px-5 py-3 border-t border-line bg-paper text-sm  text-muted">
-    <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">N</kbd> buka/tutup · 
-    <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">1</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">2</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">3</kbd> ganti tab
+<!-- KENAPA FORMATNYA BEGINI -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Kenapa formatnya begini</div>
+    <h2>Kalau alurnya sudah jelas, jaga jadi lebih tenang.</h2>
+    <div class="num-grid" style="margin-top:16px">
+      <div class="num-card">
+        <div class="n">01</div>
+        <strong>Langkah pertamanya jelas.</strong>
+        <p>Tiap kasus ditulis dengan pola yang sama: apa yang dinilai dulu, apa yang dikerjakan dulu, apa yang dirujuk.</p>
+      </div>
+      <div class="num-card">
+        <div class="n">02</div>
+        <strong>Bukan ringkasan literatur.</strong>
+        <p>Disusun dari keputusan klinis nyata di kursi gigi — bukan rangkuman 100 halaman buku teks.</p>
+      </div>
+    </div>
   </div>
-</aside>
+</section>
 
-  <div id="notesOverlay" onclick="toggleNotes()" class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 hidden sm:hidden"></div>
+<!-- ISI -->
+<section id="isi">
+  <div class="wrap">
+    <div class="eyebrow">Yang akan Anda pelajari</div>
+    <h2>Isi panduan</h2>
+    <ul class="learn" style="margin-top:16px">
+      <li>Menentukan apakah analgesik benar-benar diperlukan berdasarkan jenis nyeri</li>
+      <li>Antibiotic stewardship: kapan ya, kapan tidak</li>
+      <li>Daftar interaksi obat penting yang sering dijumpai di praktek gigi</li>
+      <li>Penyesuaian dosis pada pasien dengan kondisi khusus</li>
+      <li>Alur keputusan resep yang bisa dipakai langsung di kursi gigi</li>
+      <li>Contoh kasus nyata dan rasionalisasi pilihan obat</li>
+    </ul>
+  </div>
+</section>
 
-  <script>
-    // ==============================
-    // DATA 16 SLIDE & CATATAN PENYAJI
-    // ==============================
-    const slides = [
-      { id: 1, title: "Cover Presentasi", session: "Sesi 1", duration: "3 menit", timeRange: "Menit 0–3",
-        notes: "Buka sesi dengan menjelaskan bahwa modul ini mengintegrasikan lima kompetensi riset klinis yang saling terkait. Tekankan bahwa capaian akhir adalah proposal penelitian yang etis, ilmiah, dan feasible.",
-        pacing: "3 menit pertama untuk pengantar, kontrak belajar, dan overview kelima topik.",
-        narasi: `Selamat pagi, teman-teman. Hari ini kita akan membahas lima topik yang sering dianggap terpisah, padahal sebenarnya saling mengunci: Etika Penelitian, Good Clinical Practice, Critical Appraisal, Evidence-Based Dentistry, dan Proposal Penelitian. Saya ingin teman-teman melihat kelimanya sebagai satu alur kerja. Etika dan GCP adalah 'izin' untuk meneliti. Critical appraisal adalah 'kacamata' untuk membaca bukti. EBD adalah 'kompas' untuk mengambil keputusan klinis. Dan proposal penelitian adalah 'latihan' merancang studi yang memenuhi semua syarat di atas. Jadi jangan hafal per topik — pahami alurnya.` },
-      { id: 2, title: "Peta Jalan Materi", session: "Sesi 1", duration: "4 menit", timeRange: "Menit 3–7",
-        notes: "Tunjukkan bahwa kelima topik bukan silabus terpisah, melainkan satu alur: etika → standar pelaksanaan → penilaian bukti → keputusan klinis → proposal.",
-        pacing: "Klik tiap kartu satu per satu untuk memperlihatkan keterkaitan; 30–45 detik per kartu.",
-        narasi: `Perhatikan alurnya. Kita mulai dari etika karena tanpa izin etis, penelitian tidak boleh jalan sama sekali. Lalu GCP — ini standar kualitas pelaksanaan uji klinik, tapi prinsipnya berlaku untuk semua penelitian klinis. Setelah itu critical appraisal: bagaimana menilai apakah suatu penelitian layak dipercaya. Baru kemudian EBD: bagaimana memakai bukti itu untuk keputusan klinis nyata. Dan terakhir proposal: latihan merancang penelitian yang memenuhi semua syarat sebelumnya. Jadi kalau teman-teman ditanya 'kenapa urutannya begitu', jawabannya: karena setiap topik butuh topik sebelumnya.` },
-      { id: 3, title: "Etika Penelitian — Tiga Prinsip Dasar", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 7–15",
-        notes: "Tiga prinsip etik umum (Respect for Person, Beneficence, Justice) adalah fondasi regulasi Indonesia. Tekankan Pasal 44 ayat 2 UU 36/2009.",
-        pacing: "Minta mahasiswa menyebut contoh pelanggaran tiap prinsip sebelum membuka detail regulasi.",
-        narasi: `Ada tiga prinsip yang wajib teman-teman pahami. Pertama, Respect for Person — menghormati harkat manusia. Artinya subjek harus tahu apa yang akan terjadi padanya, dan dia bebas memutuskan. Ini yang melahirkan informed consent. Kedua, Beneficence — berbuat baik, jangan merugikan. Manfaat penelitian harus lebih besar dari risikonya. Ketiga, Justice — adil. Beban dan manfaat penelitian harus terdistribusi adil, dan subjek rentan harus dilindungi.
-Kenapa ini penting di Indonesia? Karena ada dasar hukumnya. UU Kesehatan 2009 Pasal 44 ayat 2 menyatakan uji coba pada manusia wajib berdasarkan tiga prinsip etik umum. PP 1995 mewajibkan persetujuan tertulis. Dan SK Menkes 2002 mengatur persetujuan penelitian kesehatan. Jadi ini bukan sekadar teori — ini kewajiban hukum.` },
-      { id: 4, title: "Informed Consent — Yang Harus Disampaikan", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 15–20",
-        notes: "Fokus pada lima hal yang wajib disampaikan kepada calon subjek sebelum informed consent. Tekankan bahwa kelima poin ini adalah syarat minimal, bukan opsional.",
-        pacing: "Klik tiap kartu judul satu per satu; minta mahasiswa menjelaskan konsekuensi bila satu poin dihilangkan.",
-        narasi: `Informed consent itu bukan formulir yang disodorkan lalu ditandatangani. Ada lima hal yang wajib disampaikan: tujuan penelitian dan penggunaan hasil, jaminan kerahasiaan, metode yang dipakai, risiko yang mungkin timbul, dan hak subjek untuk berhenti kapan saja.
-Sekarang, di kedokteran gigi ada kekhususan. Pertama, kalau penelitian memakai spesimen gigi atau darah, perlu term of donation tersendiri — bukan sekadar consent biasa. Kedua, kalau subjeknya anak-anak — dan ini sering terjadi di riset karies atau preventif — perlu TALE (Term of Assent) untuk usia 7 sampai 17 tahun, ditambah persetujuan orang tua. Ketiga, penelitian observasional atau survei tetap perlu klirens etik, meskipun formulirnya berbeda. Keempat, kalau memakai data rekam medik, perlu izin akses dan anonimisasi.
-Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan? Jawabannya minimal: klirens etik, PSP untuk orang tua, TALE untuk anak, dan pernyataan kerahasiaan data.` },
-      { id: 5, title: "Informed Consent — Kedokteran Gigi", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 20–25",
-        notes: "Fokus pada pengaplikasian di bidang kedokteran gigi: spesimen gigi/darah, subjek anak (TALE), penelitian observasional, dan data rekam medik.",
-        pacing: "Klik tiap kartu judul; gunakan pertanyaan refleksi di akhir slide sebagai pemantik diskusi 2–3 menit.",
-        narasi: `Informed consent itu bukan formulir yang disodorkan lalu ditandatangani. Ada lima hal yang wajib disampaikan: tujuan penelitian dan penggunaan hasil, jaminan kerahasiaan, metode yang dipakai, risiko yang mungkin timbul, dan hak subjek untuk berhenti kapan saja.
-Sekarang, di kedokteran gigi ada kekhususan. Pertama, kalau penelitian memakai spesimen gigi atau darah, perlu term of donation tersendiri — bukan sekadar consent biasa. Kedua, kalau subjeknya anak-anak — dan ini sering terjadi di riset karies atau preventif — perlu TALE (Term of Assent) untuk usia 7 sampai 17 tahun, ditambah persetujuan orang tua. Ketiga, penelitian observasional atau survei tetap perlu klirens etik, meskipun formulirnya berbeda. Keempat, kalau memakai data rekam medik, perlu izin akses dan anonimisasi.
-Coba renungkan: kalau teman-teman ingin meneliti pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan? Jawabannya minimal: klirens etik, PSP untuk orang tua, TALE untuk anak, dan pernyataan kerahasiaan data.` },
-      { id: 6, title: "GCP — Prinsip Inti", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 25–33",
-        notes: "GCP adalah standar internasional, bukan sekadar formalitas. Tekankan lima prinsip inti dan pembaruan ICH E6(R3) 2025 dengan pendekatan berbasis risiko.",
-        pacing: "Klik tiap kartu prinsip; beri contoh konkret pelanggaran GCP di lapangan.",
-        narasi: `GCP itu definisinya standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia. Tujuannya dua: menjamin hak, keselamatan, dan kesejahteraan subjek; dan menjamin reliabilitas data.
-Ada lima prinsip inti. Pertama, hak dan keselamatan subjek selalu mengalahkan kepentingan ilmu. Ini prinsip paling penting — kalau penelitian mengancam subjek, penelitiannya harus berhenti, bukan subjeknya yang dikorbankan. Kedua, pelaksanaan sesuai protokol — tidak boleh menyimpang tanpa persetujuan etik dan sponsor. Ketiga, informed consent sukarela, diperoleh sebelum partisipasi. Keempat, kerahasiaan rekaman — identitas subjek dilindungi, akses terbatas. Kelima, sistem mutu — ada prosedur yang menjamin mutu di setiap aspek.
-Ada pembaruan penting: ICH E6(R3) tahun 2025. Pendekatannya sekarang berbasis risiko — lebih fleksibel untuk desain uji modern, teknologi baru, dan data dunia nyata. Jadi GCP tidak kaku, tapi tetap ketat pada prinsip..` },
-      { id: 7, title: "GCP — Tanggung Jawab Peneliti", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 33–39",
-        notes: "Mahasiswa semester 3 belum melakukan uji klinik, tetapi prinsip GCP tetap berlaku untuk penelitian observasional dan skripsi.",
-        pacing: "Hubungkan tiap kewajiban dengan tugas akhir mahasiswa: informed consent, kerahasiaan, persetujuan etik.",
-        narasi: `Apa saja kewajiban praktis peneliti menurut GCP? Pertama, kualifikasi — peneliti harus memahami protokol dan punya kompetensi klinis. Kedua, informed consent — menjamin staf terlatih menyampaikan PSP, dan PSP disetujui Komite Etik sebelum penelitian dimulai. Ketiga, kepatuhan protokol — tidak boleh mengubah protokol tanpa amandemen yang disetujui. Keempat, supervisi tim — menjamin prosedur PSP, transfer data rekam medik ke CRF, dan pelaporan kejadian tidak diinginkan berjalan benar. Kelima, pelayanan medik — menjamin tersedianya layanan medis memadai jika terjadi kejadian tidak diinginkan.
-Sekarang, relevansinya untuk teman-teman semester 3: meskipun belum melakukan uji klinik, prinsip GCP tetap berlaku untuk penelitian observasional dan studi klinis skripsi. Misalnya, penelitian potong lintang tentang prevalensi lesi oral tetap menuntut informed consent, kerahasiaan data, dan persetujuan etik. Jadi jangan bilang 'ah, saya kan cuma skripsi, tidak perlu GCP' — prinsipnya tetap sama.` },
-      { id: 8, title: "Critical Appraisal — Mengapa Penting?", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 39–45",
-        notes: "Banyak literatur kedokteran gigi memiliki kekurangan metodologis. Critical appraisal adalah keterampilan yang bisa dilatih.",
-        pacing: "Tunjukkan satu contoh artikel dengan klaim berlebihan, lalu minta mahasiswa menebak kelemahannya.",
-        narasi: `Kenapa critical appraisal penting? Karena masalah utama literatur kedokteran gigi adalah banyak studi klinis memiliki kekurangan metodologis dan pelaporan yang signifikan — artinya potensi bias tinggi. Sementara itu, sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya. Kalau kita tidak bisa menilai, kita bisa terjebak memakai bukti rendah.
-Menurut British Dental Journal 2025, ada tiga keterampilan inti. Pertama, mengenali klaim yang tidak berdasar — mendeteksi klaim manfaat terapi yang landasan buktinya lemah. Kedua, menilai apakah perbandingan antar-terapi adil dan reliabel. Ketiga, membantu pasien membuat pilihan informed berdasarkan bukti yang dinilai kritis.
-Konsekuensi kalau tidak mampu: keputusan klinis berbasis bukti rendah, risiko merugikan pasien, pemborosan sumber daya, atau mengadopsi terapi yang belum terbukti.` },
-      { id: 9, title: "Critical Appraisal — Tiga Langkah Sistematis", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 45–53",
-        notes: "Urutan validitas → signifikansi → aplikabilitas adalah kerangka kerja Qin et al. (2025).",
-        pacing: "Klik tiap langkah; minta mahasiswa menerapkan urutan ini pada satu abstrak jurnal.",
-        narasi: `Kerangka kerja critical appraisal menurut Qin et al. 2025 punya tiga langkah. Pertama, validitas: apakah desain studi sesuai pertanyaan? Apakah ada bias seleksi, pengukuran, atau confounding? Apakah analisis statistiknya tepat? Kedua, signifikansi hasil: seberapa besar efeknya? Apakah confidence interval bermakna klinis, bukan hanya statistik? Ketiga, aplikabilitas klinis: apakah populasi studi mirip dengan pasien saya? Apakah intervensinya feasible? Apakah outcome-nya relevan?
-Untuk melakukan ini, teman-teman butuh dua keterampilan pendukung: memahami desain penelitian — RCT, kohort, case-control, cross-sectional — dan memahami prinsip epidemiologi serta biostatistik dasar. Jadi kalau di semester depan ada mata kuliah metodologi penelitian, ingat: itu bekal untuk critical appraisal.
-Satu catatan penting: critical appraisal bukan sekadar mencari kelemahan. Tujuannya menilai apakah bukti cukup kuat untuk mengubah keputusan klinis.` },
-      { id: 10, title: "EBD — Definisi & Tiga Pilar", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 53–61",
-        notes: "Definisi ADA menekankan integrasi judicious antara bukti, keahlian klinis, dan preferensi pasien. Tekankan 'yang BUKAN EBD'.",
-        pacing: "Gunakan toggle 'yang BUKAN EBD' untuk mengoreksi miskonsepsi umum.",
-        narasi: `Definisi EBD menurut American Dental Association: pendekatan perawatan kesehatan mulut yang mengintegrasikan penilaian sistematis bukti ilmiah yang relevan secara klinis, dengan keahlian klinis dokter gigi, dan kebutuhan serta preferensi pasien.
-Jadi ada tiga pilar: bukti ilmiah terbaik, keahlian klinis, dan preferensi serta kebutuhan pasien. Ketiganya harus ada. Kalau hanya bukti tanpa keahlian, kita jadi robot. Kalau hanya keahlian tanpa bukti, kita jadi mengandalkan kebiasaan. Kalau tanpa preferensi pasien, kita mengabaikan orang yang kita rawat.
-Yang penting juga: apa yang bukan EBD. EBD bukan cookbook yang harus diikuti semua dokter gigi. Bukan alat pengendalian biaya oleh pihak ketiga. Bukan campur tangan dalam hubungan dokter-pasien. Jadi EBD itu fleksibel tapi terjustifikasi.` },
-      { id: 11, title: "EBD — Lima Langkah Proses", session: "Sesi 2", duration: "10 menit", timeRange: "Menit 61–71",
-        notes: "Lima langkah ADA 2025: Question, Search, Appraisal, Application, Evaluation. Hierarki bukti menempatkan RCT di puncak.",
-        pacing: "Klik tiap langkah; tanya mahasiswa di langkah mana mereka paling sering melewatkan.",
-        narasi: `Menurut Australian Dental Association 2025, ada lima langkah. Pertama, The Question — rumuskan pertanyaan klinis yang relevan dan fokus. Gunakan format PICO: Population, Intervention, Comparison, Outcome. Kedua, The Search — lakukan pencarian sistematis bukti terbaik, nilai kekuatan bukti dengan kriteria yang ditetapkan, dan identifikasi celah pengetahuan. Ketiga, The Appraisal — lakukan critical appraisal terhadap validitas bukti. Keempat, The Application — terapkan hasil ke perawatan pasien dengan mempertimbangkan keahlian klinis, preferensi, nilai, dan keadaan pasien. Kelima, The Evaluation — nilai outcome kesehatan dan outcome yang dilaporkan pasien untuk menginformasikan perawatan selanjutnya.
-Ingat hierarki bukti dari tertinggi: RCT, lalu non-randomized controlled trial, kohort, case-control, cross-over, cross-sectional, case study, dan konsensus ahli.` },
-      { id: 12, title: "EBD dalam Praktik — Contoh Kasus", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 71–79",
-        notes: "Kasus karies dentin molar pertama: amalgam vs komposit. Tunjukkan bagaimana PICO memandu seluruh proses.",
-        pacing: "Buka tiap langkah satu per satu; tekankan pesan kunci bahwa EBD tidak menghasilkan jawaban tunggal.",
-        narasi: `Mari kita pakai contoh. Pasien dewasa muda dengan karies dentin dalam pada molar pertama mandibula. Pertanyaannya: apakah tumpatan amalgam masih pilihan evidence-based dibanding komposit?
-Langkah pertama, PICO: pasien dewasa dengan karies dentin dalam, tumpatan komposit, tumpatan amalgam, keberhasilan restorasi jangka panjang — survival, komplikasi, kepuasan pasien. Kedua, search: cari systematic review atau RCT tentang survival restorasi komposit versus amalgam pada molar posterior. Ketiga, appraisal: nilai validitas SR atau RCT — apakah randomisasi adekuat, follow-up cukup, outcome objektif? Keempat, application: sesuaikan dengan kondisi kavitas, preferensi pasien soal estetika, ketersediaan material, dan keahlian operator. Kelima, evaluation: evaluasi keberhasilan restorasi pada kontrol berikutnya.
-Pesan kuncinya: EBD tidak menghasilkan jawaban 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.` },
-      { id: 13, title: "Proposal Penelitian — Struktur Minimal", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 79–87",
-        notes: "Sembilan komponen wajib proposal. Tekankan metodologi dan aspek etik sebagai bagian yang paling sering direview komite etik.",
-        pacing: "Minta mahasiswa menandai komponen yang paling sulit mereka tulis.",
-        narasi: `Proposal penelitian kedokteran gigi punya komponen wajib. Judul: singkat, akurat, mencerminkan variabel dan desain. Latar belakang: signifikansi klinis, celah pengetahuan, kontroversi yang ada. Rumusan masalah: pertanyaan penelitian yang spesifik — pakai PICO. Tujuan: tujuan umum dan tujuan khusus yang terukur. Hipotesis: pernyataan yang dapat diuji, kalau applicable. Metodologi: desain, populasi, sampel, kriteria inklusi dan eksklusi, instrumen, prosedur, analisis statistik. Aspek etik: informed consent, klirens etik, kerahasiaan, penanganan risiko. Anggaran dan jadwal: realistis, mencakup sumber daya. Daftar pustaka: sesuai gaya yang ditentukan, misalnya Vancouver atau ABNT.
-Yang sering dilupakan mahasiswa: koneksi antar-bagian. Judul harus konsisten dengan rumusan masalah, rumusan masalah harus konsisten dengan metodologi, dan metodologi harus konsisten dengan analisis statistik. Kalau salah satu tidak nyambung, proposalnya lemah.` },
-      { id: 14, title: "Proposal Penelitian — Item Etik Wajib", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 87–95",
-        notes: "Sepuluh item etik wajib berdasarkan pedoman BRIN. Kesalahan umum: menulis 'akan dilakukan informed consent' tanpa detail.",
-        pacing: "Bahas kesalahan umum di akhir; minta mahasiswa memperbaiki contoh kalimat.",
-        narasi: `Berdasarkan pedoman klirens etik BRIN dan praktik internasional, ada sepuluh item etik yang wajib dicantumkan. Pertama, deskripsi populasi dan subjek: karakteristik, kelompok rentan, metode rekrutmen. Kedua, sumber material penelitian: spesimen gigi, darah, data rekam medik. Ketiga, cara penelitian memengaruhi individu: intervensi, prosedur, durasi. Keempat, ukuran perlindungan atau minimisasi risiko. Kelima, kompensasi atau ressarahan jika ada. Keenam, pernyataan kerahasiaan: komitmen menjaga sigilo data. Ketujuh, pernyataan publikasi: komitmen mempublikasikan hasil. Kedelapan, pernyataan penggunaan spesifik material atau data. Kesembilan, term of responsibility peneliti: nama, kontak, institusi. Kesepuluh, dokumen PSP atau TCLE yang sesuai: untuk dewasa, anak, penyandang disabilitas, atau term of donation.
-Kesalahan umum mahasiswa: menulis 'akan dilakukan informed consent' tanpa menjelaskan siapa yang menyampaikan, kapan, dokumen apa yang digunakan, dan bagaimana kerahasiaan dijaga. Itu terlalu umum — komite etik akan meminta detail.` },
-      { id: 15, title: "Integrasi Kelima Topik — Studi Kasus", session: "Sesi 2", duration: "8 menit", timeRange: "Menit 95–103",
-        notes: "Studi kasus gel fluorida pada anak 6–8 tahun menunjukkan bagaimana kelima topik bekerja bersama.",
-        pacing: "Klik tiap topik; minta mahasiswa menjawab pertanyaan pemandu sebelum membuka detail.",
-        narasi: `Mari kita lihat bagaimana kelimanya bekerja bersama. Skenario: Anda ingin meneliti efektivitas gel fluorida topikal baru untuk mencegah karies pada anak usia 6 sampai 8 tahun di sekolah dasar.
-Etika penelitian menjawab: apakah penelitian ini adil? Apakah anak-anak dilindungi? Siapa yang memberikan persetujuan? GCP menjawab: apakah protokol jelas? Apakah ada pemantauan kejadian tidak diinginkan? Apakah data tercatat akurat? Critical appraisal menjawab: apakah studi sebelumnya tentang gel fluorida valid? Apakah hasilnya signifikan secara klinis? EBD menjawab: apakah rekomendasi ini sesuai dengan preferensi orang tua dan kondisi sekolah? Apakah feasible? Proposal menjawab: apakah semua di atas tertuang dalam dokumen yang sistematis dan dapat direview komite etik?
-Jadi kelima topik ini bukan lima mata kuliah terpisah — ini lima lensa untuk melihat satu penelitian.` },
-      { id: 16, title: "Ringkasan dan Pesan Kunci", session: "Sesi 2", duration: "5 menit", timeRange: "Menit 103–108",
-        notes: "Lima pesan kunci. Tugas lanjutan: draf proposal mini 1–2 halaman.",
-        pacing: "Minta mahasiswa menyebut satu hal yang paling ingin mereka terapkan.",
-        narasi: `Lima hal yang harus diingat. Pertama, etika bukan formalitas — tiga prinsip dan informed consent adalah syarat mutlak, bukan lampiran. Kedua, GCP adalah standar kualitas — prinsipnya berlaku untuk semua penelitian klinis, bukan hanya uji obat. Ketiga, critical appraisal adalah keterampilan yang bisa dilatih — validitas, signifikansi, aplikabilitas. Keempat, EBD sama dengan bukti plus keahlian plus pasien — tidak ada keputusan klinis yang bebas nilai. Kelima, proposal adalah cermin pemahaman — kalau proposal lemah dalam etik atau metodologi, berarti pemahaman kelima topik belum terintegrasi.
-Tugas lanjutan: susun draf proposal mini satu sampai dua halaman untuk pertanyaan klinis sederhana di bidang kedokteran gigi, lalu tukar dengan teman untuk saling menilai aspek etik dan metodologisnya.` },
-      { id: 17, title: "Referensi Utama", session: "Sesi 2", duration: "2 menit", timeRange: "Menit 108–110",
-        notes: "Tujuh referensi utama. Arahkan mahasiswa membaca ICH E6(R3) dan pedoman BRIN sebelum pertemuan berikutnya.",
-        pacing: "Sesi selesai. Ingatkan tenggat tugas proposal mini.",
-        narasi: `` }
-    ];
-
-    const urlParams = new URLSearchParams(window.location.search);
-    const isPresenterMode = urlParams.get('role') === 'presenter';
-    const SYNC_CHANNEL_NAME = 'deck-sync';
-    const SYNC_STORAGE_KEY = 'deck_sync_state';
-    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
-
-    let currentSlideIndex = 0;
-    let lastSyncTs = 0;
-    let notesOpen = false;
-    let notesTab = 'narasi'; // 'narasi' | 'ringkas' | 'pacing'
-
-    // State interaktif
-    let activeRoadmapIdx = 0;
-    let activePrincipleIdx = 0;
-        let activeConsentTopicIdx = 0;
-    let activeConsentAppIdx = 0;
-    let consentRevealed = false;
-    let activeGcpIdx = 0;
-    let activeCaSkillIdx = 0;
-    let activeCaStepIdx = 0;
-    let activePillarIdx = 0;
-    let ebdMythsOpen = false;
-    let activeEbdStepIdx = 0;
-    let activeCaseStepIdx = 0;
-    let activeIntegrationIdx = 0;
-    let summaryExpanded = false;
-
-    function scaleStage() {
-      const stage = document.getElementById('slideViewport');
-      if (!stage) return;
-      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = `scale(${scale})`;
-    }
-    scaleStage();
-    window.addEventListener('resize', scaleStage);
-
-    // ==============================
-    // RENDER KONTEN TIAP SLIDE
-    // ==============================
-    function renderSlideContent(id) {
-      switch (id) {
-        case 1:
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div class="flex items-center justify-between">
-                <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-300">
-                  MODUL INTEGRATIF KEDOKTERAN GIGI
-                </span>
-                <span class="hidden text-xs font-medium text-muted">Semester 3 · Draft Presentasi</span>
-              </div>
-
-              <div class="my-auto py-4 max-w-4xl">
-                <div class="w-14 h-1.5 bg-sage-600 rounded-full mb-6"></div>
-                <p class="mt-4 mb-2 text-xl font-medium text-sage-700 font-display uppercase tracking-[.25rem]">
-                  Kerangka Kerja Riset Klinis Kedokteran Gigi
-                </p>
-                <h1 class="text-6xl font-extrabold tracking-tight text-ink tracking-[0.01em] font-display">
-                  Etika Penelitian, Good Clinical Practice, Critical Appraisal, Evidence-Based Dentistry, & Proposal Penelitian
-                </h1>
-                
-              </div>
-
-              <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
-                <div class="grid grid-rows-2 grid-flow-col gap-x-5 gap-y-2">
-                  <p class="text-3xl text-muted max-w-2xl leading-15 font-extrabold">
-                  drg. Agam F. Erwana, Sp.P.M.
-                </p>
-                <p class="text-base text-muted max-w-2xl">
-                  DOKTER GIGI SPESIALIS PENYAKIT MULUT
-                </p>
-                </div>
-                <button onclick="nextSlide()" class="text-lg inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 text-white font-semibold hover:bg-sage-700 transition cursor-pointer">
-                  Mulai Presentasi →
-                </button>
-              </div>
-            </div>
-          `;
-
-        case 2: {
-          const roadmap = [
-            { n: 1, title: "Etika Penelitian", short: "Mengapa aturan etis mutlak ada sebelum penelitian dimulai", detail: "Etika adalah fondasi: menentukan apakah penelitian boleh dilakukan sama sekali. Tanpa klirens etik dan informed consent, data sekuat apa pun tidak dapat dipublikasikan." },
-            { n: 2, title: "Good Clinical Practice", short: "Standar internasional pelaksanaan uji klinik", detail: "GCP memastikan pelaksanaan penelitian sesuai protokol, aman bagi subjek, dan data dapat dipercaya." },
-            { n: 3, title: "Critical Appraisal", short: "Menilai apakah suatu penelitian layak dipercaya", detail: "Critical appraisal adalah keterampilan menilai validitas, signifikansi, dan aplikabilitas bukti." },
-            { n: 4, title: "Evidence-Based Dentistry", short: "Integrasi bukti + keahlian klinis + preferensi pasien", detail: "EBD mengubah bukti menjadi keputusan klinis yang terjustifikasi untuk pasien tertentu." },
-            { n: 5, title: "Proposal Penelitian", short: "Output akhir: rancangan studi yang etis, ilmiah, feasible", detail: "Proposal adalah cermin pemahaman kelima topik: etika, standar, penilaian bukti, dan keputusan klinis tertuang dalam satu dokumen sistematis." }
-          ];
-          const cur = roadmap[activeRoadmapIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 2 · Peta Jalan</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Peta Jalan Materi</h2>
-                <p class="text-base text-muted mb-6">Bagaimana kelima topik saling terhubung</p>
-
-                <div class="grid grid-cols-5 gap-3 mb-5">
-                  ${roadmap.map((r, idx) => `
-                    <button onclick="activeRoadmapIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${activeRoadmapIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeRoadmapIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${r.n}</span>
-                      <h3 class="text-xl font-bold font-display mt-3 leading-115">${r.title}</h3>
-                      <p class="text-sm mt-1 leading-125 ${activeRoadmapIdx === idx ? 'text-sage-50' : 'text-muted'}">${r.short}</p>
-                    </button>
-                  `).join('')}
-                </div>
-
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Keterkaitan Topik ${cur.n}</p>
-                  <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.title}</h3>
-                  <p class="text-lg text-ink leading-15">${cur.detail}</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-
-        case 3: {
-  const principles = [
-    { title: "Respect for Person", sub: "Menghormati harkat dan martabat manusia", body: "Wajib Informed Consent (PSP), kesediaan sukarela, hormati keputusan menolak, menjunjung privasi/ rahasia terlindungi" },
-    { title: "Beneficence", sub: "Berbuat baik, do no harm", body: "Manfaat potensial harus melebihi risiko; risiko diminimalkan. Jika terjadi komplikasi, peneliti wajib menanganinya." },
-    { title: "Justice", sub: "Keadilan, tidak diskriminatif", body: "Beban dan manfaat terdistribusi adil; lindungi subjek rentan. Manfaat penelitian harus kembali ke komunitas." }
-  ];
-  const cur = principles[activePrincipleIdx];
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 3 · Etika Penelitian</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Etika Penelitian — Tiga Prinsip Dasar</h2>
-        <p class="text-base text-muted mb-6">Landasan etik penelitian kesehatan di Indonesia</p>
-
-        <!-- Dua kolom: kiri kartu prinsip vertikal, kanan kartu penjelasan -->
-        <div class="grid grid-cols-2 gap-4 mb-5">
-          <!-- KIRI: 3 kartu vertikal -->
-          <div class="flex flex-col gap-3">
-            ${principles.map((p, idx) => `
-              <button onclick="activePrincipleIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePrincipleIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      
-                <p class="text-xl font-bold font-display">${p.title}</p>
-                <p class="text-base mt-1 leading-125 ${activePrincipleIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.sub}</p>
-              </button>
-            `).join('')}
-          </div>
-
-          <!-- KANAN: kartu penjelasan -->
-          <div class="bg-sage-50 border border-sage-200 rounded-3xl p-6 flex flex-col justify-between">
-            <div>
-            <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.title}</h3>
-            <p class="text-lg text-ink leading-15 mb-3">${cur.body}</p>
-            </div>
-            <div class="bg-white border border-sage-200 rounded-2xl p-4">
-              <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">Implikasi Praktis</p>
-              <p class="text-base text-ink font-medium">${cur.body}</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Regulasi kunci: horizontal penuh -->
-        <div class="bg-amber-100 border border-amber-200 border-line rounded-2xl p-4">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-amber-800 mb-2">Regulasi kunci di Indonesia</p>
-          <ul class="text-xs text-muted space-y-1">
-            <li>• <strong class="text-amber-800">UU No. 36/2009</strong> tentang Kesehatan (Pasal 44 ayat 2): uji coba pada manusia wajib berdasarkan tiga prinsip etik umum</li>
-            <li>• <strong class="text-amber-800">PP No. 39/1995</strong>: persetujuan tertulis wajib untuk penelitian pada manusia</li>
-            <li>• <strong class="text-amber-800">SK Menkes No. 1333/2002</strong> tentang Persetujuan Penelitian Kesehatan</li>
-          </ul>
-        </div>
-      </div>
+<!-- PREVIEW -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Lihat isi sebelum membeli</div>
+    <h2>Pratinjau halaman</h2>
+    <div class="preview" style="margin-top:16px">
+      <div class="page"><div class="dot"></div><h4>Bab 1 — Prinsip Dasar</h4><p>Kerangka berpikir sebelum menulis resep: indikasi, kontraindikasi, evaluasi risiko.</p></div>
+      <div class="page"><div class="dot"></div><h4>Bab 2 — Analgesik</h4><p>Pemilihan analgesik berdasarkan intensitas dan karakter nyeri.</p></div>
+      <div class="page"><div class="dot"></div><h4>Bab 3 — Antibiotik</h4><p>Kapan antibiotik diperlukan dan kapan justru merugikan.</p></div>
     </div>
-  `;
-}
+  </div>
+</section>
 
-                case 4: {
-          const topics = [
-            { t: "Tujuan penelitian & Penggunaan hasil", d: "Jelaskan tujuan studi secara awam dan bagaimana hasil akan digunakan (publikasi, kebijakan, produk). Subjek berhak tahu ke mana datanya akan pergi." },
-            { t: "Jaminan kerahasiaan data pribadi", d: "Sampaikan bagaimana identitas dilindungi: anonimisasi, kode subjek, akses terbatas, penyimpanan terenkripsi, dan siapa yang boleh melihat data." },
-            { t: "Metode yang digunakan", d: "Jelaskan prosedur yang akan dijalani subjek: berapa lama, berapa kali kunjungan, alat dan bahan apa yang dipergunakan, apakah ada rasa sakit atau ketidaknyamanan." },
-            { t: "Risiko yang mungkin timbul", d: "Sebutkan risiko medis, psikologis, sosial, dan ekonomi secara jujur. Jelaskan juga upaya minimisasi risiko dan kompensasi bila terjadi cedera." },
-            { t: "Hak menghentikan keterlibatan", d: "Subjek berhak keluar kapan saja tanpa konsekuensi, tanpa perlu alasan, dan tanpa kehilangan hak atas pelayanan kesehatan yang sedang berjalan." }
-          ];
-          const cur = topics[activeConsentTopicIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 4 · Informed Consent (Bagian 1)</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Informed Consent — Yang Harus Disampaikan</h2>
-                <p class="text-base text-[#ffffff] mb-2">Landasan etik penelitian kesehatan di Indonesia</p>
-                <div class="grid grid-cols-5 gap-2.5 mb-5">
-                  ${topics.map((tp, idx) => `
-                    <button onclick="activeConsentTopicIdx=${idx}; renderCurrentSlide();" class="flex flex-row gap-4 my-auto align-top text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentTopicIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <span class="inline-flex w-8 h-6 rounded-full items-center justify-center text-xs my-auto font-bold ${activeConsentTopicIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</span>
-                      <p class="text-base font-bold font-display my-auto leading-125">${tp.t}</p>
-                    </button>
-                  `).join('')}
-                </div>
-
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
-                  <p class="text-3xl font-extrabold capitalize text-ink mb-2">${cur.t}</p>
-                  <p class="text-lg text-ink leading-15">${cur.d}</p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-
-        case 5: {
-          const apps = [
-            { t: "Spesimen gigi/darah", d: "Perlu term of donation tersendiri: jenis spesimen, jumlah, tujuan penggunaan, durasi penyimpanan, siapa yang mengakses, dan hak subjek untuk menarik spesimen." },
-            { t: "Subjek anak-anak", d: "Perlu TALE (usia 7–17) sebagai persetujuan anak + persetujuan orang tua/wali. Jelaskan dengan bahasa sesuai usia; hormati penolakan anak." },
-            { t: "Survei/  observasional", d: "Tetap perlu klirens etik. Formulir berbeda dari uji klinik: fokus pada kerahasiaan, hak menolak, dan izin penggunaan data." },
-            { t: "Data rekam medik", d: "Perlu izin akses dari institusi + anonimisasi sebelum analisis. Jelaskan dasar hukum, siapa yang memegang kunci, dan jaminan kerahasiaan." }
-          ];
-          const cur = apps[activeConsentAppIdx];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Informed Consent (Bagian 2)</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Informed Consent — Aplikasi Spesifik Kedokteran Gigi</h2>
-                <p class="text-base text-[#ffffff] mb-2">Landasan etik penelitian kesehatan di Indonesia</p>
-                <div class="grid grid-cols-4 gap-2.5 mb-5">
-                  ${apps.map((ap, idx) => `
-                    <button onclick="activeConsentAppIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeConsentAppIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                      <p class="text-base text-center font-bold font-display leading-115">${ap.t}</p>
-                    </button>
-                  `).join('')}
-                </div>
-
-                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-                  <p class="text-3xl font-extrabold capitalize text-ink mb-2">${cur.t}</p>
-                  <p class="text-lg text-ink leading-15">${cur.d}</p>
-                </div>
-
-                <div class="flex items-start gap-3 bg-white border border-sage-300 rounded-2xl p-4">
-                  <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0">Refleksi</span>
-                  <div class="flex-1">
-                    <p class="text-base text-ink leading-15">Jika Anda ingin meneliti efektivitas pasta gigi baru pada 60 anak sekolah, dokumen etik apa saja yang harus disiapkan?</p>
-                    ${consentRevealed ? `
-                      <div class="mt-3 pt-3 border-t border-line text-sm text-muted leading-15">
-                        <strong class="text-ink">Panduan:</strong> klirens etik dari komite etik; informed consent orang tua; TALE (usia 7–17) untuk anak; term of donation bila ada spesimen; pernyataan kerahasiaan data; prosedur penanganan risiko; identitas penanggung jawab.
-                      </div>
-                    ` : ''}
-                    <div class="mt-3">
-                      <button onclick="consentRevealed = !consentRevealed; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${consentRevealed ? 'bg-sage-600 text-white border-sage-600' : 'bg-sage-50 text-sage-800 border-sage-300 hover:bg-sage-100'}">
-                        ${consentRevealed ? '✓ Sembunyikan Panduan' : 'Tampilkan Panduan Diskusi'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-        
-        case 6: {
-  const gcp = [
-    {
-      title: "Hak & keselamatan subjek",
-      desc: "Selalu mengalahkan kepentingan ilmu",
-      detail: "Jika terjadi konflik antara kelanjutan studi dan keselamatan subjek, studi harus dihentikan atau subjek dikeluarkan. Contoh pelanggaran: melanjutkan uji meski ada sinyal efek samping serius.",
-      tag: "Prinsip #1"
-    },
-    {
-      title: "Kepatuhan terhadap protokol",
-      desc: "Tidak menyimpang tanpa persetujuan etik/ sponsor",
-      detail: "Setiap deviasi protokol harus terdokumentasi dan dilaporkan. Contoh pelanggaran: mengubah dosis atau jadwal kunjungan tanpa amandemen yang disetujui.",
-      tag: "Prinsip #2"
-    },
-    {
-      title: "Informed consent sukarela",
-      desc: "Diperoleh secara sah  sebelum partisipasi",
-      detail: "Persetujuan harus diberikan tanpa paksaan, setelah penjelasan lengkap, dan sebelum prosedur apa pun dimulai. Contoh pelanggaran: menandatangani formulir setelah tindakan dilakukan.",
-      tag: "Prinsip #3"
-    },
-    {
-      title: "Kerahasiaan rekaman",
-      desc: "Identitas subjek dilindungi; akses terbatas",
-      detail: "Data diidentifikasi dengan kode, bukan nama. Akses hanya untuk pihak berwenang. Contoh pelanggaran: menyimpan daftar nama subjek di folder bersama tanpa enkripsi.",
-      tag: "Prinsip #4"
-    },
-    {
-      title: "Sistem penjaminan mutu",
-      desc: "Prosedur menjamin mutu di setiap aspek uji klinik",
-      detail: "SOP, pelatihan staf, audit internal, dan monitoring berkala. Contoh pelanggaran: tidak ada verifikasi data sumber (source data verification) sebelum analisis.",
-      tag: "Prinsip #5"
-    }
-  ];
-  const cur = gcp[activeGcpIdx];
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 6 · Good Clinical Practice</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Good Clinical Practice (GCP) — Prinsip Inti</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
-
-        <!-- Definisi ringkas -->
-        <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4 flex items-start gap-3">
-          <span class="px-2 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0 mt-0.5">Definisi</span>
-          <p class="text-base text-ink leading-15">Standar internasional untuk merancang, melaksanakan, mencatat, dan melaporkan uji klinik yang melibatkan manusia, guna menjamin hak, keselamatan, dan kesejahteraan subjek serta reliabilitas data.</p>
-        </div>
-
-        <!-- 5 kartu prinsip -->
-        <div class="grid grid-cols-5 gap-2.5 mb-4">
-          ${gcp.map((g, idx) => {
-            const active = activeGcpIdx === idx;
-            return `
-              <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="group relative flex flex-col text-left p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer ${active ? 'bg-sage-600 text-white border-sage-600 shadow-md -translate-y-0.5' : 'bg-paper text-ink border-line hover:border-sage-500 hover:-translate-y-0.5 hover:shadow-sm'}">
-             <div class="inline-flex gap-3">   <p class="mt-1 inline-flex w-6 h-6 rounded-full items-center justify-center text-base font-bold mb-0 ${active ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800 group-hover:bg-sage-300'}">${idx + 1}</p>
-                <p class="text-base font-bold font-display leading-125 ${active ? 'text-sage-50' : 'text-sage-700'}">${g.title}</p>
-                </div>
-                <p class="text-sm mt-1.5 leading-125 pl-8 ${active ? 'text-sage-50' : 'text-muted'}">${g.desc}</p>
-                ${active ? `<span class="hidden absolute top-2 right-2 text-white text-xs">✓</span>` : ''}
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Panel detail dinamis -->
-        <div class="bg-white border-2 border-sage-300 rounded-2xl p-4 mb-4 transition-all duration-200">
-          <div class="flex items-center gap-2 mb-1.5">
-            <span class="px-2 py-0.5 rounded-md bg-sage-600 text-white text-[10px] font-bold uppercase tracking-wider">${cur.tag}</span>
-            <h3 class="text-base font-bold text-ink font-display">${cur.title}</h3>
-          </div>
-          <p class="text-base text-ink leading-15 mb-2">${cur.desc}</p>
-          <div class="bg-sage-50 border border-sage-200 rounded-xl p-3">
-            <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh & Konsekuensi</p>
-            <p class="text-sm text-muted leading-125">${cur.detail}</p>
-          </div>
-        </div>
-
-        <!-- Update ICH E6(R3) -->
-        <div class="bg-red-50 border border-line border-red-800 rounded-2xl p-3.5 flex items-start gap-3">
-          <span class="px-2.5 py-1 rounded-lg bg-red-800 text-white text-xs font-bold shrink-0">Update</span>
-          <p class="text-xs text-red-800 leading-15"><strong class="text-red-800">Pembaruan ICH E6(R3) (2025):</strong> Pendekatan berbasis risiko (risk-based), lebih fleksibel untuk desain uji modern, teknologi, dan data dunia nyata (real-world data).</p>
-        </div>
-      </div>
+<!-- PENULIS -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Yang menulis</div>
+    <div class="card" style="margin-top:14px">
+      <h2 style="font-size:1.4rem">Saya juga masih praktek, sama seperti Anda.</h2>
+      <p style="margin-top:10px">Saya dokter gigi spesialis penyakit mulut. Panduan ini saya susun supaya keputusan peresepan di praktek bisa dikerjakan dengan urutan yang jelas — bukan sekadar teori di atas kertas.</p>
+      <p style="margin-top:10px"><strong style="color:var(--ink)">dr. Nama Anda, Sp.PM</strong><br><small style="color:var(--muted)">Dokter Gigi Spesialis Penyakit Mulut</small></p>
     </div>
-  `;
-}
+  </div>
+</section>
 
-        case 7: {
-  const resp = [
-    {
-      t: "Kualifikasi",
-      d: "Memahami protokol, memiliki kompetensi klinis untuk melakukan uji",
-      detail: "Peneliti wajib memiliki latar belakang klinis dan pelatihan GCP yang terdokumentasi. Contoh pelanggaran: menunjuk staf tanpa pelatihan GCP untuk melakukan prosedur studi.",
-      tag: "Tanggung Jawab #1"
-    },
-    {
-      t: "Informed Consent",
-      d: "Menjamin staf terlatih menyampaikan PSP; yang telah  disetujui Komite Etik",
-      detail: "PSP (Penjelasan Sebelum Persetujuan) harus disetujui Komite Etik dan disampaikan oleh staf terlatih. Contoh pelanggaran: formulir consent disodorkan tanpa penjelasan lisan.",
-      tag: "Tanggung Jawab #2"
-    },
-    {
-      t: "Kepatuhan protokol",
-      d: "Tidak boleh mengubah protokol tanpa amandemen yang disetujui",
-      detail: "Setiap perubahan protokol wajib melalui amandemen dan persetujuan etik. Contoh pelanggaran: mengubah kriteria inklusi di tengah studi tanpa amandemen.",
-      tag: "Tanggung Jawab #3"
-    },
-    {
-      t: "Supervisi tim",
-      d: "Menjamin prosedur PSP, transfer data rekam medik ke CRF, pelaporan KTD",
-      detail: "Peneliti utama mengawasi seluruh tim: PSP, transfer data ke CRF, dan pelaporan AE/SAE. Contoh pelanggaran: kejadian tidak diinginkan tidak dilaporkan ke sponsor dalam 24 jam.",
-      tag: "Tanggung Jawab #4"
-    },
-    {
-      t: "Pelayanan medik",
-      d: "Menjamin tersedianya layanan medis memadai jika terjadi kejadian tidak diinginkan",
-      detail: "Harus ada jalur rujukan dan layanan medis yang tersedia selama studi. Contoh pelanggaran: tidak ada prosedur rujukan saat subjek mengalami reaksi serius.",
-      tag: "Tanggung Jawab #5"
-    }
-  ];
-  const cur = resp[activeGcpIdx];
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 7 · GCP — Tanggung Jawab Peneliti</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">GCP — Tanggung Jawab Peneliti (Investigators)</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
-
-        <!-- 5 kartu tanggung jawab -->
-        <div class="grid grid-cols-5 gap-2.5 mb-4">
-          ${resp.map((r, idx) => {
-            const active = activeGcpIdx === idx;
-            return `
-              <button onclick="activeGcpIdx=${idx}; renderCurrentSlide();" class="group relative flex flex-col text-left p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer ${active ? 'bg-sage-600 text-white border-sage-600 shadow-md -translate-y-0.5' : 'bg-paper text-ink border-line hover:border-sage-500 hover:-translate-y-0.5 hover:shadow-sm'}">
-                <div class="inline-flex gap-3">
-                  <p class="hidden mt-1 inline-flex w-6 h-6 rounded-full items-center justify-center text-base font-bold mb-0 ${active ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800 group-hover:bg-sage-300'}">${idx + 1}</p>
-                  <p class="text-lg font-bold font-display leading-125 ${active ? 'text-sage-50' : 'text-sage-700'}">${r.t}</p>
-                </div>
-                <p class="text-sm mt-1.5 leading-125 ${active ? 'text-sage-50' : 'text-muted'}">${r.d}</p>
-                ${active ? `<span class="hidden absolute top-2 right-2 text-white text-xs">✓</span>` : ''}
-              </button>
-            `;
-          }).join('')}
-        </div>
-
-        <!-- Panel detail dinamis -->
-        <div class="bg-white border-2 border-sage-300 rounded-2xl p-4 mb-4 transition-all duration-200">
-          <div class="flex items-center gap-3 mb-1.5">
-            <span class="px-2 py-0.5 rounded-md bg-sage-600 text-white text-[10px] font-bold uppercase tracking-wider">${cur.tag}</span>
-            <h3 class="text-3xl font-extrabold text-ink font-display">${cur.t}</h3>
-          </div>
-          <p class="text-xl text-ink leading-15 mb-6">${cur.d}</p>
-          <div class="bg-sage-50 border border-sage-200 rounded-xl p-3 text-base">
-            <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">Contoh & Konsekuensi</p>
-            <p class="text-lg text-muted leading-125">${cur.detail}</p>
-          </div>
-        </div>
-
-        <!-- Relevansi -->
-        <div class="bg-amber-100 border-amber-200 text-white rounded-2xl p-4 flex items-start gap-3">
-          <span class="px-2.5 py-2.5 rounded-lg bg-amber-400 text-ink text-sm font-bold shrink-0">Relevansi</span>
-          <p class="text-base text-ink leading-15 pl-4">Meskipun belum melakukan uji klinik, prinsip GCP berlaku untuk penelitian observasional dan studi klinis skripsi <br/>— <strong class="text-ink">informed consent, kerahasiaan data, dan persetujuan etik tetap wajib.</strong></p>
-        </div>
-      </div>
+<!-- OFFER -->
+<section>
+  <div class="wrap">
+    <div class="offer">
+      <div class="eyebrow" style="color:#f0c9cf">Penawaran</div>
+      <h2>Dapatkan Ebook Sekarang</h2>
+      <p>Akses instan setelah pembayaran. PDF dapat diunduh dan dibaca di semua perangkat.</p>
+      <div class="price">Rp 249.000 <small>Rp 399.000</small></div>
+      <ul>
+        <li>Ebook Panduan Peresepan untuk Praktek Dokter Gigi (PDF)</li>
+        <li>Checklist interaksi obat penting</li>
+        <li>Template alur keputusan resep</li>
+      </ul>
+      <button class="btn" onclick="beli()">Beli Sekarang — Akses Instan</button>
+      <p style="font-size:.8rem;margin-top:12px">Pembayaran aman melalui Scalev • File dikirim otomatis</p>
     </div>
-  `;
-}
+  </div>
+</section>
 
-        case 8: {
-          const skills = [
-            { n: 1, t: "Mengenali klaim tidak berdasar", d: "Mendeteksi klaim manfaat terapi yang landasan buktinya lemah" },
-            { n: 2, t: "Menilai keadilan perbandingan", d: "Apakah perbandingan antar-terapi adil dan reliabel" },
-            { n: 3, t: "Membantu pilihan informed pasien", d: "Berdasarkan bukti yang dinilai kritis" }
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Critical Appraisal</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Critical Appraisal — Mengapa Penting?</h2>
-                <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
-
-                  <p class="text-3xl font-extrabold capitalize tracking-wide text-rose-70ink0 mb-2">Masalah utama literatur kedokteran gigi:</p>
-                <div class="bg-rose-50 border border-rose-300 border-line rounded-2xl p-4 mb-8">
-                  <ul class="text-sm text-ink space-y-1.5">
-                    <li>• Banyak studi klinis memiliki kekurangan metodologis dan pelaporan signifikan → potensi bias</li>
-                    <li>• Sumber informasi bagi klinisi dan pasien semakin beragam dan tidak seragam reliabilitasnya</li>
-                  </ul>
-                </div>
-
-                <p class="text-2xl font-extrabold capitalize text-sage-700 mb-2"">Tiga keterampilan inti critical appraisal <p class="text-xs font-bold uppercase tracking-wider text-sage-700 mb-3">--British Dental Journal, 2025</p></p>
-                <div class="grid grid-cols-3 gap-3">
-                  ${skills.map((s, idx) => `
-                    <button onclick="activeCaSkillIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeCaSkillIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
-                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeCaSkillIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${s.n}</span>
-                      <p class="text-xl font-bold font-display mt-3 leading-15">${s.t}</p>
-                      <p class="text-base mt-2 leading-15 ${activeCaSkillIdx === idx ? 'text-sage-50' : 'text-muted'}">${s.d}</p>
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            </div>
-          `;
-        }
-
-        case 9: {
-  const steps = [
-    {
-      t: "Validitas",
-      d: "Apakah desain studi sesuai pertanyaan? Ada bias seleksi/pengukuran/confounding? Analisis statistik tepat?",
-      ex: "Contoh: RCT amalgam vs komposit — apakah operator dan pasien ter-blinding? Apakah ukuran kavitas setara?"
-    },
-    {
-      t: "Signifikansi Hasil",
-      d: "Seberapa besar efeknya? Apakah confidence interval bermakna klinis, bukan hanya statistik?",
-      ex: "Contoh: survival amalgam 90% vs komposit 85% — signifikan statistik, tapi apakah bermakna klinis?"
-    },
-    {
-      t: "Aplikabilitas Klinis",
-      d: "Apakah populasi studi mirip pasien saya? Apakah intervensi feasible? Apakah outcome relevan?",
-      ex: "Contoh: studi implan di Swedia — apakah feasible di puskesmas dengan pasien diabetes tinggi?"
-    }
-  ];
-
-  const cur = steps[activeCaStepIdx];
-
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
-
-      <!-- HEADER -->
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">
-          Slide 9 · Critical Appraisal — Tiga Langkah
-        </p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">
-          Critical Appraisal — Tiga Langkah Sistematis
-        </h2>
-        <p class="text-lg text-muted mb-6">
-          Kerangka kerja CA (Qin et al., 2025)
-        </p>
-      </div>
-
-      <!-- 3 KARTU LANGKAH -->
-      <div class="grid grid-cols-3 gap-3 mb-5">
-        ${steps.map((s, idx) => `
-          <button onclick="activeCaStepIdx=${idx}; renderCurrentSlide();"
-            class="text-left p-4 rounded-2xl border transition cursor-pointer
-                   ${activeCaStepIdx === idx
-                     ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
-                     : 'bg-paper text-ink border-line hover:border-sage-500'}">
-            <p class="text-xs font-bold uppercase tracking-wider ${activeCaStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
-              Langkah ${idx + 1}
-            </p>
-            <p class="text-lg font-bold font-display mt-1">${s.t}</p>
-          </button>
-        `).join('')}
-      </div>
-
-      <!-- PANEL DETAIL AKTIF -->
-      <div class="bg-sage-50 border border-sage-300 rounded-3xl px-6 py-4 mb-5">
-        <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
-        <p class="text-lg text-ink leading-relaxed">${cur.d}</p>
-      </div>
-
-      <!-- CONTOH KEDOKTERAN GIGI -->
-      <div class="bg-paper border border-line rounded-2xl p-4 mb-5">
-        <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">
-          Contoh Kedokteran Gigi
-        </p>
-        <p class="text-lg text-muted leading-relaxed">${cur.ex}</p>
-      </div>
-
-      <!-- KETERAMPILAN PENDUKUNG -->
-      <div class="bg-paper border border-line rounded-2xl p-4">
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">
-          Keterampilan pendukung wajib:
-        </p>
-        <ul class="text-lg text-muted space-y-1">
-          <li>• Memahami desain penelitian (RCT, kohort, case-control, cross-sectional)</li>
-          <li>• Memahami prinsip epidemiologi dan biostatistik dasar</li>
-        </ul>
-      </div>
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Pertanyaan umum</div>
+    <h2>Masih ada yang ditanyakan?</h2>
+    <div class="faq" style="margin-top:14px">
+      <details><summary>Apakah formatnya PDF?</summary><p>Ya, PDF yang dapat dibaca di ponsel, tablet, dan laptop.</p></details>
+      <details><summary>Apakah ada pembaruan?</summary><p>Pembelian mencakup akses ke versi terkini dari ebook ini.</p></details>
+      <details><summary>Bagaimana cara menerima file?</summary><p>Setelah pembayaran berhasil, tautan unduhan dikirim otomatis melalui email dan halaman konfirmasi.</p></details>
+      <details><summary>Apakah cocok untuk dokter gigi umum?</summary><p>Ya, dirancang untuk dokter gigi praktek, termasuk yang bukan spesialis.</p></details>
     </div>
-  `;
-}
+  </div>
+</section>
 
-        case 10: {
-          const pillars = [
-            { t: "Bukti Ilmiah Terbaik", d: "Systematic assessment bukti ilmiah yang relevan secara klinis" },
-            { t: "Keahlian Klinis", d: "Kompetensi dan pengalaman dokter gigi dalam menilai kondisi pasien" },
-            { t: "Preferensi & Kebutuhan Pasien", d: "Kebutuhan perawatan dan preferensi pasien sebagai pusat keputusan" }
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 10 · Evidence-Based Dentistry</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Evidence-Based Dentistry (EBD) — Definisi & Tiga Pilar</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
-
-                <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mb-4">
-                  <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-1">Definisi American Dental Associations</p>
-                  <p class="text-base text-ink leading-15 italic">"Evidence-based dentistry is an approach to oral health care that requires the judicious integration of systematic assessments of clinically relevant scientific evidence, relating to the patient's oral and medical condition and history, with the dentist's clinical expertise and the patient's treatment needs and preferences."</p>
-                  <p class="text-base text-ink leading-15 pt-2">Kedokteran gigi berbasis bukti adalah pendekatan perawatan kesehatan mulut yang membutuhkan integrasi yang bijaksana dari penilaian sistematis terhadap bukti ilmiah yang relevan secara klinis, yang berkaitan dengan kondisi dan riwayat mulut dan medis pasien, dengan keahlian klinis dokter gigi dan kebutuhan serta preferensi perawatan pasien.</p>
-                </div>
-
-                <div class="grid grid-cols-3 gap-3 mb-4">
-                  ${pillars.map((p, idx) => `
-                    <button onclick="activePillarIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activePillarIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-white text-ink border-line hover:border-sage-500'}">
-                      <p class="text-lg font-bold font-display leading-115">${p.t}</p>
-                      <p class="text-sm mt-2 leading-125 ${activePillarIdx === idx ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
-                    </button>
-                  `).join('')}
-                </div>
-
-                <div class="flex items-center justify-between gap-3">
-                  <button onclick="ebdMythsOpen = !ebdMythsOpen; renderCurrentSlide();" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer ${ebdMythsOpen ? 'bg-ink text-white border-ink' : 'bg-paper text-ink border-line hover:border-sage-500'}">
-                    ${ebdMythsOpen ? '▲ Sembunyikan "Yang BUKAN EBD"' : '▼ Tampilkan "Yang BUKAN EBD"'}
-                  </button>
-                </div>
-
-                ${ebdMythsOpen ? `
-                  <div class="mt-3 bg-amber-50 border border-amber-300 rounded-2xl p-4 text-sm text-amber-900 leading-15">
-                    <strong>Evidence Based Dentistry:<br/></strong>- Bukan <em>cookbook</em> yang harus diikuti semua dokter gigi; <br/>- Bukan alat pengendalian biaya pihak ketiga; <br/>- Bukan campur tangan dalam hubungan dokter-pasien.
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-          `;
-        }
-
-        case 11: {
-  const steps = [
-    { t: "The Question", d: "Rumuskan pertanyaan klinis relevan & fokus (format PICO: Population, Intervention, Comparison, Outcome)" },
-    { t: "The Search", d: "Pencarian sistematis bukti terbaik; nilai kekuatan bukti; identifikasi celah pengetahuan" },
-    { t: "The Appraisal", d: "Critical appraisal terhadap validitas bukti (sumber sekunder atau tools CA)" },
-    { t: "The Application", d: "Terapkan hasil ke perawatan pasien: keahlian klinis, preferensi, nilai, keadaan pasien" },
-    { t: "The Evaluation", d: "Nilai outcome kesehatan & outcome yang dilaporkan pasien untuk informasikan perawatan selanjutnya" }
-  ];
-  const cur = steps[activeEbdStepIdx];
-
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · EBD — Lima Langkah Proses</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD — Lima Langkah Proses</h2>
-        <p class="text-lg text-muted mb-6">Menurut Australian Dental Association (2025)</p>
-
-        <!-- 5 KARTU LANGKAH -->
-        <div class="grid grid-cols-5 gap-3 mb-6">
-          ${steps.map((s, idx) => `
-            <button onclick="activeEbdStepIdx=${idx}; renderCurrentSlide();"
-              class="text-left p-4 rounded-2xl border transition cursor-pointer
-                     ${activeEbdStepIdx === idx
-                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
-                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <p class="text-xs font-bold uppercase tracking-wider ${activeEbdStepIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
-                Langkah ${idx + 1}
-              </p>
-              <p class="text-xl font-bold font-display mt-1 leading-snug">${s.t}</p>
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- PANEL DETAIL -->
-        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-6">
-          <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
-          <p class="text-lg text-ink leading-15">${cur.d}</p>
-        </div>
-
-        <!-- HIERARKI BUKTI -->
-        <div class="bg-paper border border-line rounded-2xl p-5">
-          <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">
-            Hierarki bukti (tertinggi → terendah)
-          </p>
-          <p class="text-lg text-muted leading-relaxed">
-            RCT → non-randomized controlled trial → cohort → case-control → cross-over → cross-sectional → case study → konsensus ahli
-          </p>
-        </div>
-      </div>
+<!-- SUPPORT -->
+<section>
+  <div class="wrap">
+    <div class="support">
+      <div class="eyebrow">Butuh bantuan?</div>
+      <h2 style="font-size:1.3rem">Langsung kabari tim kami.</h2>
+      <p>Soal akses, pilihan produk, atau ada pertanyaan setelah beli.</p>
+      <a class="btn" href="https://wa.me/628XXXXXXXXXX" target="_blank" rel="noopener">Chat tim support →</a>
     </div>
-  `;
-}
-          
-case 12: {
-  const steps = [
-    { label: "The Question", content: "PICO: Pasien dewasa dengan karies dentin dalam → tumpatan komposit → tumpatan amalgam → keberhasilan restorasi jangka panjang (survival, komplikasi, kepuasan pasien)" },
-    { label: "The Search", content: "Cari systematic review/RCT tentang survival restorasi komposit vs amalgam pada molar posterior" },
-    { label: "The Appraisal", content: "Nilai validitas SR/RCT (randomisasi adekuat? follow-up cukup? outcome objektif?)" },
-    { label: "The Application", content: "Sesuaikan dengan kondisi kavitas, preferensi pasien (estetika), ketersediaan material, keahlian operator" },
-    { label: "The Evaluation", content: "Evaluasi keberhasilan restorasi pada kontrol berikutnya" }
-  ];
-  const cur = steps[activeCaseStepIdx];
+  </div>
+</section>
 
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · EBD dalam Praktik</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">EBD dalam Praktik — Contoh Kasus</h2>
-        <p class="text-base text-[#ffffff] mb-2">Klik tiap kartu untuk melihat contoh konkret</p>
+<!-- FINAL CTA -->
+<div class="wrap">
+  <div class="final">
+    <h2>Shift berikutnya pasti datang. Lebih enak kalau kepala sudah siap dari sekarang.</h2>
+    <p>Mulai dari Panduan Peresepan Praktek Gigi.</p>
+    <button class="btn" onclick="beli()">Beli Sekarang — Rp 249.000 →</button>
+  </div>
+</div>
 
-        <!-- SKENARIO -->
-        <div class="bg-paper border border-line rounded-2xl px-4 py-3 mb-5">
-          <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-          <p class="text-xl text-ink leading-relaxed">
-            Karies dentin dalam molar pertama mandibula — amalgam vs komposit?
-          </p>
-        </div>
+<footer>© 2025 — Panduan Peresepan untuk Praktek Dokter Gigi. Semua hak dilindungi.</footer>
 
-        <!-- 5 KARTU LANGKAH -->
-        <div class="grid grid-cols-5 gap-3 mb-5">
-          ${steps.map((s, idx) => `
-            <button onclick="activeCaseStepIdx=${idx}; renderCurrentSlide();"
-              class="text-left px-4 py-2 rounded-2xl border transition cursor-pointer
-                     ${activeCaseStepIdx === idx
-                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
-                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <span class="text-xl font-bold font-display mt-1 pl-1 capitalize">- ${s.label}</span>
-              
-            </button>
-          `).join('')}
-        </div>
+<!-- STICKY MOBILE -->
+<div class="sticky">
+  <b>Rp 249.000</b>
+  <button class="btn" onclick="beli()">Beli Sekarang</button>
+</div>
 
-        <!-- PANEL DETAIL -->
-        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6 mb-5">
-          <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.label}</h3>
-          <p class="text-xl text-ink leading-15">${cur.content}</p>
-        </div>
-
-        <!-- PESAN KUNCI -->
-        <div class="bg-ink text-white rounded-2xl p-5">
-          <p class="text-sm font-bold uppercase tracking-wider text-sage-300 mb-1">Pesan Kunci</p>
-          <p class="text-lg leading-relaxed">
-            EBD tidak menghasilkan jawaban tunggal 'selalu A atau selalu B'. EBD menghasilkan keputusan yang terjustifikasi untuk pasien tertentu.
-          </p>
-        </div>
-      </div>
-    </div>
-  `;
-}
-          
-        case 13: {
-  const rows = [
-    ["Judul", "Singkat, akurat, mencerminkan variabel dan desain",
-     "Rumuskan dalam ≤ 15 kata. Pastikan variabel bebas, terikat, dan desain studi langsung terbaca."],
-    ["Latar Belakang", "Signifikansi klinis, celah pengetahuan, kontroversi yang ada",
-     "Jelaskan mengapa penelitian ini penting: data epidemiologi lokal, kesenjangan bukti, atau perdebatan klinis terkini."],
-    ["Rumusan Masalah", "Pertanyaan penelitian spesifik (PICO)",
-     "Tulis satu pertanyaan utama yang bisa dijawab dengan data. Gunakan format PICO agar tajam dan terukur."],
-    ["Tujuan", "Tujuan umum + tujuan khusus yang terukur",
-     "Tujuan umum = arah penelitian. Tujuan khusus = langkah operasional yang bisa dievaluasi keberhasilannya."],
-    ["Hipotesis", "Pernyataan yang dapat diuji (jika applicable)",
-     "Hipotesis nol (H0) vs alternatif (H1). Wajib untuk desain analitik/eksperimental; opsional untuk deskriptif."],
-    ["Metodologi", "Desain, populasi, sampel, kriteria inklusi/eksklusi, instrumen, prosedur, analisis statistik",
-     "Bagian terpanjang. Setiap prosedur harus dapat direplikasi. Jelaskan cara pengambilan sampel dan uji statistik yang dipakai."],
-    ["Aspek Etik", "Informed consent, klirens etik, kerahasiaan, penanganan risiko",
-     "Cantumkan nomor klirens etik, jenis PSP yang dipakai, prosedur anonimisasi, dan penanganan kejadian tidak diinginkan."],
-    ["Anggaran & Jadwal", "Realistis, mencakup sumber daya",
-     "Rinci biaya bahan habis pakai, honor, transportasi. Jadwal dibuat dalam bentuk timeline bulanan yang realistis."],
-    ["Daftar Pustaka", "Sesuai gaya yang ditentukan (Vancouver/ABNT)",
-     "Gunakan manajer referensi (Mendeley/Zotero). Minimal 20 referensi, 70% dari 5 tahun terakhir."]
-  ];
-
-  if (typeof window._propIdx === "undefined") window._propIdx = 0;
-  const cur = rows[window._propIdx];
-
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 13 · Proposal Penelitian</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Proposal Penelitian — Struktur Minimal</h2>
-        <p class="text-lg text-[#ffffff] mb-2">Klik tiap bagian untuk melihat penjelasan</p>
-
-        <!-- GRID 3x3 -->
-        <div class="grid grid-cols-3 gap-3 mb-5">
-          ${rows.map((r, idx) => `
-            <button onclick="window._propIdx=${idx}; renderCurrentSlide();"
-              class="text-left p-4 rounded-2xl border transition cursor-pointer
-                     ${window._propIdx === idx
-                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
-                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold uppercase tracking-wider
-                             ${window._propIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
-                  Bagian ${idx + 1}
-                </span>
-                
-              </div>
-              <p class="text-xl font-bold font-display leading-snug">${r[0]}</p>
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- KARTU PENJELASAN HORIZONTAL -->
-        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5">
-          <div class="grid grid-cols-6 gap-4 items-start">
-            <div class="col-span-3">
-              
-              <h3 class="text-3xl font-extrabold text-ink font-display leading-tight mb-2">${cur[0]}</h3>
-              <p class="text-xl text-ink leading-15">${cur[1]}</p>
-            </div>
-            <div class="col-span-3 bg-white p-4 rounded-2xl border border-sage-300">
-              <p class="text-sm font-semibold uppercase tracking-wider text-sage-700 mb-1">Tips</p>
-              <p class="text-lg text-muted leading-15">${cur[2]}</p>
-            </div>
-            
-            
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-        case 14: {
-  const rows = [
-    ["Deskripsi populasi & subjek",
-     "Jelaskan karakteristik subjek, kelompok rentan (anak, lansia, disabilitas), dan metode rekrutmen yang adil.",
-     "Menulis '<strong>akan dilakukan informed consent</strong>' tanpa menjelaskan siapa yang menyampaikan, kapan, dokumen apa, dan bagaimana kerahasiaan dijaga."],
-    ["Sumber material penelitian",
-     "Sebutkan jenis spesimen (gigi, darah, saliva) atau data rekam medik yang digunakan, serta asal dan izin aksesnya.",
-     "Lupa mencantumkan izin akses dari institusi pemilik rekam medik atau rumah sakit tempat data berasal."],
-    ["Pengaruh protokol penelitian",
-     "Uraikan intervensi, prosedur, durasi, dan apa yang dirasakan subjek selama berpartisipasi.",
-     "Menulis '<strong>penelitian ini tidak berisiko</strong>' tanpa menjelaskan apa yang konkret dilakukan ke subjek."],
-    ["Minimalisasi risiko",
-     "Jelaskan langkah konkret untuk meminimalkan risiko fisik, psikologis, dan sosial subjek.",
-     "Menulis '<strong>risiko diminimalkan</strong>' tanpa menyebut prosedur spesifik — misalnya teknik anestesi, durasi, atau pendampingan."],
-    ["Pernyataan kerahasiaan",
-     "Komitmen menjaga sigilo data: anonimisasi, enkripsi, akses terbatas, dan prosedur penghapusan setelah selesai.",
-     "Menulis '<strong>data akan dijaga kerahasiaannya</strong>' tanpa menjelaskan bagaimana — siapa yang punya akses, di mana disimpan."],
-    ["Pernyataan publikasi",
-     "Komitmen mempublikasikan hasil tanpa memanipulasi data, serta menyebut potensi konflik kepentingan.",
-     "Tidak menyebut siapa yang akan mempublikasikan, di mana, dan bagaimana konflik kepentingan diungkap."],
-    ["Penggunaan data/ hasil penelitian",
-     "Apakah data/spesimen hanya untuk penelitian ini, atau akan disimpan untuk penelitian lanjutan?",
-     "Tidak menjelaskan berapa lama data disimpan, bagaimana dihapus, dan siapa yang bertanggung jawab."],
-    ["Term of responsibility peneliti",
-     "Nama peneliti utama, kontak yang dapat dihubungi, institusi afiliasi, dan penanggung jawab etik.",
-     "Tidak mencantumkan kontak yang dapat dihubungi subjek jika ada pertanyaan atau komplikasi."],
-    ["Dokumen PSP / TCLE yang sesuai",
-     "Jenis formulir: dewasa (TCLE/PSP), anak (TALE + persetujuan orang tua), disabilitas, atau term of donation.",
-     "Menggunakan satu formulir dewasa untuk semua subjek — termasuk anak-anak dan penyandang disabilitas."]
-  ];
-
-  if (typeof window._etikIdx === "undefined") window._etikIdx = 0;
-  const cur = rows[window._etikIdx];
-
-  return `
-    <div class="flex-1 flex flex-col justify-between slide-enter overflow-hidden">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 14 · Item Etik Wajib</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Item Etik yang Wajib Dicantumkan</h2>
-        <p class="text-lg text-muted mb-4">Berdasarkan pedoman klirens etik BRIN dan praktik internasional</p>
-
-        <!-- GRID 3x3 -->
-        <div class="grid grid-cols-3 gap-3 mb-5">
-          ${rows.map((r, idx) => `
-            <button onclick="window._etikIdx=${idx}; renderCurrentSlide();"
-              class="text-left p-4 rounded-2xl border transition cursor-pointer
-                     ${window._etikIdx === idx
-                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
-                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-semibold uppercase tracking-wider
-                             ${window._etikIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
-                  Item ${idx + 1}
-                </span>
-              </div>
-              <p class="text-xl font-bold font-display leading-snug">${r[0]}</p>
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- KARTU PENJELASAN HORIZONTAL -->
-        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5">
-          <div class="grid grid-cols-6 gap-4 items-start">
-            <div class="col-span-3">
-              <h3 class="text-3xl font-extrabold text-ink font-display leading-tight mb-2">${cur[0]}</h3>
-              <p class="text-lg text-ink leading-15">${cur[1]}</p>
-            </div>
-            <div class="col-span-3 bg-white p-4 rounded-2xl border border-sage-300">
-              <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Kesalahan Umum</p>
-              <p class="text-lg text-muted leading-15">${cur[2]}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-        case 15: {
-  const topics = [
-    { t: "Etika Penelitian", q: "Apakah penelitian adil? Apakah anak-anak dilindungi? Siapa yang memberikan persetujuan?" },
-    { t: "Good Clinical Practice", q: "Apakah protokol jelas? Ada pemantauan kejadian tidak diinginkan? Data tercatat akurat?" },
-    { t: "Critical Appraisal", q: "Apakah studi sebelumnya tentang gel fluorida valid? Hasilnya signifikan secara klinis?" },
-    { t: "Evidence Based Dentistry", q: "Apakah rekomendasi sesuai preferensi orang tua dan kondisi sekolah? Feasible?" },
-    { t: "Proposal", q: "Apakah semua di atas tertuang dalam dokumen sistematis yang dapat direview komite etik?" }
-  ];
-  const cur = topics[activeIntegrationIdx];
-
-  return `
-    <div class="flex-1 flex flex-col slide-enter overflow-hidden">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 15 · Integrasi Kelima Topik</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Integrasi Kelima Topik — Studi Kasus</h2>
-        <p class="text-lg text-[#ffffff] mb-2">Klik tiap kartu untuk melihat pertanyaan pemandu</p>
-
-        <!-- SKENARIO -->
-        <div class="bg-paper border border-line rounded-2xl p-5 mb-5">
-          <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Skenario</p>
-          <p class="text-xl text-ink leading-125">
-            Efektivitas gel fluorida topikal baru pada anak usia 6–8 tahun
-          </p>
-        </div>
-
-        <!-- 5 KARTU TOPIK -->
-        <div class="grid grid-cols-5 gap-3 mb-5">
-          ${topics.map((tp, idx) => `
-            <button onclick="activeIntegrationIdx=${idx}; renderCurrentSlide();"
-              class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer
-                     ${activeIntegrationIdx === idx
-                       ? 'bg-sage-600 text-white border-sage-600 shadow-sm'
-                       : 'bg-paper text-ink border-line hover:border-sage-500'}">
-              <p class="text-xs font-bold uppercase tracking-wider
-                        ${activeIntegrationIdx === idx ? 'text-sage-100' : 'text-sage-700'}">
-                Topik ${idx + 1}
-              </p>
-              <p class="text-xl font-bold font-display mt-1 leading-snug">${tp.t}</p>
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- PANEL PERTANYAAN PEMANDU -->
-        <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
-          <p class="text-3xl font-extrabold capitalize tracking-wide text-ink mb-2">${cur.t}
-          </p>
-          <p class="text-lg text-ink leading-125">${cur.q}</p>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-        case 16: {
-  const points = [
-    { t: "Etika bukan formalitas", d: "Tiga prinsip + informed consent adalah syarat mutlak, bukan lampiran" },
-    { t: "GCP adalah standar kualitas", d: "Prinsipnya berlaku untuk semua penelitian klinis, bukan hanya uji obat" },
-    { t: "Critical appraisal bisa dilatih", d: "Validitas → signifikansi → aplikabilitas" },
-    { t: "EBD = bukti + keahlian + pasien", d: "Tidak ada keputusan klinis yang bebas nilai" },
-    { t: "Proposal adalah cermin pemahaman", d: "Proposal lemah = pemahaman kelima topik belum terintegrasi" }
-  ];
-
-  if (typeof window._summaryExpanded === "undefined") window._summaryExpanded = false;
-
-  return `
-    <div class="flex-1 flex flex-col slide-enter overflow-hidden">
-      <div>
-        <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 16 · Ringkasan</p>
-        <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Ringkasan dan Pesan Kunci</h2>
-        <p class="text-lg text-muted mb-6">Lima hal yang harus diingat</p>
-
-        <!-- 5 KARTU PESAN KUNCI -->
-        <div class="grid grid-cols-5 gap-3 mb-6">
-          ${points.map((p, i) => `
-            <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4">
-              <span class="inline-flex w-7 h-7 rounded-full bg-sage-600 text-white text-sm font-bold items-center justify-center">
-                ${i + 1}
-              </span>
-              <p class="text-xl font-extrabold text-ink font-display mt-4 leading-125">${p.t}</p>
-              <p class="text-lg text-muted mt-2 leading-125">${p.d}</p>
-            </div>
-          `).join('')}
-        </div>
-
-        <!-- TOMBOL TUGAS LANJUTAN -->
-        <button onclick="window._summaryExpanded = !window._summaryExpanded; renderCurrentSlide();"
-          class="self-start px-5 py-2.5 rounded-xl text-lg font-semibold border transition cursor-pointer mb-4
-                 ${window._summaryExpanded
-                   ? 'bg-ink text-white border-ink'
-                   : 'bg-red-700 text-white border-line hover:bg-red-900'}">
-          ${window._summaryExpanded ? '▲ Sembunyikan Tugas' : '▼ Tampilkan Tugas'}
-        </button>
-
-        ${window._summaryExpanded ? `
-          <div class="bg-sage-700 border border-sage-300 rounded-2xl p-5 text-xl text-sage-50 leading-relaxed">
-            <strong class="font-semibold">Tugas referat</strong><br/> Susun draf proposal mini (1–2 halaman) untuk pertanyaan klinis sederhana, lalu saling menilai aspek etik & metodologis.
-          </div>
-        ` : ''}
-      </div>
-    </div>
-  `;
-}
-          
-        case 17: {
-          const refs = [
-            "Kementerian Kesehatan RI. Pedoman dan Standar Etik Penelitian dan Pengembangan Kesehatan Nasional.",
-            "ICH. E6(R3) Good Clinical Practice (2025).",
-            "Badan POM RI. Pedoman Cara Uji Klinik yang Baik.",
-            "ADA. Policy Statement 6.8 – Evidence-Based Dentistry (2025).",
-            "Qin D, et al. Teaching critical appraisal and research methodology to dental students and practitioners: A scoping review. J Dent. 2025.",
-            "Batchelor P, et al. Critical appraisal skills for ensuring the quality-of-care provision. Br Dent J. 2025.",
-            "BRIN. Pedoman Pengusulan Klirens Etik Riset."
-          ];
-          return `
-            <div class="flex-1 flex flex-col justify-between slide-enter">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 17 · Daftar Pustaka</p>
-                <h2 class="text-4xl font-extrabold text-ink font-display mb-2 mt-2">Referensi Utama</h2>
-
-                <ul class="space-y-2.5 max-w-4xl">
-                  ${refs.map(r => `
-                    <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-15">
-                      <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
-                      <span>${r}</span>
-                    </li>
-                  `).join('')}
-                </ul>
-
-                <div class="mt-6 bg-sage-700 text-white rounded-2xl p-5 text-center">
-                  <p class="text-2xl font-extrabold uppercase leading-15 font-display">
-                    Terima kasih
-                  </p>
-                </div>
-              </div>
-            </div>
-          `;
-        }
-      }
-    }
-
-    // ==============================
-    // BUILDER BARIS ATAS & FOOTER
-    // ==============================
-    
-function buildSlideFooterNav(s) {
-  const optionsHtml = slides.map((item, idx) => `
-    <option value="${idx}" ${idx === currentSlideIndex ? 'selected' : ''}>
-      ${item.id}. ${item.title}
-    </option>
-  `).join('');
-
-  const presenterControls = isPresenterMode ? `
-    <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
-      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      <span>Catatan Penyaji</span>
-      <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-300 text-sage-700">N</kbd>
-    </button>
-    <span class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-paper border border-line text-sage-800">
-      <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
-      <span>Sync Aktif</span>
-    </span>
-  ` : '';
-
-  return `
-    <div class="mt-4 pt-4 border-t border-line flex items-center justify-between gap-3">
-
-      <!-- KANAN: navigasi + dropdown + nomor slide (satu blok) -->
-      <div class="flex items-center gap-3">
-        <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''}
-          class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-          ← <span class="hidden sm:inline">Sebelumnya</span>
-        </button>
-        <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''}
-          class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
-          <span class="hidden sm:inline">Selanjutnya</span> →
-        </button>
-        <div class="flex items-center gap-2.5">
-          <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide"
-            class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
-            ${optionsHtml}
-          </select>
-          <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-100 border border-sage-200">
-            ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
-          </span>
-        </div>
-      </div>
-      <!-- KIRI: Catatan Penyaji + Sync Aktif -->
-      <div class="flex items-center gap-2">
-        ${presenterControls}
-      </div>
-    </div>
-  `;
-}
-    // ==============================
-    // NAVIGASI & SINKRONISASI
-    // ==============================
-    function broadcastState(payload) {
-      const ts = Date.now();
-      lastSyncTs = ts;
-      const msg = { ...payload, ts };
-      if (syncChannel) { try { syncChannel.postMessage(msg); } catch (e) {} }
-      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(msg)); } catch (e) {}
-    }
-
-    function applySyncState(msg) {
-      if (!msg || typeof msg !== 'object') return;
-      if (typeof msg.ts === 'number' && msg.ts <= lastSyncTs) return;
-      if (msg.type === 'slide' && typeof msg.index === 'number') {
-        if (msg.index >= 0 && msg.index < slides.length) {
-          lastSyncTs = msg.ts || Date.now();
-          if (msg.index !== currentSlideIndex) {
-            currentSlideIndex = msg.index;
-            renderCurrentSlide();
-            scrollToSlideTop();
-          }
-        }
-      }
-    }
-
-    function resyncFromStorage() {
-      try {
-        const raw = localStorage.getItem(SYNC_STORAGE_KEY);
-        if (!raw) return;
-        applySyncState(JSON.parse(raw));
-      } catch (e) {}
-    }
-
-    function scrollToSlideTop() {
-      const viewport = document.getElementById('slideViewport');
-      if (viewport) viewport.scrollTop = 0;
-      const notesBody = document.querySelector('#notesDrawer .overflow-y-auto');
-      if (notesBody) notesBody.scrollTop = 0;
-    }
-
-    function renderCurrentSlide() {
-  const s = slides[currentSlideIndex];
-  const viewport = document.getElementById('slideViewport');
-
-  viewport.innerHTML = `
-    <div class="flex-1 flex flex-col justify-between overflow-hidden">
-      ${renderSlideContent(s.id)}
-    </div>
-    ${buildSlideFooterNav(s)}
-  `;
-
-  document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
-
-  const notesSlideLabel = document.getElementById('notesSlideLabel');
-  if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
-
-  renderNotesPanel();
-}
-
-    function nextSlide() {
-      if (currentSlideIndex < slides.length - 1) {
-        currentSlideIndex++;
-        renderCurrentSlide();
-        scrollToSlideTop();
-        broadcastState({ type: 'slide', index: currentSlideIndex });
-      }
-    }
-
-    function prevSlide() {
-      if (currentSlideIndex > 0) {
-        currentSlideIndex--;
-        renderCurrentSlide();
-        scrollToSlideTop();
-        broadcastState({ type: 'slide', index: currentSlideIndex });
-      }
-    }
-
-    function goToSlide(idx) {
-      if (idx >= 0 && idx < slides.length) {
-        currentSlideIndex = idx;
-        renderCurrentSlide();
-        scrollToSlideTop();
-        broadcastState({ type: 'slide', index: currentSlideIndex });
-      }
-    }
-
-    if (syncChannel) {
-      syncChannel.onmessage = (event) => applySyncState(event.data);
-    }
-    window.addEventListener('storage', (event) => {
-      if (event.key === SYNC_STORAGE_KEY && event.newValue) {
-        try { applySyncState(JSON.parse(event.newValue)); } catch (e) {}
-      }
-    });
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') resyncFromStorage();
-    });
-    window.addEventListener('focus', resyncFromStorage);
-
-    // ==============================
-    // DRAWER CATATAN PENYAJI
-    // ==============================
-    function toggleNotes() {
-      if (!isPresenterMode) return;
-      notesOpen = !notesOpen;
-      const drawer = document.getElementById('notesDrawer');
-      const overlay = document.getElementById('notesOverlay');
-      if (notesOpen) {
-        drawer.classList.remove('translate-x-full');
-        overlay.classList.remove('hidden');
-      } else {
-        drawer.classList.add('translate-x-full');
-        overlay.classList.add('hidden');
-      }
-    }
-function renderNotesPanel() {
-  const s = slides[currentSlideIndex];
-  const body = document.getElementById('notesPanelBody');
-  if (!body) return;
-
-  // Update tab aktif
-  const tabs = { narasi: 'tabNarasi', ringkas: 'tabRingkas', pacing: 'tabPacing' };
-  Object.entries(tabs).forEach(([key, id]) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    if (key === notesTab) {
-      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sage-600 text-white shadow-sm';
-    } else {
-      el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-paper text-muted hover:text-ink border border-line';
-    }
-  });
-
-  // ===== DUMMY PLACEHOLDER PERTANYAAN PEMICU =====
-  // Ganti teks di bawah ini dengan pertanyaan pemicu per slide.
-  // Bisa berupa array (1–3 pertanyaan) atau string tunggal.
-  const promptQuestions = {
-    1:  "Etika bukan pintu masuk yang harus dilewati cepat-cepat. Etika adalah fondasi yang menentukan apakah penelitian kita layak disebut penelitian.",
-    2:  "Urutan ini bukan kebetulan. Setiap topik adalah bekal untuk topik berikutnya. Kalau dilompati, proposalnya akan terlihat jadi tapi tidak bernyawa.",
-    3:  "Satu pelanggaran etik sering kali menyeret prinsip lainnya. Karena itu, informed consent bukan satu-satunya syarat — tapi syarat yang paling terlihat.",
-    4:  "Persetujuan orang tua melindungi anak dari sisi hukum. TALE melindungi anak dari sisi kemanusiaan. Keduanya dibutuhkan.",
-    5:  "Dalam Good Clinical Practice, tidak ada data yang cukup berharga untuk mengorbankan satu manusia. Titik.",
-    6:  "GCP bukan hanya untuk uji klinik besar. Prinsipnya adalah cara kita memperlakukan subjek — dan itu berlaku di semua jenis penelitian.",
-    7:  "Klaim 'terbukti ilmiah' produk pasta gigi baru bermakna kalau kita tahu, studi apa, bagaimana desainnya, dan siapa yang mendanai. Tanpa itu, itu hanya iklan.",
-    8:  "Statistik menjawab 'apakah ini nyata?'. Klinis menjawab 'apakah ini penting?'. Keduanya harus dijawab sebelum praktik berubah.",
-    9:  "Evidence Based Dentistry tidak menghasilkan jawaban tunggal. EBD menghasilkan keputusan yang bisa dipertanggungjawabkan — untuk pasien tertentu, dalam kondisi tertentu.",
-    10: "P — Pasien dewasa dengan risiko atau riwayat periodontitis. I — Scaling rutin (misalnya setiap 6 bulan). C — Tanpa scaling rutin, atau scaling dengan interval lebih panjang. O — Kejadian periodontitis, kedalaman poket, kehilangan tulang alveolar, atau parameter klinis lain. - P harus spesifik: dewasa? dengan diabetes? perokok? — semakin spesifik, semakin tajam pencarian. - I harus jelas: scaling saja, atau scaling + root planing? interval berapa? - C bisa berupa 'tanpa intervensi', 'interval lebih panjang', atau 'perawatan standar'. - O harus terukur: parameter klinis (CAL, BOP, poket) atau outcome pasien (kepuasan, kualitas hidup).",
-    11: "EBD bukan tentang keseragaman keputusan. EBD tentang konsistensi penalaran. Dua dokter bisa berbeda keputusan, asal keduanya bisa mempertanggungjawabkannya.",
-    12: "Judul adalah janji. Metodologi adalah cara menepati janji itu. Kalau keduanya tidak nyambung, proposalnya sudah lemah sebelum dibaca.",
-    13: "Data rekam medik bukan 'data gratis'. Setiap rekam medik adalah amanah dari pasien — dan penelitian wajib menghormati amanah itu.",
-    14: "Proposal yang baik bukan yang formatnya lengkap, tapi yang penalarannya bisa dipertanggungjawabkan. Critical appraisal adalah alat untuk memastikan penalaran itu.",
-    15: "Etika dan GCP bisa dipelajari dalam satu semester. Critical appraisal dan EBD butuh latihan sepanjang karier. Mulailah sekarang — jangan tunggu skripsi.",
-    16: "Slide ini bukan akhir — ini awal dari diskusi yang akan berlanjut di luar kelas.",
-    17: "Tidak ada pertanyaan pemicu untuk Slide 17 — placeholder."
-  };
-
-  if (notesTab === 'narasi') {
-    body.innerHTML = `
-      <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5">
-        <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
-        <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
-      </div>
-    `;
-  } else if (notesTab === 'ringkas') {
-    const rawPrompt = promptQuestions[s.id] ?? "Pertanyaan pemicu belum diisi untuk slide ini.";
-    const promptList = Array.isArray(rawPrompt) ? rawPrompt : [rawPrompt];
-    body.innerHTML = `
-      <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
-        <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
-        <p class="text-sm text-ink leading-15">${s.notes}</p>
-      </div>
-      <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-sm  font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
-        <ul class="text-xs text-muted leading-15 space-y-2">
-          ${promptList.map(q => `
-            <li class="flex items-start gap-2">
-              <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-1.5 shrink-0"></span>
-              <span>${q}</span>
-            </li>
-          `).join('')}
-        </ul>
-      </div>
-    `;
-  } else {
-    body.innerHTML = `
-      <div class="bg-white border border-line rounded-2xl p-4">
-        <p class="text-sm  font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
-        <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
-        <p class="text-xs text-muted leading-15">${s.pacing}</p>
-      </div>
-    `;
+<script>
+  function beli(){
+    // Ganti dengan logika Scalev Anda:
+    // Scalev.checkout.createOrder({ product_id: 'XXX', ... })
+    // atau window.location.href = 'https://checkout.scalev.com/...'
+    alert('Hubungkan tombol ini ke Scalev.checkout.createOrder() atau URL checkout Scalev Anda.');
   }
-}
-    // Shortcut Keyboard
-    document.addEventListener('keydown', (e) => {
-      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-      if (e.key === 'ArrowRight') nextSlide();
-      if (e.key === 'ArrowLeft') prevSlide();
-      if (isPresenterMode && (e.key === 'n' || e.key === 'N')) toggleNotes();
-      if (isPresenterMode && e.key === 'Escape' && notesOpen) toggleNotes();
-      if (notesOpen && (e.key === '1' || e.key === '2' || e.key === '3')) {
-  notesTab = e.key === '1' ? 'narasi' : e.key === '2' ? 'ringkas' : 'pacing';
-  renderNotesPanel();
-}
-    });
-
-    if (isPresenterMode) {
-      toggleNotes();
-    } else {
-      const notesDrawer = document.getElementById('notesDrawer');
-      const notesOverlay = document.getElementById('notesOverlay');
-      if (notesDrawer) notesDrawer.style.display = 'none';
-      if (notesOverlay) notesOverlay.style.display = 'none';
-    }
-
-    renderCurrentSlide();
-    resyncFromStorage();
-  </script>
+</script>
 </body>
 </html>
