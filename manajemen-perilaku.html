@@ -473,7 +473,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                   <p class="mt-4 text-4xl font-medium text-sage-700 font-display">
                     Pada Keberagaman Pasien
                   </p>
-                  <p class="mt-5 text-2xl text-muted leading-relaxed font-hand tracking-normal">
+                  <p class="mt-5 text-2xl text-muted leading-15 font-hand tracking-normal">
                     Pendekatan berpusat pada pasien, empati klinis, dan kerangka <strong class="text-ink">PRACTICE</strong> untuk menghadapi keberagaman pasien di kursi gigi.
                   </p>
                 </div>
@@ -514,8 +514,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
               <div>
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
                   <div>
-                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 2 · Target Sesi</p>
-                    <h2 class="text-5xl font-extrabold text-ink font-display">Capaian Pembelajaran</h2>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 2 · Target Sesi</p>
+                    <h2 class="text-4xl font-extrabold text-ink font-display">Capaian Pembelajaran</h2>
                     <p class="text-xl text-muted mt-2">Setelah sesi ini, mahasiswa mampu:</p>
                   </div>
                   ${isPresenterMode ? `
@@ -547,7 +547,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                           ${item.n}
                         </div>
                         <div class="flex-1 flex flex-wrap items-center justify-between gap-2">
-                          <p class="text-xl text-ink font-medium leading-snug">${item.text}</p>
+                          <p class="text-xl text-ink font-medium leading-125">${item.text}</p>
                           ${showTag ? `<span class="text-sm font-semibold px-2.5 py-0.5 rounded-full bg-sage-200/70 text-sage-800">${item.tag}</span>` : ''}
                         </div>
                       </div>
@@ -570,21 +570,21 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 3 · Urgensi Klinis (Bagian 1)</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Realitas di Kursi Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 3 · Urgensi Klinis (Bagian 1)</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Realitas di Kursi Gigi</h2>
                 
                 <div class="grid grid-cols-4 gap-3 mb-5">
                   ${tabs.map(t => `
-                    <button onclick="activeRealityTab='${t.id}'; renderCurrentSlide();" class="px-4 py-2 rounded-xl text-lg font-semibold border transition cursor-pointer ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400 hover:text-ink'}">
+                    <button onclick="activeRealityTab='${t.id}'; renderCurrentSlide();" class="font-extrabold px-4 py-2 rounded-xl text-lg border transition cursor-pointer ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400 hover:text-ink'}">
                       ${t.label}
-                      <p class="text-base text-muted mt-1 ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400 hover:text-ink'}">${t.title}</p>
+                      <p class="text-base text-muted mt-1 font-normal ${activeRealityTab === t.id ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-400 hover:text-ink'}">${t.title}</p>
                     </button>
                   `).join('')}
                 </div>
                 
                 <div class="bg-sage-50 border border-sage-200 rounded-3xl p-8 mb-5">
                   <h3 class="text-3xl font-extrabold text-ink font-display mb-3">${cur.title}</h3>
-                  <p class="text-xl text-ink leading-relaxed">${cur.body}</p>
+                  <p class="text-lg text-ink leading-15">${cur.body}</p>
                 </div>
                 
               </div>
@@ -604,13 +604,13 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 4 · Urgensi Klinis (Bagian 2)</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Keberagaman Pasien Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 4 · Urgensi Klinis (Bagian 2)</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Mengapa Ini Penting: Keberagaman Pasien Gigi</h2>
 
                 <div class="grid grid-cols-6 gap-6">
                   <div class="col-span-4 space-y-2.5">
                     ${examples.map(pt => `
-                      <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line text-xl text-ink leading-relaxed">
+                      <div class="flex items-start gap-3 p-4 rounded-2xl bg-paper border border-line text-xl text-ink leading-15">
                         <span class="w-2 h-2 rounded-full bg-sage-600 mt-2 shrink-0"></span>
                         <span>${pt}</span>
                       </div>
@@ -634,7 +634,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
                       ${expanded ? `
                         <div class="transition-all duration-300 ease-out">
-                          <p class="text-lg text-muted leading-relaxed">
+                          <p class="text-lg text-muted leading-15">
                             Dari pengalaman Anda sendiri duduk di kursi gigi, atau dari pengalaman kerabat dan teman, hal apa yang paling membuat merasa <strong class="text-ink">aman</strong> — atau justru <strong class="text-ink">tidak nyaman</strong>?
                           </p>
                           <div class="mt-4 pt-3 border-t border-sage-200">
@@ -705,8 +705,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 5 · Kerangka Konsep</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Keberagaman Pasien di Kedokteran Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 5 · Kerangka Konsep</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Keberagaman Pasien di Kedokteran Gigi</h2>
 
                 <div class="grid grid-cols-3 gap-3 mb-5">
                   ${dims.map((row, idx) => {
@@ -722,10 +722,10 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                             ${isActive ? 'Aktif' : 'Klik'}
                           </span>
                         </div>
-                        <h3 class="text-xl font-bold font-display leading-snug mb-1 ${isActive ? 'text-white' : 'text-ink'}">
+                        <h3 class="text-2xl font-bold font-display leading-125 mb-1 ${isActive ? 'text-white' : 'text-ink'}">
                           ${row.d}
                         </h3>
-                        <p class="text-base leading-relaxed m-0 ${isActive ? 'text-sage-50' : 'text-paper'}">
+                        <p class="text-base leading-15 m-0 ${isActive ? 'text-sage-50' : 'text-paper'}">
                           ${row.short}
                         </p>
                       </button>
@@ -735,7 +735,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 flex items-start gap-3">
                   <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Contoh</span>
-                  <div class="text-xl text-ink leading-relaxed">
+                  <div class="text-lg text-ink leading-15">
                     <p class="hidden font-semibold mb-1">${activeCard.d} — ${activeCard.example}</p>
                     <p class="text-ink">${activeCard.detail}</p>
                   </div>
@@ -759,8 +759,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 6 · Pemecahan Masalah</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Solusi Hambatan Komunikasi di Kursi Gigi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 6 · Pemecahan Masalah</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Solusi Hambatan Komunikasi di Kursi Gigi</h2>
 
                 <div class="grid grid-cols-2 gap-2 mb-5">
                   ${barriers.map((b, idx) => `
@@ -769,7 +769,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                         <span class="hidden text-xs font-bold uppercase tracking-wider ${activeBarrierIdx === idx ? 'text-sage-100' : 'text-sage-700'}">Hambatan ${b.n}</span>
                         <span class="hidden text-xs ${activeBarrierIdx === idx ? 'text-white' : 'text-muted'}">Klik</span>
                       </div>
-                      <p class="text-xl font-bold font-display">${b.title}</p>
+                      <p class="text-2xl font-bold font-display">${b.title}</p>
                       <p class="text-lg mt-1.5 leading-[1.5] ${activeBarrierIdx === idx ? 'text-sage-50' : 'text-sage-100'}">${b.desc}</p>
                     </button>
                   `).join('')}
@@ -777,7 +777,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
 
                 <div class="bg-sage-50 border border-sage-200 rounded-2xl p-4 flex items-start gap-3">
                   <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Solusi Cepat</span>
-                  <p class="text-xl text-ink leading-relaxed"><strong class="font-semibold">${active.title}:</strong> ${active.tip}</p>
+                  <p class="text-lg text-ink leading-15"><strong class="font-semibold">${active.title}:</strong> ${active.tip}</p>
                 </div>
               </div>
             </div>
@@ -800,8 +800,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
               <div>
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <div>
-                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 7 · Landasan Perilaku</p>
-                    <h2 class="text-5xl font-extrabold text-ink font-display">Prinsip Manajemen Perilaku Pasien</h2>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 7 · Landasan Perilaku</p>
+                    <h2 class="text-4xl font-extrabold text-ink font-display">Prinsip Manajemen Perilaku Pasien</h2>
                     <p class="text-lg text-muted mt-2"><strong class="text-ink">Pendekatan Kaku</strong> vs. <strong class="text-sage-700">Pendekatan Adaptif</strong>.</p>
                   </div>
                   <div class="hidden inline-flex bg-paper border border-line rounded-xl p-1">
@@ -828,7 +828,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                               <span class="text-[10px] font-bold uppercase tracking-wider $${isActive ? 'text-sage-100' : 'text-sage-400'}">Pendekatan Kaku</span>
                               <span class="hidden text-[10px] $${isActive ? 'text-sage-100' : 'text-sage-400'}">Klik untuk flip</span>
                             </div>
-                            <h3 class="text-xl font-bold font-display leading-snug mb-1 $${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
+                            <h3 class="text-xl font-bold font-display leading-125 mb-1 $${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
                             <p class="text-base leading-[1.5] $${isActive ? 'text-sage-50' : 'text-muted'} italic">
                               Hindari: ${p.kaku}
                             </p>
@@ -840,7 +840,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                               <span class="text-[10px] font-bold uppercase tracking-wider ${isActive ? 'text-sage-100' : 'text-sage-700'}">Pendekatan Adaptif</span>
                               <span class="hidden text-[10px] ${isActive ? 'text-sage-100' : 'text-muted'}">Klik untuk balik</span>
                             </div>
-                            <h3 class="text-xl font-bold font-display leading-snug mb-1 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
+                            <h3 class="text-xl font-bold font-display leading-125 mb-1 ${isActive ? 'text-white' : 'text-ink'}">${p.title}</h3>
                             <p class="text-base leading-[1.5] ${isActive ? 'text-sage-50' : 'text-ink'}">
 
                               ${p.adaptif}
@@ -875,8 +875,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 8 · Kerangka Inti</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Strategi Komunikasi Adaptif: PRACTICE</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 8 · Kerangka Inti</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Strategi Komunikasi Adaptif: PRACTICE</h2>
 
                 <div class="grid grid-cols-8 gap-4 mb-6">
                   ${keys.map(item => `
@@ -897,7 +897,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                       <p class="text-xl italic text-sage-800 font-medium">${cur.trans}</p>
                     </div>
                   </div>
-                  <p class="text-xl text-ink leading-relaxed mb-4">${cur.desc}</p>
+                  <p class="text-xl text-ink leading-15 mb-4">${cur.desc}</p>
                   <div class="bg-white border border-sage-200 rounded-2xl p-4">
                     <p class="text-sm font-medium uppercase tracking-wider text-sage-700 mb-1">Contoh</p>
                     <p class="text-xl font-hand text-ink font-bold">${cur.ex}</p>
@@ -985,8 +985,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
               <div>
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
                   <div>
-                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 9 · Penutup Sesi 1</p>
-                    <h2 class="text-5xl font-extrabold text-ink font-display">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 9 · Penutup Sesi 1</p>
+                    <h2 class="text-4xl font-extrabold text-ink font-display">Komunikasi Lintas Budaya di Kedokteran Gigi</h2>
                   </div>
                   <div class="flex items-center gap-2">
                     <span class="px-3 py-1 rounded-full bg-sage-100 border border-sage-200 text-sm font-bold text-sage-800">${activeCulturePoint + 1} <span class="text-muted font-normal">/ 6</span></span>
@@ -1000,11 +1000,11 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                       const isActive = activeCulturePoint === idx;
                       return `
                         <button onclick="activeCulturePoint=${idx}; renderCurrentSlide();"
-                          class="w-full text-left flex items-start gap-3 px-4 py-3 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 border-sage-600 text-white shadow-sm' : 'bg-paper border-line text-ink hover:border-sage-400'}">
+                          class="w-full text-left flex items-start gap-3 px-4 py-2 rounded-2xl border transition cursor-pointer ${isActive ? 'bg-sage-600 border-sage-600 text-white shadow-sm' : 'bg-paper border-line text-ink hover:border-sage-400'}">
                           <span class="w-7 h-7 rounded-full text-sm font-bold flex items-center justify-center shrink-0 mt-0.5 ${isActive ? 'bg-white text-sage-700' : 'bg-sage-100 text-sage-800'}">${idx + 1}</span>
                           <div class="flex-1 min-w-0">
-                            <p class="text-lg font-bold font-display leading-snug ${isActive ? 'text-white' : 'text-ink'}">${pt.title}</p>
-                            <p class="text-sm leading-relaxed mt-0.5 ${isActive ? 'text-sage-100' : 'text-muted'}">${pt.desc}</p>
+                            <p class="text-lg font-bold font-display leading-125 ${isActive ? 'text-white' : 'text-ink'}">${pt.title}</p>
+                            <p class="text-sm leading-15 mt-0.5 ${isActive ? 'text-sage-100' : 'text-muted'}">${pt.desc}</p>
                           </div>
                         </button>
                       `;
@@ -1017,7 +1017,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                       <div>
                         <span class="inline-flex px-2.5 py-1 rounded-full text-[10px] font-bold bg-sage-600 text-white mb-3">Poin ${activeCulturePoint + 1}</span>
                         <h3 class="text-lg font-bold text-ink font-display mb-2">${activePoint.title}</h3>
-                        <p class="text-sm text-muted leading-relaxed mb-3">${activePoint.detail}</p>
+                        <p class="text-sm text-muted leading-15 mb-3">${activePoint.detail}</p>
                         <div class="bg-white border border-sage-200 rounded-2xl p-3">
                           <p class="text-[10px] font-bold uppercase tracking-wider text-sage-700 mb-1">Contoh Kalimat</p>
                           <p class="text-base italic text-ink leading-[1.5] font-hand">${activePoint.example}</p>
@@ -1029,7 +1029,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                     <div class="bg-white border border-line rounded-2xl p-4">
                       <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold bg-sage-100 text-sage-800 mb-2">${activePoint.context.badge}</span>
                       <h4 class="text-sm font-bold text-ink font-display mb-1">${activePoint.context.title}</h4>
-                      <p class="text-xs text-muted leading-relaxed">${activePoint.context.body}</p>
+                      <p class="text-xs text-muted leading-15">${activePoint.context.body}</p>
                     </div>
                   </div>
 
@@ -1041,10 +1041,10 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                       </div>
                       ${activeCultureTab === 'high' ? `
                         <h4 class="text-sm font-bold text-ink font-display mb-1">Komunikasi Tidak Langsung</h4>
-                        <p class="text-xs text-muted leading-relaxed">Pasien cenderung mengangguk demi kesopanan meski belum paham atau belum setuju. Gali dengan pertanyaan terbuka: <em class="text-ink font-medium">“Apakah ada hal yang mengkhawatirkan?”</em></p>
+                        <p class="text-xs text-muted leading-15">Pasien cenderung mengangguk demi kesopanan meski belum paham atau belum setuju. Gali dengan pertanyaan terbuka: <em class="text-ink font-medium">“Apakah ada hal yang mengkhawatirkan?”</em></p>
                       ` : `
                         <h4 class="text-sm font-bold text-ink font-display mb-1">Komunikasi Eksplisit</h4>
-                        <p class="text-xs text-muted leading-relaxed">Pasien menyampaikan penolakan atau pertanyaan secara langsung dan jelas. Tetap pastikan ruang aman agar keputusan berdasarkan pemahaman medis yang akurat.</p>
+                        <p class="text-xs text-muted leading-15">Pasien menyampaikan penolakan atau pertanyaan secara langsung dan jelas. Tetap pastikan ruang aman agar keputusan berdasarkan pemahaman medis yang akurat.</p>
                       `}
                     </div>
                   </div>
@@ -1053,7 +1053,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 <!-- Footer bar: Cultural Humility -->
                 <div class="hidden mt-4 bg-ink text-white rounded-2xl px-5 py-3 flex items-center gap-3">
                   <span class="text-2xl">🤝</span>
-                  <p class="text-sm leading-relaxed">
+                  <p class="text-sm leading-15">
                     <strong class="text-sage-300">Cultural humility</strong> adalah sikap belajar seumur hidup dari setiap pasien — bukan sertifikat yang bisa diraih dalam satu kuliah.
                   </p>
                 </div>
@@ -1141,8 +1141,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 10 · Awal Sesi 2 (Menit 50–58)</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-6">Komunikasi dengan Pasien Disabilitas</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 10 · Awal Sesi 2 (Menit 50–58)</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-6">Komunikasi dengan Pasien Disabilitas</h2>
 
                 <!-- Tab kategori dengan ikon -->
                 <div class="flex flex-wrap gap-2 mb-5">
@@ -1163,7 +1163,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                         <span class="text-3xl">${cur.icon}</span>
                       <h3 class="text-4xl font-extrabold text-ink font-display mb-3">${cur.title}</h3>
                       </div>
-                      <p class="text-xl text-ink leading-relaxed">${cur.body}</p>
+                      <p class="text-xl text-ink leading-15">${cur.body}</p>
                     </div>
                     <div class="mt-6 pt-4 border-t border-sage-200">
                       <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Prinsip Kunci</p>
@@ -1181,7 +1181,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                       </div>
                       <ul class="space-y-1.5">
                         ${cur.tips.map(tip => `
-                          <li class="flex items-start gap-2 text-base text-ink leading-relaxed">
+                          <li class="flex items-start gap-2 text-base text-ink leading-15">
                             <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
                             <span>${tip}</span>
                           </li>
@@ -1195,7 +1195,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                         <span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">!</span>
                         <p class="text-sm font-bold uppercase tracking-wider text-red-700">Kesalahan Umum</p>
                       </div>
-                      <p class="text-base text-red-900 leading-relaxed">
+                      <p class="text-base text-red-900 leading-15">
                         <strong class="text-red-700">Berbicara kepada pendamping, bukan kepada pasien</strong> — atau bicara terlalu cepat pada pasien disabilitas intelektual, dan langsung menyentuh tanpa izin.
                       </p>
                     </div>
@@ -1259,8 +1259,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
               <div>
                 <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
                   <div>
-                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 11 · De-Eskalasi & Simulasi</p>
-                    <h2 class="text-5xl font-extrabold text-ink font-display mb-6">Manajemen Perilaku dalam Situasi Sulit</h2>
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 11 · De-Eskalasi & Simulasi</p>
+                    <h2 class="text-4xl font-extrabold text-ink font-display mb-6">Manajemen Perilaku dalam Situasi Sulit</h2>
                   </div>
                   <div class="inline-flex bg-paper border border-line rounded-xl p-1">
                     <button onclick="slide11Mode='langkah'; renderCurrentSlide();" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${slide11Mode === 'langkah' ? 'bg-sage-600 text-white shadow-sm' : 'text-muted hover:text-ink'}">7 Langkah</button>
@@ -1277,7 +1277,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                           <button onclick="activeDeescalationStep=${i}; renderCurrentSlide();"
                             class="text-left w-full flex items-start gap-3 px-3.5 py-2.5 rounded-xl border transition cursor-pointer ${isActive ? 'bg-sage-600 border-sage-600 text-white shadow-sm' : 'bg-paper border-line text-ink hover:border-sage-400'}">
                             <span class="w-7 h-7 rounded-full text-base font-bold flex items-center justify-center shrink-0 mt-0.5 ${isActive ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${i + 1}</span>
-                            <span class="text-lg leading-snug">
+                            <span class="text-lg leading-125">
                               <strong class="${isActive ? 'text-white' : 'text-ink'}">${s.title}</strong>
                               <span class="${isActive ? 'text-sage-100' : 'text-paper'}"> — ${s.desc}</span>
                             </span>
@@ -1311,7 +1311,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                       <div>
                         <span class="inline-flex px-2.5 py-1 rounded-full text-sm font-bold bg-sage-200 text-sage-800 mb-3">Aktivitas Role-Play</span>
                         <h3 class="text-lg font-bold text-ink font-display">Skenario 3 Menit</h3>
-                        <p class="text-xs text-muted mt-2 leading-relaxed">
+                        <p class="text-xs text-muted mt-2 leading-15">
                           1 mahasiswa berperan sebagai <strong class="text-ink">pasien</strong> yang menolak membuka mulut sambil marah. 1 mahasiswa berperan sebagai <strong class="text-ink">dokter gigi</strong> yang melakukan de-eskalasi.
                         </p>
                       </div>
@@ -1334,11 +1334,11 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 12 · Diskusi Kelompok (5 Menit)</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Studi Kasus 1: Hambatan Bahasa & Budaya</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 12 · Diskusi Kelompok (5 Menit)</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Studi Kasus 1: Hambatan Bahasa & Budaya</h2>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5 mb-5">
-                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Kasus</p>
+                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Kasus</p>
                   <p class="text-lg text-ink leading-[1.5]">
                     Seorang pasien lansia dari daerah dengan bahasa daerah sebagai bahasa ibu datang dengan keluhan sakit gigi berdenyut sejak seminggu. Ia hanya didampingi cucunya yang masih remaja. Pasien tampak cemas, menunduk, dan hanya menjawab singkat. Dokter gigi berbicara cepat dalam bahasa Indonesia dengan istilah <strong class="text-ink">'ekstraksi'</strong>, <strong class="text-ink">'anestesi lokal'</strong>, dan <strong class="text-ink">'pasca-operasi'</strong>. Pasien mengangguk tetapi tampak bingung.
                   </p>
@@ -1377,11 +1377,11 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 13 · Analisis Trauma-Informed Care</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Studi Kasus 2: Pasien dengan Disabilitas & Stigma</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 13 · Analisis Trauma-Informed Care</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Studi Kasus 2: Pasien dengan Disabilitas & Stigma</h2>
 
                 <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5 mb-5">
-                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Kasus</p>
+                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Kasus</p>
                   <p class="text-lg text-ink leading-[1.5]">
                     Seorang pasien dengan disabilitas intelektual datang untuk kontrol rutin dan pembersihan karang gigi. Ia tampak gelisah, menutup mulut rapat, dan menolak duduk di kursi gigi. Pendampingnya mengatakan pasien takut karena pengalaman sebelumnya pernah dipaksa membuka mulut dan dipegang kepalanya dengan kuat. Tenaga kesehatan sebelumnya melabeli pasien <strong class="text-ink">'tidak kooperatif'</strong> dan mencatatnya di rekam medis.
                   </p>
@@ -1459,8 +1459,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 15 · Intisari</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Rangkuman</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 15 · Intisari</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Rangkuman</h2>
 
                 <div class="grid grid-cols-4 gap-3 mb-5">
                   ${pillars.map((p, idx) => {
@@ -1479,7 +1479,7 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
                 ${activePillar ? `
                   <div class="bg-sage-50 border border-sage-500 rounded-2xl p-4 mb-4 flex items-start gap-3">
                     <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-base font-bold shrink-0">Detail</span>
-                    <div class="text-xl text-ink leading-relaxed">
+                    <div class="text-xl text-ink leading-15">
                       <p class="text-2xl font-extrabold mb-1">${activePillar.label} — ${activePillar.title}</p>
                       <p class="text-muted">${activePillar.detail}</p>
                     </div>
@@ -1579,12 +1579,12 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 17 · Daftar Pustaka</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Referensi</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 17 · Daftar Pustaka</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Referensi</h2>
 
                 <ul class="space-y-2.5 max-w-4xl">
                   ${refs.map(r => `
-                    <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-relaxed">
+                    <li class="flex items-start gap-3 p-3 rounded-xl bg-paper border border-line text-sm text-ink leading-15">
                       <span class="w-1.5 h-1.5 rounded-full bg-sage-600 mt-2 shrink-0"></span>
                       <span>${r}</span>
                     </li>
@@ -1599,8 +1599,8 @@ let slide11AllShown = false;      // toggle "tampilkan semua"
           return `
             <div class="flex-1 flex flex-col justify-between slide-enter">
               <div>
-                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-1">Slide 14 · Kesadaran Diri</p>
-                <h2 class="text-5xl font-extrabold text-ink font-display mb-10">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Slide 14 · Kesadaran Diri</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-10">Refleksi Diri & Bias untuk Mahasiswa Semester 1</h2>
 
                 <div class="grid grid-cols-2 gap-5">
                   <div class="space-y-3">
@@ -1939,11 +1939,11 @@ function renderNotesPanel() {
     body.innerHTML = `
       <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
         <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
-        <p class="text-sm text-ink leading-relaxed">${s.notes}</p>
+        <p class="text-sm text-ink leading-15">${s.notes}</p>
       </div>
       <div class="bg-white border border-line rounded-2xl p-4">
         <p class="text-sm font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
-        <p class="text-xs text-muted leading-relaxed">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
+        <p class="text-xs text-muted leading-15">Gunakan ringkasan ini sebagai pengingat cepat saat presentasi berjalan.</p>
       </div>
     `;
   } else {
@@ -1951,7 +1951,7 @@ function renderNotesPanel() {
       <div class="bg-white border border-line rounded-2xl p-4">
         <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
         <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
-        <p class="text-xs text-muted leading-relaxed">${s.pacing}</p>
+        <p class="text-xs text-muted leading-15">${s.pacing}</p>
       </div>
     `;
   }
