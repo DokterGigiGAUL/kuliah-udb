@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubungan Komposisi, Struktur, Proses, Manipulasi, dan Sifat Material</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nothing+You+Could+Do&display=swap" rel="stylesheet">
+
+  <style type="text/tailwindcss">
+    @import "tailwindcss";
+
+    @theme {
+      --color-sage-50: #F4F7F4;
+      --color-sage-100: #EEF3EF;
+      --color-sage-200: #DAE4DC;
+      --color-sage-300: #B8CBBB;
+      --color-sage-500: #7C9A82;
+      --color-sage-600: #6B8E76;
+      --color-sage-700: #52705B;
+      --color-sage-800: #3D5444;
+      --color-ink: #111111;
+      --color-muted: #4A4F4B;
+      --color-line: #E2E6E1;
+      --color-paper: #fafafa;
+
+      --font-sans: "Inter", "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+      --font-display: "Inter Tight", "Inter", sans-serif;
+      --font-hand: "Nothing You Could Do", cursive;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --leading-115: 1.15;
+      --leading-125: 1.25;
+      --leading-15: 1.5;
+
+      --spacing-stage-w: 1280px;
+      --spacing-stage-h: 720px;
+      --animate-slide-enter: fadeSlideIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+      @keyframes fadeSlideIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+    }
+
+    @layer base {
+      html, body { height: 100%; margin: 0; }
+      body { @apply font-display bg-black text-ink antialiased overflow-hidden; }
+      h1, h2, h3, h4 { font-family: var(--font-display); }
+      h1, h2 { font-weight: 800; }
+    }
+
+    @layer components {
+      #stageWrap { @apply fixed inset-0 flex items-center justify-center; }
+      #slideViewport {
+        width: var(--spacing-stage-w);
+        height: var(--spacing-stage-h);
+        @apply bg-white border border-line rounded-[24px] shadow-[0_1px_2px_rgba(0,0,0,0.04)] px-10 py-8 flex flex-col justify-between relative overflow-hidden origin-center shrink-0;
+      }
+      #slideViewport::-webkit-scrollbar { width: 0; height: 0; }
+      .slide-enter { animation: var(--animate-slide-enter); }
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CFD6CF; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9FB0A2; }
+  </style>
+</head>
+<body>
+
+  <div class="fixed top-0 left-0 right-0 h-1 bg-line z-50">
+    <div id="progressBar" class="h-full bg-sage-600 transition-all duration-300 ease-out" style="width: 7.69%;"></div>
+  </div>
+
+  <div id="stageWrap">
+    <div id="slideViewport"></div>
+  </div>
+
+  <!-- Drawer Catatan Penyaji -->
+  <aside id="notesDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[460px] bg-white border-l border-line shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-sage-50">
+      <div>
+        <h3 class="text-sm font-bold text-ink font-display">Catatan Penyaji</h3>
+        <p id="notesSlideLabel" class="text-xs text-sage-800 mt-0.5">Slide 1 · 3 menit</p>
+      </div>
+      <button onclick="toggleNotes()" class="p-2 rounded-xl text-muted hover:bg-sage-200/60 hover:text-ink transition cursor-pointer" aria-label="Tutup catatan penyaji">✕</button>
+    </div>
+
+    <div class="px-4 pt-3 pb-2 flex gap-1.5 border-b border-line bg-white">
+      <button onclick="notesTab='narasi'; renderNotesPanel();" id="tabNarasi" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Narasi Lengkap</button>
+      <button onclick="notesTab='ringkas'; renderNotesPanel();" id="tabRingkas" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Ringkasan</button>
+      <button onclick="notesTab='pacing'; renderNotesPanel();" id="tabPacing" class="flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">Pacing</button>
+    </div>
+
+    <div class="p-5 overflow-y-auto flex-1">
+      <div id="notesPanelBody"></div>
+    </div>
+
+    <div class="px-5 py-3 border-t border-line bg-paper text-sm text-muted">
+      <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">N</kbd> buka/tutup ·
+      <kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">1</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">2</kbd>/<kbd class="px-1.5 py-0.5 bg-white border border-line rounded text-ink font-mono">3</kbd> ganti tab
+    </div>
+  </aside>
+
+  <div id="notesOverlay" onclick="toggleNotes()" class="fixed inset-0 bg-ink/20 backdrop-blur-[1px] z-40 hidden sm:hidden"></div>
+
+  <script>
+    // ==============================
+    // DATA 13 SLIDE & CATATAN PENYAJI
+    // ==============================
+    const slides = [
+      { id: 1, title: "Cover Presentasi", session: "Sesi 1", duration: "3 menit", timeRange: "Menit 0–3",
+        notes: "Buka dengan menegaskan bahwa kelima komponen (komposisi, struktur, proses, manipulasi, sifat) adalah satu rantai sebab-akibat, bukan lima topik terpisah.",
+        pacing: "3 menit pertama untuk overview dan kontrak belajar.",
+        narasi: `Selamat pagi, teman-teman semester satu. Hari ini kita akan membahas topik yang mungkin terdengar abstrak di awal, tetapi sebenarnya menjadi fondasi seluruh praktik kedokteran gigi Anda. Coba bayangkan: Anda sedang menumpat gigi pasien dengan resin komposit. Anda mencampur, menyinari, lalu pasien pulang. Apakah Anda tahu apa yang terjadi di dalam material itu? Bagaimana komposisi menentukan strukturnya, bagaimana struktur menentukan sifatnya, dan bagaimana manipulasi Anda di kursi gigi bisa mengubah semuanya? Itulah yang akan kita pelajari hari ini. Kelima komponen ini saling mengunci — perubahan pada satu komponen akan memengaruhi yang lain. Jadi jangan hafal per topik; pahami alurnya.` },
+
+      { id: 2, title: "Capaian Pembelajaran", session: "Sesi 1", duration: "3 menit", timeRange: "Menit 3–6",
+        notes: "Tekankan poin 1 (hubungan timbal balik) dan poin 5 (evaluasi pengaruh manipulasi). Keduanya adalah inti sesi ini.",
+        pacing: "Tunjukkan fokus pada poin 1 dan 5; minta mahasiswa mencatat pertanyaan pemantik.",
+        narasi: `Ada lima capaian pembelajaran. Poin pertama — menjelaskan hubungan timbal balik antara komposisi, struktur, proses, manipulasi, dan sifat — adalah inti sesi hari ini. Poin kelima — mengevaluasi pengaruh manipulasi terhadap sifat akhir — adalah yang paling praktis dan akan Anda pakai di klinik. Saya juga ingin Anda memperhatikan pertanyaan pemantik di kanan: mengapa dua bahan dengan komposisi sama bisa memiliki sifat berbeda? Ini akan menjadi benang merah seluruh perkuliahan.` },
+
+      { id: 3, title: "Kerangka Besar", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 6–12",
+        notes: "Tunjukkan diagram alur: Komposisi → Struktur → Proses → Manipulasi → Sifat. Tekankan bahwa kelimanya tidak berdiri sendiri.",
+        pacing: "Klik tiap kartu komponen satu per satu; 45 detik per kartu. Akhiri dengan kartu 'Kunci'.",
+        narasi: `Perhatikan alurnya. Komposisi adalah jenis dan proporsi bahan penyusun. Struktur adalah susunan atom dan molekulnya. Proses adalah tahapan di pabrik. Manipulasi adalah perlakuan di klinik. Dan sifat adalah hasil akhir yang dirasakan pasien. Sekarang perhatikan panahnya: komposisi menentukan struktur, struktur menentukan sifat, tetapi proses dan manipulasi juga memengaruhi struktur akhir. Artinya, manipulasi yang salah dapat merusak sifat material meskipun komposisi dan proses pabrik sudah benar. Itu pesan kunci slide ini.` },
+
+      { id: 4, title: "Komposisi", session: "Sesi 1", duration: "7 menit", timeRange: "Menit 12–19",
+        notes: "Komposisi = jenis dan proporsi bahan penyusun. Tunjukkan tabel lima material umum dan komponen kuncinya.",
+        pacing: "Klik tiap kartu komponen; lalu bahas tabel material satu per satu. Tekankan rasio filler/matriks.",
+        narasi: `Komposisi adalah jenis dan proporsi bahan penyusun material. Di kedokteran gigi, komponen umumnya meliputi matriks, pengisi atau filler, inisiator, akselerator, pigmen, dan aditif. Perhatikan tabel di kanan: resin komposit tersusun dari Bis-GMA, TEGDMA, dan filler silika; GIC dari kaca fluoroaluminosilikat dan asam poliakrilat; amalgam dari perak, timah, tembaga, dan merkuri. Yang perlu Anda ingat: proporsi komponen — misalnya rasio filler terhadap matriks — sangat menentukan sifat akhir. Resin komposit dengan filler lebih banyak dan halus akan lebih keras dan lebih tahan aus.` },
+
+      { id: 5, title: "Struktur", session: "Sesi 1", duration: "7 menit", timeRange: "Menit 19–26",
+        notes: "Struktur = susunan atom/molekul dan fase. Empat jenis: kristalin, amorf, polimer, komposit. Tekankan skala struktur.",
+        pacing: "Klik tiap kartu struktur; lalu bahas skala atomik hingga makrostruktur.",
+        narasi: `Struktur adalah susunan atom, molekul, dan fase penyusun material. Ada empat jenis yang perlu Anda kenal. Kristalin — susunan atom teratur, umumnya kuat tetapi getas, seperti logam dan keramik. Amorf — susunan tidak teratur, seperti kaca dan resin, transparan dan isotropik. Polimer — rantai panjang; yang cross-linked lebih kaku dan stabil. Komposit — gabungan dua fase atau lebih untuk sifat sinergis. Perhatikan juga skala struktur: atomik, molekuler, mikrostruktur, dan makrostruktur. Contohnya, resin komposit dengan filler lebih banyak dan halus memiliki struktur lebih padat, sehingga kekerasan dan kekuatan ausnya meningkat.` },
+
+      { id: 6, title: "Proses", session: "Sesi 1", duration: "6 menit", timeRange: "Menit 26–32",
+        notes: "Proses = tahapan di pabrik. Tekankan bahwa proses pabrik yang baik tidak menjamin hasil klinis baik jika manipulasi salah.",
+        pacing: "Bahas lima tahapan proses; lalu tunjukkan alur contoh resin komposit.",
+        narasi: `Proses adalah tahapan di pabrik yang mengubah komposisi menjadi struktur akhir. Lima tahapan umum: polimerisasi, sintering, pencampuran dan penggilingan, pengerasan atau setting, serta sterilisasi dan pengemasan. Perhatikan contoh alur resin komposit di kanan: monomer, filler, dan inisiator dicampur dan digiling, lalu dipolimerisasi di pabrik, hingga menjadi material siap pakai. Tetapi ingat catatan di bawah: proses pabrik yang baik tidak menjamin hasil klinis baik jika manipulasi di klinik salah.` },
+
+      { id: 7, title: "Manipulasi", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 32–40",
+        notes: "Manipulasi = perlakuan saat penggunaan. Tekankan enam faktor kritis dan tabel kesalahan umum.",
+        pacing: "Klik tiap kartu faktor kritis; lalu bahas tabel kesalahan satu per satu. Tekankan 'ikuti instruksi pabrik'.",
+        narasi: `Manipulasi adalah perlakuan saat penggunaan — mencakup pencampuran, rasio, waktu, suhu, dan teknik aplikasi. Enam faktor kritis: rasio bubuk-cairan, waktu pencampuran, suhu dan kelembapan, waktu kerja, teknik penyinaran, dan penyimpanan. Perhatikan tabel kesalahan di kanan. Rasio bubuk-cairan terlalu tinggi menurunkan kekuatan dan mempercepat setting. Pencampuran kurang homogen membuat kekuatan tidak merata. Penyinaran kurang membuat derajat konversi rendah dan monomer sisa tinggi. Kontaminasi air atau saliva menurunkan kekuatan dan adhesi. Penyimpanan salah membuat material kedaluwarsa. Pesan kuncinya: selalu ikuti instruksi pabrik — manipulasi adalah bagian dari performa material.` },
+
+      { id: 8, title: "Sifat Biologis", session: "Sesi 1", duration: "8 menit", timeRange: "Menit 40–48",
+        notes: "Sifat biologis = respons jaringan tubuh. Empat aspek: biokompatibilitas, sitotoksisitas, iritasi/sensitisasi, korosi/degradasi.",
+        pacing: "Klik tiap kartu aspek; lalu bahas mengapa penting dan uji biologis umum.",
+        narasi: `Sifat biologis adalah respons jaringan tubuh terhadap material — sangat penting untuk biokompatibilitas. Empat aspek: biokompatibilitas, artinya tidak toksik dan tidak iritatif; sitotoksisitas, kemampuan merusak sel yang diuji in vitro; iritasi dan sensitisasi, reaksi lokal atau alergi sistemik; serta korosi dan degradasi, pelepasan ion logam atau degradasi polimer. Mengapa penting? Karena material yang secara mekanis kuat tetapi tidak biokompatibel tetap tidak layak digunakan. Contohnya, monomer sisa pada resin komposit dapat menyebabkan iritasi pulpa, dan pelepasan ion dari amalgam dapat memicu reaksi jaringan.` },
+
+      { id: 9, title: "Macam & Komposisi", session: "Sesi 1", duration: "9 menit", timeRange: "Menit 48–57",
+        notes: "Tabel lima material: komposisi, sifat utama, cara manipulasi. Tekankan 'jendela manipulasi' optimal tiap material.",
+        pacing: "Bahas tabel baris per baris; minta mahasiswa menyebut satu kesalahan manipulasi tiap material.",
+        narasi: `Slide ini merangkum lima material utama. Resin komposit: komposisinya Bis-GMA, TEGDMA, filler silika, dan kamferokuinon; sifatnya estetik dan sensitif teknik; manipulasi dengan aplikasi bertahap dan light-cure 20–40 detik. GIC: kaca fluoroaluminosilikat dan asam poliakrilat; adhesif ke dentin dan melepas fluoride; manipulasi dengan rasio sesuai dan aduk cepat. Amalgam: perak, timah, tembaga, merkuri; kuat tekan tinggi tetapi tidak estetik; manipulasi dengan triturasi sesuai rasio dan kondensasi. Semen Zn-fosfat: ZnO dan H₃PO₄; kekuatan sedang dan iritatif awal; aduk di atas slab dingin. Gips: CaSO₄·½H₂O; mudah dibentuk tetapi ekspansi setting; rasio air-bubuk tepat dan tuang segera. Setiap material memiliki jendela manipulasi optimal — di luar itu sifat akhir menurun.` },
+
+      { id: 10, title: "Sintesis", session: "Sesi 1", duration: "5 menit", timeRange: "Menit 57–62",
+        notes: "Rangkuman hubungan kelima komponen + implikasi klinis. Tekankan bahwa kesalahan manipulasi = perubahan struktur = perubahan sifat.",
+        pacing: "Tunjukkan diagram alur vertikal; lalu bahas empat implikasi klinis.",
+        narasi: `Mari kita rangkum. Komposisi menentukan struktur; struktur menentukan sifat. Proses pabrik dan manipulasi klinik memengaruhi struktur akhir, sehingga memengaruhi sifat fisik, mekanik, dan biologis. Implikasi klinisnya: pilih material sesuai kebutuhan sifat; ikuti instruksi pabrik; pertimbangkan biokompatibilitas, bukan hanya sifat mekanis; dan ingat bahwa kesalahan manipulasi sama dengan perubahan struktur yang sama dengan perubahan sifat.` },
+
+      { id: 11, title: "Penutup & Diskusi", session: "Sesi 1", duration: "4 menit", timeRange: "Menit 62–66",
+        notes: "Tiga pertanyaan diskusi. Minta mahasiswa menjawab satu per satu secara lisan; beri apresiasi.",
+        pacing: "2 menit untuk diskusi, 2 menit untuk penutup dan tugas.",
+        narasi: `Sekarang saya ingin mendengar refleksi Anda. Pertama: bagaimana Anda menjelaskan hubungan komposisi–struktur–sifat kepada pasien? Kedua: berikan contoh kesalahan manipulasi yang mengubah sifat biologis material. Ketiga: mengapa material dengan sifat mekanis tinggi belum tentu menjadi pilihan utama? Diskusikan dengan teman di sebelah Anda selama dua menit.` },
+
+      { id: 12, title: "Referensi Bahan Kajian", session: "Sesi 1", duration: "2 menit", timeRange: "Menit 66–68",
+        notes: "Tiga referensi bahan kajian: AFD-SRC-MP-0177, AFD-SRC-MP-0181, AFD-SRC-MP-0183.",
+        pacing: "Sesi selesai. Ingatkan mahasiswa membaca referensi sebelum pertemuan berikutnya.",
+        narasi: `` }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isPresenterMode = urlParams.get('role') === 'presenter';
+    const SYNC_CHANNEL_NAME = 'deck-sync';
+    const SYNC_STORAGE_KEY = 'deck_sync_state';
+    const syncChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel(SYNC_CHANNEL_NAME) : null;
+
+    let currentSlideIndex = 0;
+    let lastSyncTs = 0;
+    let notesOpen = false;
+    let notesTab = 'narasi';
+
+    // State interaktif
+    let activeFrameworkIdx = 0;
+    let activeCompIdx = 0;
+    let activeStructIdx = 0;
+    let activeProcessIdx = 0;
+    let activeManipIdx = 0;
+    let activeBioIdx = 0;
+
+    function getInteractiveState() {
+      return { activeFrameworkIdx, activeCompIdx, activeStructIdx, activeProcessIdx, activeManipIdx, activeBioIdx };
+    }
+    function applyInteractiveState(st) {
+      if (!st || typeof st !== 'object') return;
+      if (typeof st.activeFrameworkIdx === 'number') activeFrameworkIdx = st.activeFrameworkIdx;
+      if (typeof st.activeCompIdx === 'number')      activeCompIdx = st.activeCompIdx;
+      if (typeof st.activeStructIdx === 'number')    activeStructIdx = st.activeStructIdx;
+      if (typeof st.activeProcessIdx === 'number')   activeProcessIdx = st.activeProcessIdx;
+      if (typeof st.activeManipIdx === 'number')     activeManipIdx = st.activeManipIdx;
+      if (typeof st.activeBioIdx === 'number')       activeBioIdx = st.activeBioIdx;
+    }
+
+    function scaleStage() {
+      const stage = document.getElementById('slideViewport');
+      if (!stage) return;
+      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = `scale(${scale})`;
+    }
+    scaleStage();
+    window.addEventListener('resize', scaleStage);
+
+    // ==============================
+    // RENDER KONTEN TIAP SLIDE
+    // ==============================
+    function renderSlideContent(id) {
+      switch (id) {
+
+        case 1:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-2 px-3 py-2 rounded-full text-xs font-semibold bg-sage-100 text-sage-800 border border-sage-300 tracking-[0.25em]">
+                  MATERIAL KEDOKTERAN GIGI · SEMESTER 1
+                </span>
+                <span class="text-xs font-medium text-muted">Draft Presentasi</span>
+              </div>
+
+              <div class="my-auto py-4 grid grid-cols-12 gap-8 items-center">
+                <div class="col-span-8">
+                  <div class="w-14 h-1.5 bg-sage-600 rounded-full mb-6"></div>
+                  <p class="mt-4 mb-2 text-xl font-medium text-sage-700 font-display uppercase tracking-[.25rem]">
+                    Kerangka Kerja Material Kedokteran Gigi
+                  </p>
+                  <h1 class="text-6xl font-extrabold tracking-normal text-ink font-display">
+                    Hubungan Komposisi, Struktur, Proses, Manipulasi, dan Sifat Material
+                  </h1>
+                </div>
+                <div class="col-span-4 flex items-center justify-center">
+                  <div class="w-full aspect-square rounded-3xl bg-sage-50 border border-sage-200 flex items-center justify-center">
+                    <i class="fa-solid fa-tooth text-sage-500 text-[140px]"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+                <div class="grid grid-rows-2 grid-flow-col gap-x-5 gap-y-2">
+                  <p class="text-3xl text-muted leading-15 font-extrabold">Dosen Pengampu</p>
+                  <p class="text-base text-muted tracking-[0.15rem]">FAKULTAS KEDOKTERAN GIGI</p>
+                </div>
+                <button onclick="nextSlide()" class="text-lg inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sage-600 text-white font-semibold hover:bg-sage-700 transition cursor-pointer">
+                  Mulai Presentasi →
+                </button>
+              </div>
+            </div>
+          `;
+
+        case 2: {
+          const points = [
+            { t: "Menjelaskan hubungan timbal balik", d: "Komposisi, struktur, proses, manipulasi, dan sifat material", focus: true },
+            { t: "Mengidentifikasi komposisi & struktur", d: "Material kedokteran gigi dasar", focus: false },
+            { t: "Membandingkan sifat", d: "Fisik, mekanik, dan biologis", focus: false },
+            { t: "Menerapkan prinsip manipulasi", d: "Sesuai instruksi pabrik", focus: false },
+            { t: "Mengevaluasi pengaruh manipulasi", d: "Terhadap sifat akhir material", focus: true }
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 2 · Orientasi</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Capaian Pembelajaran</h2>
+                <p class="text-base text-muted mb-6">Setelah perkuliahan ini, mahasiswa mampu:</p>
+
+                <div class="grid grid-cols-5 gap-2.5 mb-5">
+                  ${points.map((p, idx) => `
+                    <div class="text-left p-3.5 rounded-2xl border transition ${p.focus ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line'}">
+                      <p class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${p.focus ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${idx + 1}</p>
+                      <h3 class="text-lg font-bold font-display mt-3 leading-125">${p.t}</h3>
+                      <p class="text-sm mt-1 leading-125 ${p.focus ? 'text-sage-50' : 'text-muted'}">${p.d}</p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Pertanyaan Pemantik</p>
+                  <ul class="text-lg text-ink leading-15 space-y-2">
+                    <li>• Mengapa dua bahan dengan komposisi sama bisa memiliki sifat berbeda?</li>
+                    <li>• Bagaimana kesalahan manipulasi dapat mengubah sifat akhir?</li>
+                    <li>• Mengapa sifat biologis penting dipertimbangkan dalam pemilihan bahan?</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 3: {
+          const framework = [
+            { n: 1, t: "Komposisi", d: "Jenis dan proporsi unsur/senyawa penyusun material (mis. matriks, pengisi, inisiator)." },
+            { n: 2, t: "Struktur", d: "Susunan atom, molekul, dan fase — kristalin, amorf, polimer, komposit." },
+            { n: 3, t: "Proses", d: "Pembuatan dan pematangan material di pabrik: polimerisasi, sintering, pencampuran." },
+            { n: 4, t: "Manipulasi", d: "Perlakuan di klinik: pencampuran, rasio, waktu, suhu, penyinaran, penyimpanan." },
+            { n: 5, t: "Sifat", d: "Fisik, mekanik, kimia, dan biologis — hasil akhir yang dirasakan pasien." }
+          ];
+          const cur = framework[activeFrameworkIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 3 · Peta Konsep</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Kerangka Besar: Lima Komponen yang Saling Terkait</h2>
+                <p class="text-base text-muted mb-6">Klik tiap kartu untuk melihat penjelasan</p>
+
+                <div class="grid grid-cols-5 gap-3 mb-5">
+                  ${framework.map((f, idx) => `
+                    <button onclick="activeFrameworkIdx=${idx}; renderCurrentSlide();" class="flex flex-col align-top text-left p-4 rounded-2xl border transition cursor-pointer ${activeFrameworkIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <span class="inline-flex w-7 h-7 rounded-full items-center justify-center text-xs font-bold ${activeFrameworkIdx === idx ? 'bg-white text-sage-700' : 'bg-sage-200 text-sage-800'}">${f.n}</span>
+                      <h3 class="text-xl font-bold font-display mt-3 leading-115">${f.t}</h3>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                  <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Keterkaitan Komponen ${cur.n}</p>
+                  <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+                  <p class="text-lg text-ink leading-15">${cur.d}</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 4: {
+          const comps = [
+            { t: "Matriks", d: "Resin, logam, keramik, atau air — fase kontinu yang mengikat komponen lain." },
+            { t: "Pengisi / Filler", d: "Partikel kaca, silika, atau serat — meningkatkan kekuatan dan kekerasan." },
+            { t: "Inisiator", d: "Benzoin methyl ether, kamferokuinon — memicu reaksi polimerisasi." },
+            { t: "Akselerator", d: "Amina tersier atau panas — mempercepat reaksi pengerasan." },
+            { t: "Pigmen & Aditif", d: "Pewarna, stabilizer, radiopak — memberi warna, stabilitas, dan visibilitas radiografi." }
+          ];
+          const cur = comps[activeCompIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 4 · Komposisi <span class="px-2 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[10px] font-bold tracking-wider">AFD-SRC-MP-0177</span></p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Komposisi Material Kedokteran Gigi</h2>
+                <p class="text-base text-muted mb-6">Jenis dan proporsi bahan penyusun material</p>
+
+                <div class="grid grid-cols-5 gap-2.5 mb-5">
+                  ${comps.map((c, idx) => `
+                    <button onclick="activeCompIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeCompIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="text-lg font-bold font-display leading-115">${c.t}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="grid grid-cols-12 gap-4">
+                  <div class="col-span-7 bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                    <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+                    <p class="text-lg text-ink leading-15">${cur.d}</p>
+                  </div>
+                  <div class="col-span-5 bg-paper border border-line rounded-2xl p-5">
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Contoh Material</p>
+                    <ul class="text-sm text-muted leading-15 space-y-1.5">
+                      <li>• <strong class="text-ink">Resin komposit</strong>: Bis-GMA, TEGDMA, filler silika</li>
+                      <li>• <strong class="text-ink">GIC</strong>: kaca fluoroaluminosilikat + asam poliakrilat</li>
+                      <li>• <strong class="text-ink">Amalgam</strong>: Ag, Sn, Cu, Hg</li>
+                      <li>• <strong class="text-ink">Gips</strong>: CaSO₄·½H₂O</li>
+                      <li>• <strong class="text-ink">Semen Zn-fosfat</strong>: ZnO + H₃PO₄</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 5: {
+          const structs = [
+            { t: "Kristalin", d: "Susunan atom teratur (mis. logam, keramik, gips). Umumnya kuat tetapi getas." },
+            { t: "Amorf", d: "Susunan tidak teratur (mis. kaca, resin). Transparan dan isotropik." },
+            { t: "Polimer", d: "Rantai panjang — linear, bercabang, cross-linked. Cross-linked lebih kaku dan stabil." },
+            { t: "Komposit", d: "Gabungan dua fase atau lebih (matriks + filler) untuk sifat sinergis." }
+          ];
+          const cur = structs[activeStructIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 5 · Struktur <span class="px-2 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[10px] font-bold tracking-wider">AFD-SRC-MP-0177</span></p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Struktur Material</h2>
+                <p class="text-base text-muted mb-6">Susunan atom, molekul, dan fase penyusun material</p>
+
+                <div class="grid grid-cols-4 gap-3 mb-5">
+                  ${structs.map((s, idx) => `
+                    <button onclick="activeStructIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeStructIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="text-xl font-bold font-display leading-115">${s.t}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="grid grid-cols-12 gap-4">
+                  <div class="col-span-7 bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                    <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+                    <p class="text-lg text-ink leading-15">${cur.d}</p>
+                  </div>
+                  <div class="col-span-5 bg-paper border border-line rounded-2xl p-5">
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Skala Struktur</p>
+                    <ul class="text-sm text-muted leading-15 space-y-1.5">
+                      <li>• <strong class="text-ink">Atomik</strong> — ikatan ion, kovalen, logam</li>
+                      <li>• <strong class="text-ink">Molekuler</strong> — berat molekul, derajat ikatan silang</li>
+                      <li>• <strong class="text-ink">Mikrostruktur</strong> — ukuran & distribusi filler, porositas</li>
+                      <li>• <strong class="text-ink">Makrostruktur</strong> — bentuk & permukaan material</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 6: {
+          const procs = [
+            { t: "Polimerisasi", d: "Adisi (radikal) atau kondensasi; menentukan derajat konversi dan sisa monomer." },
+            { t: "Sintering", d: "Pemanasan keramik atau logam untuk menyatukan partikel." },
+            { t: "Pencampuran & Penggilingan", d: "Homogenitas dan ukuran partikel filler." },
+            { t: "Pengerasan / Setting", d: "Reaksi kimia (mis. GIC, semen) atau fisik." },
+            { t: "Sterilisasi & Pengemasan", d: "Menjaga stabilitas material." }
+          ];
+          const cur = procs[activeProcessIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 6 · Proses <span class="px-2 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[10px] font-bold tracking-wider">AFD-SRC-MP-0177</span></p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Proses Pembuatan & Pematangan</h2>
+                <p class="text-base text-muted mb-6">Tahapan di pabrik yang mengubah komposisi menjadi struktur akhir</p>
+
+                <div class="grid grid-cols-5 gap-2.5 mb-5">
+                  ${procs.map((p, idx) => `
+                    <button onclick="activeProcessIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeProcessIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="text-lg font-bold font-display leading-115">${p.t}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="grid grid-cols-12 gap-4">
+                  <div class="col-span-7 bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                    <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+                    <p class="text-lg text-ink leading-15">${cur.d}</p>
+                  </div>
+                  <div class="col-span-5 bg-paper border border-line rounded-2xl p-5">
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Contoh: Resin Komposit</p>
+                    <ul class="text-sm text-muted leading-15 space-y-1.5">
+                      <li>1. Monomer + filler + inisiator</li>
+                      <li>2. Pencampuran & penggilingan</li>
+                      <li>3. Polimerisasi pabrik (pasta)</li>
+                      <li>4. Material siap pakai</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="bg-amber-100 border border-amber-200 rounded-2xl p-3.5 mt-4">
+                  <p class="text-xs text-amber-900 leading-15"><strong>Catatan:</strong> Proses pabrik yang baik tidak menjamin hasil klinis baik jika manipulasi di klinik salah.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 7: {
+          const manips = [
+            { t: "Rasio bubuk/cairan", d: "Memengaruhi kekuatan & waktu setting." },
+            { t: "Waktu pencampuran", d: "Terlalu lama → udara terperangkap." },
+            { t: "Suhu & kelembapan", d: "Mempercepat atau memperlambat reaksi." },
+            { t: "Waktu kerja (working time)", d: "Batas aplikasi sebelum setting." },
+            { t: "Teknik penyinaran", d: "Intensitas, jarak, durasi (light-cured)." },
+            { t: "Penyimpanan", d: "Suhu, cahaya, kontaminasi." }
+          ];
+          const cur = manips[activeManipIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 7 · Manipulasi <span class="px-2 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[10px] font-bold tracking-wider">AFD-SRC-MP-0183</span></p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Manipulasi Material di Klinik</h2>
+                <p class="text-base text-muted mb-6">Perlakuan saat penggunaan — faktor kritis dan dampaknya</p>
+
+                <div class="grid grid-cols-6 gap-2.5 mb-5">
+                  ${manips.map((m, idx) => `
+                    <button onclick="activeManipIdx=${idx}; renderCurrentSlide();" class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${activeManipIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="text-base font-bold font-display leading-125">${m.t}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="grid grid-cols-12 gap-4">
+                  <div class="col-span-6 bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                    <h3 class="text-2xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+                    <p class="text-lg text-ink leading-15">${cur.d}</p>
+                  </div>
+                  <div class="col-span-6 bg-paper border border-line rounded-2xl p-5">
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Kesalahan & Dampak</p>
+                    <ul class="text-sm text-muted leading-15 space-y-1.5">
+                      <li>• <strong class="text-ink">Rasio terlalu tinggi</strong> → kekuatan turun, setting cepat</li>
+                      <li>• <strong class="text-ink">Pencampuran kurang homogen</strong> → kekuatan tidak merata</li>
+                      <li>• <strong class="text-ink">Penyinaran kurang</strong> → monomer sisa tinggi</li>
+                      <li>• <strong class="text-ink">Kontaminasi air/saliva</strong> → kekuatan & adhesi menurun</li>
+                      <li>• <strong class="text-ink">Penyimpanan salah</strong> → sifat berubah</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 8: {
+          const bios = [
+            { t: "Biokompatibilitas", d: "Tidak toksik, tidak iritatif, tidak menyebabkan reaksi alergi." },
+            { t: "Sitotoksisitas", d: "Kemampuan material merusak sel; diuji in vitro (mis. MTT assay)." },
+            { t: "Iritasi & Sensitisasi", d: "Reaksi lokal pada mukosa/pulpa; reaksi alergi sistemik." },
+            { t: "Korosi & Degradasi", d: "Pelepasan ion logam atau degradasi polimer yang memicu respons jaringan." }
+          ];
+          const cur = bios[activeBioIdx];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 8 · Sifat Biologis <span class="px-2 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[10px] font-bold tracking-wider">AFD-SRC-MP-0181</span></p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Sifat Biologis Material</h2>
+                <p class="text-base text-muted mb-6">Respons jaringan tubuh terhadap material — sangat penting untuk biocompatibility</p>
+
+                <div class="grid grid-cols-4 gap-3 mb-5">
+                  ${bios.map((b, idx) => `
+                    <button onclick="activeBioIdx=${idx}; renderCurrentSlide();" class="text-left p-4 rounded-2xl border transition cursor-pointer ${activeBioIdx === idx ? 'bg-sage-600 text-white border-sage-600 shadow-sm' : 'bg-paper text-ink border-line hover:border-sage-500'}">
+                      <p class="text-xl font-bold font-display leading-115">${b.t}</p>
+                    </button>
+                  `).join('')}
+                </div>
+
+                <div class="grid grid-cols-12 gap-4">
+                  <div class="col-span-7 bg-sage-50 border border-sage-300 rounded-3xl p-6">
+                    <h3 class="text-3xl font-extrabold text-ink font-display mb-2">${cur.t}</h3>
+                    <p class="text-lg text-ink leading-15">${cur.d}</p>
+                  </div>
+                  <div class="col-span-5 bg-paper border border-line rounded-2xl p-5">
+                    <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Uji Biologis Umum</p>
+                    <ul class="text-sm text-muted leading-15 space-y-1.5">
+                      <li>• Uji sitotoksisitas in vitro</li>
+                      <li>• Uji iritasi mukosa</li>
+                      <li>• Uji sensitisasi kulit</li>
+                      <li>• Uji implantasi in vivo</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="bg-sage-50 border border-sage-300 rounded-2xl p-4 mt-4">
+                  <p class="text-xs text-ink leading-15"><strong>Mengapa penting?</strong> Material yang secara mekanis kuat tetapi tidak biokompatibel tetap tidak layak digunakan. Contoh: monomer sisa pada resin komposit dapat menyebabkan iritasi pulpa; pelepasan ion dari amalgam dapat memicu reaksi jaringan.</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        case 9:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 9 · Macam Material <span class="px-2 py-0.5 rounded-md bg-sage-100 text-sage-800 text-[10px] font-bold tracking-wider">AFD-SRC-MP-0183</span></p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Macam, Komposisi, Sifat, dan Cara Manipulasi</h2>
+                <p class="text-base text-muted mb-4">Lima material utama dan karakteristiknya</p>
+
+                <div class="rounded-2xl overflow-hidden border border-line">
+                  <table class="w-full text-sm">
+                    <thead class="bg-sage-600 text-white">
+                      <tr>
+                        <th class="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wider">Macam Material</th>
+                        <th class="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wider">Komposisi</th>
+                        <th class="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wider">Sifat Utama</th>
+                        <th class="text-left px-4 py-3 font-semibold text-xs uppercase tracking-wider">Cara Manipulasi</th>
+                      </tr>
+                    </thead>
+                    <tbody class="bg-white">
+                      <tr class="border-t border-line">
+                        <td class="px-4 py-2.5 font-bold text-ink">Resin komposit</td>
+                        <td class="px-4 py-2.5 text-muted">Bis-GMA, TEGDMA, filler silika, kamferokuinon</td>
+                        <td class="px-4 py-2.5 text-muted">Estetik, kekuatan sedang, sensitif teknik</td>
+                        <td class="px-4 py-2.5 text-muted">Pasta siap pakai, aplikasi bertahap, light-cure 20–40 dtk</td>
+                      </tr>
+                      <tr class="border-t border-line">
+                        <td class="px-4 py-2.5 font-bold text-ink">GIC</td>
+                        <td class="px-4 py-2.5 text-muted">Kaca fluoroaluminosilikat + asam poliakrilat</td>
+                        <td class="px-4 py-2.5 text-muted">Adhesif ke dentin, lepas fluoride, kekuatan rendah</td>
+                        <td class="px-4 py-2.5 text-muted">Rasio bubuk/cairan sesuai, aduk cepat, aplikasi sebelum setting</td>
+                      </tr>
+                      <tr class="border-t border-line">
+                        <td class="px-4 py-2.5 font-bold text-ink">Amalgam</td>
+                        <td class="px-4 py-2.5 text-muted">Ag, Sn, Cu, Hg</td>
+                        <td class="px-4 py-2.5 text-muted">Kuat tekan tinggi, tidak estetik, korosi</td>
+                        <td class="px-4 py-2.5 text-muted">Triturasi sesuai rasio, kondensasi, burnishing</td>
+                      </tr>
+                      <tr class="border-t border-line">
+                        <td class="px-4 py-2.5 font-bold text-ink">Semen Zn-fosfat</td>
+                        <td class="px-4 py-2.5 text-muted">ZnO + H₃PO₄</td>
+                        <td class="px-4 py-2.5 text-muted">Kekuatan sedang, iritatif awal</td>
+                        <td class="px-4 py-2.5 text-muted">Aduk di atas slab dingin, aplikasi cepat</td>
+                      </tr>
+                      <tr class="border-t border-line">
+                        <td class="px-4 py-2.5 font-bold text-ink">Gips</td>
+                        <td class="px-4 py-2.5 text-muted">CaSO₄·½H₂O</td>
+                        <td class="px-4 py-2.5 text-muted">Mudah dibentuk, ekspansi setting</td>
+                        <td class="px-4 py-2.5 text-muted">Rasio air/bubuk tepat, aduk 60 dtk, tuang segera</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="text-xs text-muted mt-3">Setiap material memiliki "jendela manipulasi" optimal — di luar itu sifat akhir menurun.</p>
+              </div>
+            </div>
+          `;
+
+        case 10:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 10 · Sintesis</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Rangkuman: Hubungan Kelima Komponen</h2>
+                <p class="text-base text-muted mb-4">Prinsip inti dan implikasi klinis</p>
+
+                <div class="grid grid-cols-12 gap-4">
+                  <div class="col-span-7">
+                    <div class="bg-sage-50 border border-sage-300 rounded-3xl p-5 mb-3">
+                      <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Prinsip Inti</p>
+                      <p class="text-base text-ink leading-15"><strong>Komposisi</strong> menentukan <strong>struktur</strong>; struktur menentukan <strong>sifat</strong>. <strong>Proses</strong> pabrik dan <strong>manipulasi</strong> klinik memengaruhi struktur akhir — sehingga memengaruhi sifat fisik, mekanik, dan biologis.</p>
+                    </div>
+                    <div class="bg-paper border border-line rounded-2xl p-5">
+                      <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Implikasi Klinis</p>
+                      <ul class="text-sm text-muted leading-15 space-y-1.5">
+                        <li>• Pilih material sesuai kebutuhan sifat (estetik, kekuatan, biologis).</li>
+                        <li>• Ikuti instruksi pabrik — manipulasi adalah bagian dari performa material.</li>
+                        <li>• Pertimbangkan biokompatibilitas, bukan hanya sifat mekanis.</li>
+                        <li>• Kesalahan manipulasi = perubahan struktur = perubahan sifat.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-span-5">
+                    <div class="bg-white border border-line rounded-2xl p-5 flex flex-col items-center justify-center h-full">
+                      <div class="text-center space-y-2 w-full">
+                        <div class="px-4 py-2 rounded-xl bg-sage-600 text-white text-sm font-bold">Komposisi</div>
+                        <div class="text-sage-500 text-lg">↓</div>
+                        <div class="px-4 py-2 rounded-xl bg-sage-600 text-white text-sm font-bold">Struktur</div>
+                        <div class="text-sage-500 text-lg">↓</div>
+                        <div class="px-4 py-2 rounded-xl bg-sage-600 text-white text-sm font-bold">Sifat</div>
+                        <div class="text-sage-500 text-lg">↑</div>
+                        <div class="px-4 py-2 rounded-xl bg-sage-200 text-sage-800 text-sm font-bold">Proses & Manipulasi</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 11:
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 11 · Penutup</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-1 mt-2">Diskusi & Penutup</h2>
+                <p class="text-base text-muted mb-6">Tiga pertanyaan refleksi</p>
+
+                <div class="grid grid-cols-3 gap-3 mb-5">
+                  <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5">
+                    <span class="inline-flex w-8 h-8 rounded-full bg-sage-600 text-white text-sm font-bold items-center justify-center">1</span>
+                    <p class="text-lg font-bold text-ink font-display mt-3 leading-125">Menjelaskan ke pasien</p>
+                    <p class="text-sm text-muted mt-2 leading-15">Bagaimana Anda menjelaskan hubungan komposisi–struktur–sifat kepada pasien?</p>
+                  </div>
+                  <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5">
+                    <span class="inline-flex w-8 h-8 rounded-full bg-sage-600 text-white text-sm font-bold items-center justify-center">2</span>
+                    <p class="text-lg font-bold text-ink font-display mt-3 leading-125">Contoh kesalahan manipulasi</p>
+                    <p class="text-sm text-muted mt-2 leading-15">Berikan contoh kesalahan manipulasi yang mengubah sifat biologis material.</p>
+                  </div>
+                  <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5">
+                    <span class="inline-flex w-8 h-8 rounded-full bg-sage-600 text-white text-sm font-bold items-center justify-center">3</span>
+                    <p class="text-lg font-bold text-ink font-display mt-3 leading-125">Kekuatan belum tentu utama</p>
+                    <p class="text-sm text-muted mt-2 leading-15">Mengapa material dengan sifat mekanis tinggi belum tentu menjadi pilihan utama?</p>
+                  </div>
+                </div>
+
+                <div class="bg-sage-700 text-white rounded-2xl p-5 text-center">
+                  <p class="text-lg font-semibold leading-15">Diskusikan dengan teman di sebelah Anda selama dua menit.</p>
+                </div>
+              </div>
+            </div>
+          `;
+
+        case 12: {
+          const refs = [
+            { code: "AFD-SRC-MP-0177", t: "Komposisi, sifat dan struktur, aplikasi, dan manipulasi" },
+            { code: "AFD-SRC-MP-0181", t: "Sifat biologis" },
+            { code: "AFD-SRC-MP-0183", t: "Macam, komposisi, sifat dan cara manipulasi" }
+          ];
+          return `
+            <div class="flex-1 flex flex-col justify-between slide-enter">
+              <div>
+                <p class="text-sm font-bold uppercase tracking-wider text-sage-700">Slide 12 · Daftar Pustaka</p>
+                <h2 class="text-4xl font-extrabold text-ink font-display mb-2 mt-2">Referensi Bahan Kajian</h2>
+                <p class="text-base text-muted mb-6">Tiga sumber utama yang menjadi rujukan perkuliahan ini</p>
+
+                <ul class="space-y-3 max-w-4xl">
+                  ${refs.map(r => `
+                    <li class="flex items-start gap-4 p-4 rounded-2xl bg-paper border border-line">
+                      <span class="px-2.5 py-1 rounded-lg bg-sage-600 text-white text-xs font-bold shrink-0 font-mono">${r.code}</span>
+                      <span class="text-base text-ink leading-15">${r.t}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+
+                <div class="mt-6 bg-sage-700 text-white rounded-2xl p-5 text-center">
+                  <p class="text-2xl font-extrabold uppercase leading-15 font-display">Terima kasih</p>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // ==============================
+    // BUILDER FOOTER NAV
+    // ==============================
+    function buildSlideFooterNav(s) {
+      const optionsHtml = slides.map((item, idx) => `
+        <option value="${idx}" ${idx === currentSlideIndex ? 'selected' : ''}>
+          ${item.id}. ${item.title}
+        </option>
+      `).join('');
+
+      const presenterControls = isPresenterMode ? `
+        <button id="notesBtn" onclick="toggleNotes()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border border-sage-300 bg-sage-50 text-sage-800 hover:bg-sage-100 transition cursor-pointer shadow-sm">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Catatan Penyaji</span>
+          <kbd class="hidden sm:inline-block text-[10px] px-1 py-0.5 bg-white rounded border border-sage-300 text-sage-700">N</kbd>
+        </button>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-semibold bg-paper border border-line text-sage-800">
+          <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+          <span>Sync Aktif</span>
+        </span>
+      ` : '';
+
+      return `
+        <div class="mt-4 pt-4 border-t border-line flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <button onclick="prevSlide()" ${currentSlideIndex === 0 ? 'disabled' : ''}
+              class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] border border-line text-ink hover:bg-paper disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              ← <span class="hidden sm:inline">Sebelumnya</span>
+            </button>
+            <button onclick="nextSlide()" ${currentSlideIndex === slides.length - 1 ? 'disabled' : ''}
+              class="font-[Arial] inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-normal tracking-[0.05em] bg-sage-700 text-white hover:bg-sage-800 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+              <span class="hidden sm:inline">Selanjutnya</span> →
+            </button>
+            <div class="flex items-center gap-2.5">
+              <select onchange="goToSlide(parseInt(this.value, 10))" aria-label="Loncat ke slide"
+                class="text-sm font-medium text-muted bg-paper border border-line rounded-xl px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-sage-500 cursor-pointer max-w-[260px] truncate">
+                ${optionsHtml}
+              </select>
+              <span class="text-base font-bold text-ink whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-sage-100 border border-sage-200">
+                ${s.id} <span class="text-muted font-normal">/ ${slides.length}</span>
+              </span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            ${presenterControls}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==============================
+    // NAVIGASI & SINKRONISASI
+    // ==============================
+    function broadcastState(payload) {
+      const ts = Date.now();
+      lastSyncTs = ts;
+      const msg = { ...payload, ts };
+      if (syncChannel) { try { syncChannel.postMessage(msg); } catch (e) {} }
+      try { localStorage.setItem(SYNC_STORAGE_KEY, JSON.stringify(msg)); } catch (e) {}
+    }
+
+    function applySyncState(msg) {
+      if (!msg || typeof msg !== 'object') return;
+      if (typeof msg.ts === 'number' && msg.ts <= lastSyncTs) return;
+      if (msg.interactive) applyInteractiveState(msg.interactive);
+      if (msg.type === 'slide' && typeof msg.index === 'number') {
+        if (msg.index >= 0 && msg.index < slides.length) {
+          lastSyncTs = msg.ts || Date.now();
+          const slideChanged = msg.index !== currentSlideIndex;
+          currentSlideIndex = msg.index;
+          renderCurrentSlide(true);
+          if (slideChanged) scrollToSlideTop();
+        }
+      }
+    }
+
+    function resyncFromStorage() {
+      try {
+        const raw = localStorage.getItem(SYNC_STORAGE_KEY);
+        if (!raw) return;
+        applySyncState(JSON.parse(raw));
+      } catch (e) {}
+    }
+
+    function scrollToSlideTop() {
+      const viewport = document.getElementById('slideViewport');
+      if (viewport) viewport.scrollTop = 0;
+      const notesBody = document.querySelector('#notesDrawer .overflow-y-auto');
+      if (notesBody) notesBody.scrollTop = 0;
+    }
+
+    function renderCurrentSlide(skipBroadcast = false) {
+      const s = slides[currentSlideIndex];
+      const viewport = document.getElementById('slideViewport');
+      viewport.innerHTML = `
+        <div class="flex-1 flex flex-col justify-between overflow-hidden">
+          ${renderSlideContent(s.id)}
+        </div>
+        ${buildSlideFooterNav(s)}
+      `;
+      document.getElementById('progressBar').style.width = `${(s.id / slides.length) * 100}%`;
+      const notesSlideLabel = document.getElementById('notesSlideLabel');
+      if (notesSlideLabel) notesSlideLabel.textContent = `Slide ${s.id} · ${s.title} (${s.duration})`;
+      renderNotesPanel();
+      if (!skipBroadcast) {
+        broadcastState({ type: 'slide', index: currentSlideIndex, interactive: getInteractiveState() });
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slides.length - 1) { currentSlideIndex++; renderCurrentSlide(); scrollToSlideTop(); }
+    }
+    function prevSlide() {
+      if (currentSlideIndex > 0) { currentSlideIndex--; renderCurrentSlide(); scrollToSlideTop(); }
+    }
+    function goToSlide(idx) {
+      if (idx >= 0 && idx < slides.length) { currentSlideIndex = idx; renderCurrentSlide(); scrollToSlideTop(); }
+    }
+
+    if (syncChannel) syncChannel.onmessage = (event) => applySyncState(event.data);
+    window.addEventListener('storage', (event) => {
+      if (event.key === SYNC_STORAGE_KEY && event.newValue) {
+        try { applySyncState(JSON.parse(event.newValue)); } catch (e) {}
+      }
+    });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resyncFromStorage(); });
+    window.addEventListener('focus', resyncFromStorage);
+
+    // ==============================
+    // DRAWER CATATAN PENYAJI
+    // ==============================
+    function toggleNotes() {
+      if (!isPresenterMode) return;
+      notesOpen = !notesOpen;
+      const drawer = document.getElementById('notesDrawer');
+      const overlay = document.getElementById('notesOverlay');
+      if (notesOpen) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function renderNotesPanel() {
+      const s = slides[currentSlideIndex];
+      const body = document.getElementById('notesPanelBody');
+      if (!body) return;
+
+      const tabs = { narasi: 'tabNarasi', ringkas: 'tabRingkas', pacing: 'tabPacing' };
+      Object.entries(tabs).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (key === notesTab) {
+          el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-sage-600 text-white shadow-sm';
+        } else {
+          el.className = 'flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer bg-paper text-muted hover:text-ink border border-line';
+        }
+      });
+
+      if (notesTab === 'narasi') {
+        body.innerHTML = `
+          <div class="bg-sage-50 border border-sage-300 rounded-2xl p-5">
+            <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-3">Narasi Lengkap — Slide ${s.id}</p>
+            <p class="text-[15px] text-ink leading-[1.75] whitespace-pre-line">${s.narasi || '<em class="text-muted">Narasi belum diisi untuk slide ini.</em>'}</p>
+          </div>
+        `;
+      } else if (notesTab === 'ringkas') {
+        body.innerHTML = `
+          <div class="bg-paper border border-line rounded-2xl p-4 mb-4">
+            <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Catatan Utama Fasilitator</p>
+            <p class="text-sm text-ink leading-15">${s.notes}</p>
+          </div>
+          <div class="bg-white border border-line rounded-2xl p-4">
+            <p class="text-sm font-bold uppercase tracking-wider text-muted mb-2">Pesan Kunci</p>
+            <p class="text-xs text-muted leading-15">Gunakan slide ini untuk menegaskan hubungan sebab-akibat antar komponen, bukan menghafal definisi.</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="bg-white border border-line rounded-2xl p-4">
+            <p class="text-sm font-bold uppercase tracking-wider text-sage-700 mb-2">Alokasi Waktu</p>
+            <p class="text-sm font-semibold text-ink mb-1">${s.timeRange} · ${s.duration}</p>
+            <p class="text-xs text-muted leading-15">${s.pacing}</p>
+          </div>
+        `;
+      }
+    }
+
+    // Shortcut Keyboard
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (isPresenterMode && (e.key === 'n' || e.key === 'N')) toggleNotes();
+      if (isPresenterMode && e.key === 'Escape' && notesOpen) toggleNotes();
+      if (notesOpen && (e.key === '1' || e.key === '2' || e.key === '3')) {
+        notesTab = e.key === '1' ? 'narasi' : e.key === '2' ? 'ringkas' : 'pacing';
+        renderNotesPanel();
+      }
+    });
+
+    if (isPresenterMode) {
+      toggleNotes();
+    } else {
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesOverlay = document.getElementById('notesOverlay');
+      if (notesDrawer) notesDrawer.style.display = 'none';
+      if (notesOverlay) notesOverlay.style.display = 'none';
+    }
+
+    renderCurrentSlide();
+    resyncFromStorage();
+  </script>
+</body>
+</html>
